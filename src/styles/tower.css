@@ -1,0 +1,320 @@
+babel-tower {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding-inline: 4vw;
+  isolation: isolate;
+}
+
+/* --- The floor the tower stands on ---------------------------------------- */
+
+.ground {
+  width: 100vw;
+  height: clamp(120px, 22vh, 220px);
+  margin-top: clamp(-90px, -9vh, -50px);
+  z-index: -1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 35%);
+  mask-image: linear-gradient(transparent, #000 35%);
+}
+
+.ground::before {
+  content: '';
+  position: absolute;
+  inset: 0 -60% -220%;
+  background: repeating-conic-gradient(var(--ink) 0 25%, var(--paper-lit) 0 50%) 50% 0 / 96px 96px;
+  transform: perspective(380px) rotateX(64deg);
+  transform-origin: 50% 0;
+}
+
+.ground {
+  position: relative;
+}
+
+/* --- Storeys -------------------------------------------------------------- */
+
+.tower {
+  --storey-height: clamp(104px, 15vw, 150px);
+  --taper: 0.46;
+
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  width: min(100%, 880px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 640px) {
+  .tower {
+    --taper: 0.3;
+  }
+}
+
+.storey {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: calc((1 - var(--i) * var(--taper)) * 100%);
+  height: var(--storey-height);
+  border-inline: var(--line);
+  background: var(--paper-lit);
+}
+
+.storey__cornice {
+  position: absolute;
+  inset: 0 -1.4% auto;
+  height: 17%;
+  border-block: var(--line);
+  background: var(--paper) var(--art-dentil) repeat-x 50% 50% / auto 100%;
+}
+
+.storey:nth-child(even) .storey__cornice {
+  transform: scaleX(-1);
+}
+
+.storey__arcade {
+  position: absolute;
+  inset: 17% 0 0;
+  background: var(--art-arch) repeat-x 50% 100% / auto 100%;
+}
+
+/* The tower is round: hatching gathers toward the edges, more on the far side. */
+.storey__shade {
+  position: absolute;
+  inset: 17% 0 0;
+  background: var(--art-hatch);
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 26%, transparent 58%, #000 96%);
+  mask-image: linear-gradient(90deg, #000, transparent 26%, transparent 58%, #000 96%);
+  pointer-events: none;
+}
+
+.storey__flight {
+  position: absolute;
+  bottom: 0;
+  left: 9%;
+  width: clamp(38px, 10%, 84px);
+  height: 83%;
+  background: var(--art-flight) no-repeat 50% / 100% 100%;
+}
+
+.storey:nth-child(even) .storey__flight {
+  left: auto;
+  right: 9%;
+  transform: scaleX(-1);
+}
+
+/* --- Doors ---------------------------------------------------------------- */
+
+.door {
+  --frame: clamp(6px, 1.1vw, 10px);
+
+  position: relative;
+  z-index: 2;
+  height: 70%;
+  aspect-ratio: 3 / 4.1;
+  min-width: 46px;
+  margin: 0;
+  padding: 0;
+  border: var(--line);
+  border-bottom: 0;
+  border-radius: 100vmax 100vmax 0 0;
+  background: var(--ink);
+  box-shadow:
+    0 0 0 var(--frame) var(--paper-lit),
+    0 0 0 calc(var(--frame) + 1.5px) var(--ink);
+  overflow: hidden;
+  perspective: 420px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.door:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: calc(var(--frame) + 5px);
+}
+
+.door__inside {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: var(--lamp);
+}
+
+.door__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.door__leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--paper) var(--art-hatch-dense);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.door__leaf--left {
+  left: 0;
+  border-right: 1px solid var(--ink);
+  transform-origin: 0 50%;
+}
+
+.door__leaf--right {
+  right: 0;
+  border-left: 1px solid var(--ink);
+  transform-origin: 100% 50%;
+}
+
+/* A sealed door gives a little when you reach for it. */
+.storey[data-status='sealed'] .door:is(:hover, :focus-visible) .door__leaf--left {
+  transform: rotateY(-24deg);
+}
+
+.storey[data-status='sealed'] .door:is(:hover, :focus-visible) .door__leaf--right {
+  transform: rotateY(24deg);
+}
+
+.storey:not([data-status='sealed']) .door__inside {
+  opacity: 1;
+}
+
+.storey:not([data-status='sealed']) .door__leaf--left {
+  transform: rotateY(-104deg);
+}
+
+.storey:not([data-status='sealed']) .door__leaf--right {
+  transform: rotateY(104deg);
+}
+
+.door__plaque {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 1.85em;
+  height: 1.85em;
+  translate: -50% 0;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--paper-lit);
+  font: italic 400 clamp(1.05rem, 2.3vw, 1.5rem) / 1 var(--display);
+  font-variant-numeric: lining-nums;
+  transition: scale 0.25s var(--ease-out);
+}
+
+.door:hover .door__plaque {
+  scale: 1.12;
+}
+
+/* Answered: a tick under the number, so the state is not told by light alone. */
+.door__mark {
+  position: absolute;
+  bottom: 7%;
+  left: 50%;
+  display: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  translate: -50% 0;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--lamp);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.storey[data-status='answered'] .door__mark {
+  display: block;
+}
+
+/* --- Sky ------------------------------------------------------------------ */
+
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  width: calc(clamp(120px, 20vw, 220px) * var(--s, 1));
+  aspect-ratio: 220 / 90;
+  background: var(--art-cloud) no-repeat 50% / contain;
+  translate: var(--dx, 0) 0;
+  pointer-events: none;
+}
+
+.sky .cloud--behind {
+  opacity: 0.75;
+}
+
+/* --- The summit ----------------------------------------------------------- */
+
+.summit {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: min(100%, 880px);
+  height: max(60vh, 380px);
+}
+
+.summit__plinth {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: clamp(130px, 22vw, 210px);
+  padding-bottom: 14px;
+}
+
+.summit__plinth::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 46%;
+  height: 16px;
+  border: var(--line);
+  border-bottom: 0;
+  background: var(--paper) var(--art-hatch-dense);
+}
+
+.star {
+  width: 100%;
+  overflow: visible;
+}
+
+.star__facet {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  transition: fill 1.2s;
+}
+
+.star__facet--lit {
+  fill: var(--paper-lit);
+}
+
+.star__facet--dark {
+  fill: var(--ink-soft);
+}
+
+.summit[data-earned] .star__facet--lit {
+  fill: var(--lamp);
+}
+
+.summit[data-earned] .star__facet--dark {
+  fill: var(--ink);
+}
+
+.summit[data-earned] .cloud {
+  display: none;
+}

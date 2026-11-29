@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>The Tower: an advent calendar of a year’s work</title>
+    <meta
+      name="description"
+      content="Twenty-four storeys, one for each day of advent, each holding a piece of design or development work from this year. Climb from the bottom."
+    />
+    <meta name="theme-color" content="#dfdfd6" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  </head>
+  <body>
+    <climb-ledger></climb-ledger>
+
+    <main class="page">
+      <header class="plate">
+        <h1 class="plate__title">The Tower</h1>
+        <p class="plate__caption">
+          <span>A year of work in twenty-four storeys</span>
+          <span data-author></span>
+        </p>
+        <div class="plate__body">
+          <p>
+            Each storey holds something I designed or built this year. One door opens by itself every night of advent,
+            at midnight Mountain Time, starting at the bottom.
+          </p>
+          <p>
+            Can’t wait? Any sealed door will open if you answer its question about the
+            <a href="https://lawsofux.com/" target="_blank" rel="noopener">Laws of UX</a>. Your answer doesn’t have to be
+            right. Answer all twenty-four and you earn a free year of
+            <a href="https://univia.help" target="_blank" rel="noopener">Univia</a>, my accessibility monitoring tool.
+          </p>
+          <p class="plate__why">
+            Why a tower? Because we are building one. With every AI tool we take into our work we reach a little
+            higher, toward something god-like. Babel is the story of how that went last time. Climb anyway.
+          </p>
+        </div>
+      </header>
+
+      <babel-tower></babel-tower>
+    </main>
+
+    <trivia-gate></trivia-gate>
+    <work-showcase></work-showcase>
+    <p class="visually-hidden" role="status" aria-live="polite" id="announcer"></p>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

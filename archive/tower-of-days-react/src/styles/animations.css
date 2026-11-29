@@ -1,0 +1,99 @@
+/* CSS animation helpers used alongside GSAP: the View Transition that opens a window
+   into the fullscreen viewer, the idle lamp pulse, and the reduced-motion fallbacks. */
+
+/* ---------- Archway view transition ---------- */
+
+/* The clicked tile carries this name before the transition; the viewer carries it after.
+   The browser morphs one rectangle into the other. */
+.viewer {
+  view-transition-name: archway;
+}
+
+::view-transition-group(archway) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.15, 1);
+}
+
+/* Keep the round-headed arch while it grows, squaring off as it fills the screen. */
+::view-transition-image-pair(archway) {
+  overflow: clip;
+  animation: arch-open 0.75s cubic-bezier(0.7, 0, 0.15, 1) both;
+}
+
+.is-closing-floor::view-transition-image-pair(archway) {
+  animation-name: arch-close;
+}
+
+::view-transition-old(archway),
+::view-transition-new(archway) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+}
+
+@keyframes arch-open {
+  from {
+    border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  }
+  to {
+    border-radius: 0;
+  }
+}
+
+@keyframes arch-close {
+  from {
+    border-radius: 0;
+  }
+  to {
+    border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  }
+}
+
+/* ---------- Idle lamp: unlocked windows breathe ---------- */
+
+@keyframes lamp {
+  from {
+    --lamp: 0.25;
+  }
+  to {
+    --lamp: 0.6;
+  }
+}
+
+@property --lamp {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile--unlocked {
+    animation: lamp 2.6s ease-in-out infinite alternate;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

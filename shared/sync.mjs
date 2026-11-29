@@ -1,0 +1,97 @@
+#!/usr/bin/env node
+// Copies shared/projects.json into an app as an ES module, so every app
+// bundles the same 24 projects without reaching outside its own folder at runtime.
+//
+//   node ../shared/sync.mjs src/data/projects.generated.ts    typed ES module
+//   node ../shared/sync.mjs src/data/projects.generated.js    ES module
+//   node ../shared/sync.mjs projects.generated.global.js      classic script: window.SHARED_PROJECTS
+//
+// .ts targets are typed with the interfaces below, so a bad field fails the app's type check.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const target = process.argv[2];
+if (!target) {
+  console.error('usage: node shared/sync.mjs <output.ts|output.js|output.global.js>');
+  process.exit(1);
+}
+
+const source = resolve(dirname(fileURLToPath(import.meta.url)), 'projects.json');
+const data = JSON.parse(readFileSync(source, 'utf8'));
+
+if (!Array.isArray(data.days) || data.days.length !== data.calendar?.days) {
+  console.error(`projects.json: expected ${data.calendar?.days} days, found ${data.days?.length}`);
+  process.exit(1);
+}
+data.days.forEach((entry, index) => {
+  if (entry.day !== index + 1) {
+    console.error(`projects.json: entry ${index} has day ${entry.day}, expected ${index + 1}`);
+    process.exit(1);
+  }
+});
+
+delete data.$schema;
+
+const TYPES = `export interface ProjectImage {
+  src: string;
+  alt: string;
+}
+
+export interface StoryPart {
+  heading: string;
+  body: string;
+  image?: ProjectImage;
+}
+
+export interface Project {
+  day: number;
+  slug: string;
+  title: string;
+  tagline: string;
+  summary: string;
+  role: string;
+  when: string;
+  tags: string[];
+  link: { href: string; label: string } | null;
+  story: StoryPart[];
+  media: { hero?: ProjectImage; gallery?: ProjectImage[] } | null;
+  accent: string;
+  glyph: string;
+  boardwalk: {
+    kind: 'shop' | 'snack' | 'game' | 'arcade' | 'ride' | 'tent';
+    venue: string;
+    landmark?: 'ferris-wheel' | 'sky-glider';
+  };
+  atlas: {
+    kind: string;
+    when: string;
+    motif: string;
+    palette: [string, string, string, string];
+    client?: boolean;
+  };
+  apps?: Partial<Record<'tower' | 'boardwalk' | 'bento', Partial<Omit<Project, 'day' | 'apps'>>>>;
+}
+
+export interface ProjectsFile {
+  version: 1;
+  calendar: { year: number; month: number; days: number; timeZone: string; utcOffsetHours: number; author: string };
+  reward: { product: string; url: string; claimUrl: string; offer: string; code: string };
+  days: Project[];
+}
+
+/** A day's entry with one app's overrides applied. */
+export function forApp(entry: Project, app: 'tower' | 'boardwalk' | 'bento'): Project {
+  return { ...entry, ...entry.apps?.[app] };
+}
+`;
+const json = JSON.stringify(data, null, 2);
+const banner = '// GENERATED from shared/projects.json by shared/sync.mjs. Edit that file, not this one.\n';
+const body = target.endsWith('.global.js')
+  ? `window.SHARED_PROJECTS = ${json};\n`
+  : target.endsWith('.ts') ? `${TYPES}\nconst projects: ProjectsFile = ${json};\n\nexport default projects;\n` : `export default ${json};\n\n/** A day's entry with one app's overrides applied. */\nexport const forApp = (entry, app) => ({ ...entry, ...entry.apps?.[app] });\n`;
+
+const out = resolve(process.cwd(), target);
+mkdirSync(dirname(out), { recursive: true });
+writeFileSync(out, banner + body);
+console.log(`synced ${data.days.length} projects → ${target}`);

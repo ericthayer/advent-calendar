@@ -1,0 +1,457 @@
+/* Tower layout and architecture. Day 1 sits at the bottom; the page is climbed upward. */
+
+.tower {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+/* ---------- Backdrop: three depths that drift apart as you climb ---------- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdrop__layer {
+  position: absolute;
+  inset: -35vh 0;
+  will-change: transform;
+}
+
+.backdrop__sky {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 28%, rgb(224 176 74 / 0.13), transparent 70%),
+    var(--tessellation);
+}
+
+/* Distant arcades climbing both edges of the page. */
+.backdrop__far {
+  --arcade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='260'%3E%3Cg fill='%231e1c1a' stroke='%233b3833' stroke-width='2'%3E%3Cpath d='M0 0h200v260H0z'/%3E%3Cpath d='M18 260V120a36 36 0 0 1 72 0v140zM110 260V120a36 36 0 0 1 72 0v140z' fill='%23121110'/%3E%3Cpath d='M0 40h200M0 52h200'/%3E%3C/g%3E%3C/svg%3E");
+  background:
+    var(--arcade) left -60px top / 200px 260px repeat-y,
+    var(--arcade) right -60px top / 200px 260px repeat-y;
+  opacity: 0.85;
+}
+
+.backdrop__mist {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    rgb(194 187 168 / 0.07) 22vh,
+    transparent 46vh
+  );
+}
+
+/* ---------- Top bar ---------- */
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem var(--gutter);
+  background: rgb(18 17 16 / 0.9);
+  border-bottom: 1.5px solid var(--stone-1);
+}
+
+.bar__name {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.bar__progress {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+
+.bar__meter {
+  width: 4.5rem;
+  height: 0.5rem;
+  border: 1.5px solid var(--stone-4);
+  background: linear-gradient(var(--gold), var(--gold)) left / calc(var(--fill) * 100%) 100% no-repeat;
+}
+
+.bar .button {
+  min-height: 2.5rem;
+  font-size: 1.05rem;
+}
+
+/* ---------- Body: plinth, floors, summit (stacked bottom to top) ---------- */
+
+.tower__body {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding: 0 var(--gutter);
+  perspective: 1100px;
+  perspective-origin: 50% 0;
+}
+
+.plinth {
+  position: relative;
+  width: min(100%, 68rem);
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 4rem) clamp(3rem, 9vh, 6rem);
+  border-top: 14px solid var(--stone-3);
+  background-color: var(--stone-1);
+  background-image:
+    var(--grain),
+    linear-gradient(90deg, rgb(18 17 16 / 0.55), transparent 22%, transparent 72%, rgb(18 17 16 / 0.65));
+  box-shadow: inset 0 3px 0 var(--stone-4);
+}
+
+.plinth > * + * {
+  margin-top: 1.25rem;
+}
+
+/* Inscription cut into the base. */
+.plinth__title {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 1rem + 8vw, 7rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  text-shadow:
+    0 -2px 0 rgb(0 0 0 / 0.7),
+    0 1px 0 rgb(255 255 255 / 0.14);
+  text-wrap: balance;
+}
+
+.plinth__lead {
+  max-width: 40rem;
+  font-size: clamp(1.3rem, 1.2rem + 0.5vw, 1.55rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.plinth__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.floors {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  width: min(100%, 61rem);
+}
+
+/* Each floor is a little narrower than the one below: the tower tapers as it rises. */
+.floor {
+  position: relative;
+  width: calc(100% - (var(--day) - 1) * 1.25%);
+}
+
+.floor__ledge {
+  position: relative;
+  z-index: 1;
+  height: 16px;
+  margin-inline: -12px;
+  background: linear-gradient(var(--stone-4), var(--stone-3) 35%, var(--stone-1));
+  box-shadow: 0 10px 14px rgb(0 0 0 / 0.5);
+}
+
+.floor__wall {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) auto minmax(0, 1.6fr);
+  align-items: end;
+  gap: clamp(0.75rem, 2.5vw, 2rem);
+  padding: 2.75rem clamp(0.75rem, 3vw, 2.25rem) 0;
+  /* Masonry courses, paper grain, and shading at the edges so the wall reads as round. */
+  background-color: var(--stone-2);
+  background-image:
+    var(--grain),
+    linear-gradient(90deg, rgb(18 17 16 / 0.62), transparent 20%, transparent 68%, rgb(18 17 16 / 0.72)),
+    repeating-linear-gradient(to bottom, transparent 0 46px, rgb(18 17 16 / 0.32) 46px 48px);
+}
+
+.floor__wing {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  min-width: 0;
+}
+
+.floor--right .floor__wing--b {
+  order: -1;
+}
+
+.floor--right .floor__wall {
+  grid-template-columns: minmax(0, 1.6fr) auto minmax(0, 0.8fr);
+}
+
+.ornament {
+  flex: 1 1 0;
+  min-width: 0;
+  max-height: 15rem;
+  height: auto;
+}
+
+.ornament--mirrored {
+  transform: scaleX(-1);
+}
+
+/* ---------- Day tile: an arched window ---------- */
+
+.tile {
+  --glow: 0;
+  --lamp: 0;
+  position: relative;
+  display: block;
+  width: clamp(12.5rem, 24vw, 15.5rem);
+  height: clamp(17rem, 32vw, 20.5rem);
+  padding: 0;
+  overflow: hidden;
+  border: 7px solid var(--stone-4);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  background: var(--ink);
+  color: var(--parchment);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 0 calc(10px + 34px * (var(--lamp) + var(--glow))) calc(2px * var(--glow))
+      rgb(255 207 122 / calc(0.5 * var(--lamp) + 0.45 * var(--glow)));
+}
+
+.tile:focus-visible {
+  outline-offset: 5px;
+}
+
+.tile__glimpse,
+.tile__light {
+  position: absolute;
+  inset: 0;
+}
+
+.tile__glimpse {
+  background-position: center;
+  background-size: cover;
+}
+
+.tile__face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 0 0.9rem 1.1rem;
+}
+
+.tile__numeral {
+  margin: 24% 0 auto;
+  font-family: var(--display);
+  font-size: clamp(3.25rem, 2.5rem + 2.6vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 0.9);
+}
+
+.tile__kind {
+  color: var(--stone-4);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.tile__title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.tile__note {
+  color: var(--stone-4);
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.tile__lock {
+  color: var(--stone-3);
+}
+
+/* Locked: a sealed, bricked-up archway. */
+.tile--locked {
+  border-color: var(--stone-3);
+}
+
+.tile--locked .tile__light {
+  background:
+    radial-gradient(ellipse at 50% 30%, transparent, rgb(18 17 16 / 0.85) 75%),
+    repeating-linear-gradient(to bottom, transparent 0 22px, rgb(194 187 168 / 0.13) 22px 24px),
+    repeating-linear-gradient(90deg, transparent 0 46px, rgb(194 187 168 / 0.1) 46px 48px), var(--charcoal);
+}
+
+.tile--locked .tile__numeral {
+  color: var(--stone-3);
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.8);
+}
+
+/* Unlocked: an open window with a low light inside and a glimpse of what waits. */
+.tile--unlocked {
+  --lamp: 0.35;
+  border-color: var(--gold);
+}
+
+.tile--unlocked .tile__glimpse {
+  filter: grayscale(0.7) brightness(0.55);
+}
+
+.tile--unlocked .tile__light {
+  background:
+    linear-gradient(to top, rgb(18 17 16 / 0.94) 0, rgb(18 17 16 / 0.78) 42%, rgb(18 17 16 / 0.3) 100%),
+    radial-gradient(ellipse at 50% 100%, rgb(255 207 122 / 0.35), transparent 70%);
+}
+
+/* Opened: fully lit from within. */
+.tile--opened {
+  --lamp: 0.85;
+  border-color: var(--gold-bright);
+}
+
+.tile--opened .tile__glimpse {
+  filter: sepia(0.35) brightness(0.9);
+}
+
+.tile--opened .tile__light {
+  background:
+    linear-gradient(to top, rgb(18 17 16 / 0.94) 0, rgb(18 17 16 / 0.8) 40%, rgb(18 17 16 / 0) 72%),
+    radial-gradient(ellipse at 50% 35%, rgb(255 207 122 / 0.42), transparent 75%);
+}
+
+.tile--opened .tile__numeral {
+  color: var(--gold-bright);
+}
+
+/* ---------- Summit: the floors that never end ---------- */
+
+.summit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 42rem);
+  padding-top: 34vh;
+  transform: rotateX(20deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, #000 25%, transparent 92%);
+}
+
+.summit__floor {
+  display: flex;
+  justify-content: center;
+  width: calc(100% - var(--n) * 12%);
+  height: calc(9rem - var(--n) * 0.9rem);
+  overflow: hidden;
+  border-top: 10px solid var(--stone-3);
+  background-color: var(--stone-2);
+  background-image:
+    var(--grain), linear-gradient(90deg, rgb(18 17 16 / 0.62), transparent 20%, transparent 68%, rgb(18 17 16 / 0.72));
+}
+
+.summit__floor .ornament {
+  max-height: none;
+  height: 100%;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 60rem) {
+  .floor__wing--b .ornament + .ornament {
+    display: none;
+  }
+
+  .floor__wall,
+  .floor--right .floor__wall {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .bar__name {
+    display: none;
+  }
+
+  .bar {
+    justify-content: flex-end;
+  }
+}
+
+/* ---------- Mobile: one column of windows ---------- */
+
+@media (max-width: 40rem) {
+  .floor {
+    width: 100%;
+  }
+
+  .floor__wall,
+  .floor--right .floor__wall {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding-top: 2rem;
+  }
+
+  .floor__wing {
+    display: none;
+  }
+
+  .floor__ledge {
+    margin-inline: -6px;
+  }
+
+  .tile {
+    width: min(100%, 16rem);
+    height: 19rem;
+  }
+
+  .bar {
+    justify-content: space-between;
+    padding-block: 0.4rem;
+  }
+
+  .bar__actions {
+    flex: 1;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .bar__meter {
+    display: none;
+  }
+
+  .bar__progress {
+    font-size: 1rem;
+  }
+
+  .bar .button {
+    padding-inline: 0.7em;
+    font-size: 1rem;
+  }
+}

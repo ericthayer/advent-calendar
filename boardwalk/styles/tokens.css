@@ -1,0 +1,49 @@
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('./fonts/press-start-2p-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('./fonts/pixelify-sans-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('./fonts/pixelify-sans-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* 8-bit palette */
+  --c-black: #000000;
+  --c-white: #fcfcfc;
+  --c-red: #f83800;
+  --c-yellow: #f8b800;
+  --c-gold: #f8d878;
+  --c-green: #00a800;
+  --c-blue: #0058f8;
+  --c-navy: #0000bc;
+  --c-sky: #3cbcfc;
+  --c-pink: #f878f8;
+  --c-purple: #6844fc;
+  --c-gray: #7c7c7c;
+  --c-silver: #bcbcbc;
+  --c-wood: #ac7c00;
+  --c-wood-mid: #8c6400;
+  --c-wood-dark: #503000;
+
+  /* Type: display for signage, pixel UI for labels, system for reading */
+  --font-display: 'Press Start 2P', ui-monospace, monospace;
+  --font-ui: 'Pixelify Sans', ui-rounded, system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --hud-h: 64px;
+  --controls-h: 60px;
+  --shadow-step: 4px 4px 0 var(--c-black);
+}

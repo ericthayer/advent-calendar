@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Advent '26 projects",
+  "description": "The 24 projects shared by the Tower, Boardwalk and Bento calendars.",
+  "type": "object",
+  "required": ["version", "calendar", "reward", "days"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "calendar": {
+      "type": "object",
+      "required": ["year", "month", "days", "timeZone", "utcOffsetHours", "author"],
+      "properties": {
+        "year": { "type": "integer" },
+        "month": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "days": { "type": "integer" },
+        "timeZone": { "type": "string" },
+        "utcOffsetHours": { "type": "number" },
+        "author": { "type": "string" }
+      }
+    },
+    "reward": {
+      "type": "object",
+      "required": ["product", "url", "claimUrl", "offer", "code"],
+      "properties": {
+        "product": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "claimUrl": { "type": "string", "format": "uri" },
+        "offer": { "type": "string" },
+        "media": {
+          "description": "Real screenshots. Leave null to keep each app's generated stand-in art. hero is used by the Tower and Bento.",
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "properties": {
+                "hero": { "$ref": "#/$defs/image" },
+                "gallery": { "type": "array", "items": { "$ref": "#/$defs/image" } }
+              }
+            }
+          ]
+        },
+        "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "Boardwalk booth screen colour." },
+        "glyph": { "type": "string", "maxLength": 3, "description": "Boardwalk booth screen text." },
+        "boardwalk": {
+          "type": "object",
+          "required": ["kind", "venue"],
+          "properties": {
+            "kind": { "enum": ["shop", "snack", "game", "arcade", "ride", "tent"] },
+            "venue": { "type": "string" },
+            "landmark": { "enum": ["ferris-wheel", "sky-glider"] }
+          }
+        },
+        "atlas": {
+          "type": "object",
+          "description": "Bento (Atlas) door art and label.",
+          "required": ["kind", "when", "motif", "palette"],
+          "properties": {
+            "kind": { "type": "string", "description": "Shown before the date, e.g. 'Design system'." },
+            "when": { "type": "string", "description": "Short date shown after the kind, e.g. 'Sep'." },
+            "motif": { "enum": ["grid", "type", "blueprint", "bands", "strands", "mosaic", "layers", "orbit", "blocks", "gauge", "cells", "bars", "waves", "rings", "timeline", "nodes", "rows"] },
+            "palette": {
+              "type": "array",
+              "description": "Background, accent, light, secondary.",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+            },
+            "client": { "type": "boolean", "description": "Adds a 'Client work' label in the viewer." }
+          }
+        },
+        "apps": {
+          "type": "object",
+          "description": "Per-app overrides of any field above, keyed by app.",
+          "properties": {
+            "tower": { "type": "object" },
+            "boardwalk": { "type": "object" },
+            "bento": { "type": "object" }
+          }
+        }
+      }
+    }
+  }
+}

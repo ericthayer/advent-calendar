@@ -1,0 +1,253 @@
+/* Panels that sit over the tower: the question and the progress ledger. */
+
+.sheet {
+  width: min(100% - 2rem, 38rem);
+  max-height: min(100dvh - 2rem, 52rem);
+  padding: 0;
+  border: var(--line);
+  background: var(--paper-lit);
+  color: var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+  overflow: auto;
+}
+
+.sheet::backdrop {
+  background: var(--art-hatch-dense), rgb(0 0 0 / 0.55);
+}
+
+.sheet[open] {
+  animation: sheet-in 0.3s var(--ease-out);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[open] {
+    animation: none;
+  }
+}
+
+.sheet__body {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.sheet__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.sheet__close button {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.sheet__close button:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* --- The question --------------------------------------------------------- */
+
+.gate__kicker {
+  max-width: 24rem;
+  padding-right: 4rem;
+  color: var(--ink-soft);
+}
+
+.gate__prompt {
+  font: 400 clamp(1.6rem, 4.6vw, 2.3rem) / 1.12 var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.gate__hint {
+  font-style: italic;
+}
+
+.gate__options {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gate__option {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 1rem;
+  border: var(--line);
+  border-radius: 0;
+  background: var(--paper-lit);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.gate__option:not([aria-disabled]):hover {
+  background: var(--lamp);
+}
+
+.gate__option[aria-disabled] {
+  cursor: default;
+  color: var(--ink-soft);
+  border-color: var(--ink-soft);
+  border-style: dashed;
+}
+
+.gate__option[data-chosen],
+.gate__option[data-correct] {
+  color: var(--ink);
+  border-color: var(--ink);
+  border-style: solid;
+}
+
+.gate__option[data-correct] {
+  background: var(--lamp);
+  border-width: 3px;
+}
+
+.gate__note {
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.gate__result {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  padding-top: 1rem;
+  border-top: var(--line);
+}
+
+.gate__result:focus {
+  outline: none;
+}
+
+.gate__verdict {
+  font: 600 1.6rem/1.1 var(--display);
+}
+
+.gate__verdict span {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* --- The ledger ----------------------------------------------------------- */
+
+.ledger__toggle {
+  position: fixed;
+  z-index: 10;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  min-height: 2.75rem;
+  padding: 0.35rem 0.9rem;
+  border: var(--line);
+  border-radius: 0;
+  background: var(--paper-lit);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition:
+    translate 0.15s,
+    box-shadow 0.15s;
+}
+
+.ledger__toggle:hover {
+  translate: 2px 2px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.ledger__toggle[data-complete] {
+  background: var(--lamp);
+}
+
+.ledger__count {
+  font: italic 400 1.35em/1 var(--display);
+}
+
+.ledger__title {
+  font: 600 clamp(2rem, 6vw, 2.75rem) / 1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.ledger__summary {
+  font-size: 1.15rem;
+}
+
+.pips {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+}
+
+.pip {
+  aspect-ratio: 1;
+  border: var(--line);
+}
+
+.pip--right {
+  background: var(--lamp);
+}
+
+.pip--wrong {
+  background: var(--art-hatch-dense);
+}
+
+.ledger__next {
+  color: var(--ink-soft);
+}
+
+.ledger__prize {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  padding: 1rem 1.1rem;
+  border: var(--line);
+}
+
+.ledger__prize[data-earned] {
+  border-width: 3px;
+  background: var(--lamp);
+}
+
+.ledger__prize[data-earned] .button--primary {
+  background: var(--ink);
+  color: var(--paper-lit);
+}
+
+.ledger__prize h3 {
+  font: 600 1.35rem/1.15 var(--display);
+}
+
+.ledger__reset {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+
+.ledger__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ledger__fine {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}

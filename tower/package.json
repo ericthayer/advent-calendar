@@ -1,0 +1,28 @@
+{
+  "name": "advent-tower",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "sync": "node ../shared/sync.mjs src/data/projects.generated.ts",
+    "predev": "npm run sync",
+    "prebuild": "npm run sync",
+    "pretest": "npm run sync",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "icons": "node scripts/icons.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jost": "^5.3.0",
+    "@fontsource/bodoni-moda": "^5.3.0",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

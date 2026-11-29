@@ -26,7 +26,7 @@ if (process.env.BW_PREVIEW === '1') {
 }
 
 // 3. CSS: tokens → base → components, one cacheable file
-const cssOrder = ['tokens', 'base', 'components/app', 'components/hud', 'components/world', 'components/booth', 'components/player', 'components/trivia', 'components/showcase', 'components/reward'];
+const cssOrder = ['tokens', 'base', 'components/app', 'components/hud', 'components/world', 'components/santa-cruz', 'components/booth', 'components/player', 'components/trivia', 'components/showcase', 'components/reward', 'components/intro'];
 const css = cssOrder.map((f) => `/* ${f}.css */\n${readFileSync(join(root, 'styles', `${f}.css`), 'utf8')}`).join('\n');
 writeFileSync(join(dist, 'app.css'), css);
 

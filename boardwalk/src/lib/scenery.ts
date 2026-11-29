@@ -2,6 +2,7 @@ import { h } from './dom.js';
 import { mulberry32 } from './motion.js';
 import { pixelSvg, svgEl } from './pixel.js';
 import { CLOUD, GLIDER_CHAIR, MOON, PALM, SUN } from './sprites.js';
+import { CAVEMAN_CHAIR, LIGHTHOUSE, SURFER_WAIT } from './sprites-santa-cruz.js';
 
 export interface Layer {
   el: HTMLElement;
@@ -40,6 +41,7 @@ export function buildScenery(worldWidth: number, viewport: number): Layer[] {
     const boat = h('span', { class: 'bw-scenery__boat' });
     sea.el.append(place(boat, { '--x': `${Math.round(x)}px` }));
   }
+  sea.el.append(lighthousePoint(Math.round(viewport * 0.72)));
 
   const palms = layer('palms', 0.6, span(0.6));
   for (let x = 120; x < span(0.6); x += 360 + rand() * 340) {
@@ -48,6 +50,23 @@ export function buildScenery(worldWidth: number, viewport: number): Layer[] {
   }
 
   return [clouds, sea, palms];
+}
+
+/**
+ * Lighthouse on the point with surfers waiting for a set, a nod to the
+ * Santa Cruz lighthouse and the surf break below it.
+ */
+function lighthousePoint(x: number): HTMLElement {
+  return place(
+    h(
+      'span',
+      { class: 'bw-scenery__point' },
+      h('span', { class: 'bw-scenery__lighthouse' }, pixelSvg(LIGHTHOUSE, { scale: 3 })),
+      h('span', { class: 'bw-scenery__surfer' }, pixelSvg(SURFER_WAIT, { scale: 2 })),
+      h('span', { class: 'bw-scenery__surfer bw-scenery__surfer--2' }, pixelSvg(SURFER_WAIT, { scale: 2 })),
+    ),
+    { '--x': `${x}px` },
+  );
 }
 
 export function buildSky(): HTMLElement {
@@ -96,7 +115,7 @@ const CHAIR_COLORS = ['#F83800', '#F8B800', '#0058F8', '#00A800', '#F878F8'];
  * the booths with a tower at each listed booth index (0-based). Positions are
  * CSS calc() off the world's --start/--spacing vars, so it follows layout.
  */
-export function skyGlider(towers: readonly number[]): HTMLElement | null {
+export function skyGlider(towers: readonly number[], onCaveman?: () => void): HTMLElement | null {
   if (towers.length < 2) return null;
   const first = Math.min(...towers);
   const last = Math.max(...towers);
@@ -116,11 +135,27 @@ export function skyGlider(towers: readonly number[]): HTMLElement | null {
     const cable = h('span', { class: `bw-glider__cable bw-glider__cable--${line}` });
     for (let k = 0; k < perLine; k += 1) {
       const color = CHAIR_COLORS[(k + (line === 'back' ? 2 : 0)) % CHAIR_COLORS.length] ?? '#F83800';
-      const chair = h('span', { class: 'bw-glider__chair' }, pixelSvg(GLIDER_CHAIR, { scale: 3, palette: { c: color } }));
+      const chair = line === 'out' && k === 1 ? cavemanChair(onCaveman) : h('span', { class: 'bw-glider__chair' }, pixelSvg(GLIDER_CHAIR, { scale: 3, palette: { c: color } }));
       chair.style.setProperty('--p', (k / perLine).toFixed(4));
       cable.append(chair);
     }
     root.append(cable);
   }
   return root;
+}
+
+/** The Sky Glider's most famous rider. Tapping him is an easter egg. */
+function cavemanChair(onTap?: () => void): HTMLElement {
+  const chair = h(
+    'span',
+    { class: 'bw-glider__chair bw-glider__chair--caveman' },
+    h('span', { class: 'bw-caveman__bubble' }, 'OOGA!'),
+    pixelSvg(CAVEMAN_CHAIR, { scale: 3, palette: { c: '#F8B800' } }),
+  );
+  if (onTap) {
+    const hit = h('button', { type: 'button', class: 'bw-caveman__hit', tabindex: -1 });
+    hit.addEventListener('click', onTap);
+    chair.append(hit);
+  }
+  return chair;
 }

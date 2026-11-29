@@ -1,0 +1,257 @@
+/* Santa Cruz nods: Giant Dipper style coaster, the Sky Glider caveman, the
+   point lighthouse and surfers, and the client at the end of the boardwalk. */
+
+/* --- Wooden coaster ------------------------------------------------- */
+.bw-dipper {
+  position: absolute;
+  bottom: var(--deck-h);
+  left: calc(var(--start) + var(--d0) * var(--spacing));
+  width: var(--dipper-w);
+  height: var(--dipper-h);
+  /* Above the track list (so the sign is clickable), below the booths. */
+  z-index: 1;
+  scale: var(--booth-scale, 1);
+  transform-origin: left bottom;
+  pointer-events: none;
+}
+
+.bw-dipper__art {
+  display: block;
+}
+
+.bw-dipper__train {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  offset-distance: 0%;
+  offset-anchor: 50% 100%;
+  offset-rotate: auto;
+  visibility: hidden;
+
+  & svg {
+    display: block;
+  }
+
+  &[riding] {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bw-dipper__train {
+    offset-distance: var(--crest);
+    visibility: visible;
+  }
+}
+
+.bw-dipper__scream,
+.bw-caveman__bubble,
+.bw-client__bubble {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  padding: 4px 6px;
+  font: 400 8px/1 var(--font-display);
+  white-space: nowrap;
+  color: var(--c-black);
+  background: var(--c-white);
+  border: 3px solid var(--c-black);
+  translate: -50% 0;
+  visibility: hidden;
+}
+
+.bw-dipper__train[screaming] .bw-dipper__scream,
+.bw-glider__chair--caveman[shout] .bw-caveman__bubble,
+.bw-client[greeting] .bw-client__bubble {
+  visibility: visible;
+}
+
+.bw-dipper__sign {
+  position: absolute;
+  bottom: 330px;
+  left: var(--crest-x);
+  padding: 5px 7px;
+  font: 400 9px/1 var(--font-display);
+  white-space: nowrap;
+  color: var(--c-white);
+  background: var(--c-red);
+  border: 3px solid var(--c-black);
+  box-shadow: 0 0 0 3px var(--c-white);
+  translate: -50% 0;
+  cursor: pointer;
+  pointer-events: auto;
+
+  &:hover {
+    background: var(--c-black);
+  }
+}
+
+/* --- Caveman on the Sky Glider -------------------------------------- */
+/* Lift the glider over the track list so the caveman is tappable; booths
+   come later in the DOM at the same z-index, so they still paint on top. */
+.bw-glider {
+  z-index: 1;
+}
+
+.bw-glider__chair--caveman {
+  & svg {
+    display: block;
+  }
+
+  &[shout] svg {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: bw-ooga 0.18s steps(2) infinite alternate;
+    }
+  }
+}
+
+.bw-caveman__bubble {
+  left: 60%;
+}
+
+.bw-caveman__hit {
+  position: absolute;
+  inset: -8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+@keyframes bw-ooga {
+  to {
+    translate: 0 -3px;
+  }
+}
+
+/* --- Lighthouse point + surfers ------------------------------------- */
+.bw-scenery__point {
+  position: absolute;
+  top: calc(var(--horizon) - 45px);
+  left: var(--x);
+  width: 120px;
+  height: 64px;
+
+  /* Rocky point under the lighthouse */
+  &::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 40px;
+    width: 68px;
+    height: 14px;
+    background: var(--c-gray);
+    border: 3px solid var(--c-black);
+    clip-path: polygon(0 100%, 12% 30%, 30% 0, 70% 0, 88% 40%, 100% 100%);
+  }
+}
+
+.bw-scenery__lighthouse {
+  position: absolute;
+  left: 8px;
+  bottom: 22px;
+
+  & svg {
+    display: block;
+  }
+}
+
+.bw-scenery__surfer {
+  position: absolute;
+  left: 70px;
+  top: 44px;
+
+  & svg {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: bw-bob 1.4s steps(2) infinite alternate;
+  }
+}
+
+.bw-scenery__surfer--2 {
+  left: 100px;
+  top: 52px;
+  animation-delay: -0.7s;
+}
+
+.bw-wave {
+  position: absolute;
+  bottom: calc(var(--deck-h) * 0.32 - 8px);
+  left: 0;
+  z-index: 4;
+  scale: var(--booth-scale, 1);
+  transform-origin: left bottom;
+  visibility: hidden;
+  pointer-events: none;
+
+  & svg {
+    display: block;
+  }
+
+  &[riding] {
+    visibility: visible;
+  }
+
+  /* Reduced motion: the wave holds still mid-screen, then goes. */
+  @media (prefers-reduced-motion: reduce) {
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+
+.bw-wave__surfer {
+  position: absolute;
+  left: 172px;
+  bottom: 108px;
+  rotate: -14deg;
+}
+
+.bw-wave__shout {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 150px;
+  padding: 4px 6px;
+  font: 400 8px/1 var(--font-display);
+  white-space: nowrap;
+  color: var(--c-black);
+  background: var(--c-white);
+  border: 3px solid var(--c-black);
+}
+
+/* --- The client at the end of the boardwalk ------------------------- */
+.bw-client {
+  position: absolute;
+  bottom: calc(var(--deck-h) * 0.32 + 4px);
+  left: calc(var(--start) + var(--o) * var(--spacing) + 112px * var(--booth-scale, 1));
+  z-index: 2;
+  translate: -50% 0;
+  scale: var(--booth-scale, 1);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+
+  & > svg {
+    display: block;
+  }
+
+  &[greeting] > svg {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: bw-bob 0.4s steps(2) infinite alternate;
+    }
+  }
+}
+
+.bw-client__tag {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  padding: 3px 4px;
+  font: 400 8px/1 var(--font-display);
+  white-space: nowrap;
+  color: var(--c-black);
+  background: var(--c-yellow);
+  translate: -50% 0;
+}

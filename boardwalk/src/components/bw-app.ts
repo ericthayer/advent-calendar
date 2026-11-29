@@ -1,6 +1,7 @@
 import { config } from '../config.js';
 import { DAYS } from '../data/days.js';
 import { h, pad2 } from '../lib/dom.js';
+import { EGGS } from '../lib/eggs.js';
 import { store } from '../lib/store.js';
 import { msUntilNextMidnight, skyPhase, unlockedThrough } from '../lib/time.js';
 import './bw-hud.js';
@@ -8,6 +9,7 @@ import './bw-world.js';
 import './bw-trivia.js';
 import './bw-showcase.js';
 import './bw-reward.js';
+import { BwIntro } from './bw-intro.js';
 import type { BwHud } from './bw-hud.js';
 import type { BwReward } from './bw-reward.js';
 import type { BwShowcase } from './bw-showcase.js';
@@ -56,6 +58,8 @@ export class BwApp extends HTMLElement {
       controls,
     );
     this.replaceChildren(this.#hud, main, this.#trivia, this.#showcase, this.#reward);
+    const intro = BwIntro.shouldShow() ? document.createElement('bw-intro') : null;
+    if (intro) this.append(intro);
 
     this.addEventListener('bw:activate', (e) => void this.#activate(e.detail.day));
     this.addEventListener('bw:answer', (e) => {
@@ -64,13 +68,17 @@ export class BwApp extends HTMLElement {
     });
     this.addEventListener('bw:bonus', (e) => void this.#bonus(e.detail.day));
     this.addEventListener('bw:reward', () => this.#reward.open());
+    this.addEventListener('bw:egg', (e) => {
+      const egg = EGGS.find((x) => x.id === e.detail.id);
+      if (egg && store.findEgg(egg.id)) this.#hud.toast(`Easter egg ${store.eggCount}/${EGGS.length}: ${egg.found}`);
+    });
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) this.#tick();
     });
 
     this.#through = unlockedThrough();
     this.dataset.sky = skyPhase();
-    requestAnimationFrame(() => void this.#arrive());
+    requestAnimationFrame(() => void (intro ? intro.play() : Promise.resolve()).then(() => this.#arrive()));
     this.#schedule();
   }
 

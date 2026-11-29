@@ -649,7 +649,10 @@
         "WCAG 2.2 AA",
         "Offline"
       ],
-      "link": null,
+      "link": {
+        "href": "https://app-slack-water.netlify.app/app/",
+        "label": "Visit app-slack-water.netlify.app"
+      },
       "story": [
         {
           "heading": "The target",
@@ -742,7 +745,10 @@
         "Swiss design",
         "Testing"
       ],
-      "link": null,
+      "link": {
+        "href": "https://work.ethayer.design/",
+        "label": "Visit work.ethayer.design"
+      },
       "story": [
         {
           "heading": "The window",
@@ -837,7 +843,10 @@
         "Product",
         "Playwright"
       ],
-      "link": null,
+      "link": {
+        "href": "https://flowdex.works/",
+        "label": "Visit flowdex.works"
+      },
       "story": [
         {
           "heading": "Aim",
@@ -1103,7 +1112,10 @@
         "GSAP",
         "Coming 2027"
       ],
-      "link": null,
+      "link": {
+        "href": "https://ethayer.design/",
+        "label": "Visit ethayer.design"
+      },
       "story": [
         {
           "heading": "Next ride",

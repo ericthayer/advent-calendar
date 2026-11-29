@@ -1,0 +1,297 @@
+/* The work, fullscreen: a dark room with one lit picture. */
+
+.show {
+  --slide-width: min(88vw, 132vh, 1500px);
+
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: var(--paper-lit);
+  overflow: hidden;
+}
+
+.show[open] {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.show::backdrop {
+  background: #000;
+}
+
+.show :focus-visible {
+  outline-color: var(--lamp);
+}
+
+.show__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 2rem);
+  padding-inline: calc((100vw - var(--slide-width)) / 2);
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+
+.show__track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  position: relative;
+  flex: none;
+  display: grid;
+  align-content: center;
+  width: var(--slide-width);
+  max-height: 100%;
+  scroll-snap-align: center;
+  opacity: 0.4;
+  scale: 0.94;
+  transition:
+    opacity 0.45s var(--ease-out),
+    scale 0.45s var(--ease-out);
+  cursor: pointer;
+}
+
+.slide[data-current] {
+  opacity: 1;
+  scale: 1;
+  cursor: auto;
+}
+
+.slide__hero {
+  grid-area: 1 / 1;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100dvh - 6rem);
+  overflow: hidden;
+  border-radius: clamp(10px, 1.4vw, 20px);
+  background: #1c1c1a;
+}
+
+.slide__hero > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide__info {
+  grid-area: 1 / 1;
+  align-self: end;
+  z-index: 1;
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  max-width: 34rem;
+  margin: clamp(0.75rem, 2vw, 1.75rem);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-radius: clamp(6px, 1vw, 12px);
+  background: rgb(0 0 0 / 0.82);
+  transition: opacity 0.3s;
+}
+
+.slide:not([data-current]) .slide__info {
+  opacity: 0;
+}
+
+.slide__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  color: #c9c9c1;
+}
+
+.slide__day {
+  font: italic 400 1.9rem/1 var(--display);
+  color: var(--lamp);
+}
+
+.slide__title {
+  font: 600 clamp(1.9rem, 4.6vw, 3.4rem) / 1 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.slide__title:focus {
+  outline: none;
+}
+
+.slide__text {
+  max-width: 30rem;
+  color: #e4e4dc;
+}
+
+.slide__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.slide__tags li {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid #8d8d86;
+  border-radius: 100vmax;
+}
+
+.slide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.show .button {
+  border-color: var(--paper-lit);
+  background: none;
+  color: var(--paper-lit);
+}
+
+.show .button:hover,
+.show .button--primary {
+  background: var(--lamp);
+  border-color: var(--lamp);
+  color: #000;
+}
+
+.slide__answered {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--lamp);
+}
+
+.slide__answered svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.show__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem max(1rem, calc((100vw - var(--slide-width)) / 2)) max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.show__count,
+.show__close {
+  white-space: nowrap;
+}
+
+.show__count {
+  margin-right: auto;
+  font: italic 400 1.2rem/1 var(--display);
+}
+
+.show__nav,
+.show__close {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid #8d8d86;
+  border-radius: 100vmax;
+  background: none;
+  color: var(--paper-lit);
+  cursor: pointer;
+}
+
+.show__close {
+  padding-inline: 1.1rem;
+}
+
+.show__nav:hover:not(:disabled),
+.show__close:hover {
+  background: var(--paper-lit);
+  color: #000;
+}
+
+.show__nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.show__nav svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* On narrow screens the picture stays whole and the words go under it. */
+@media (max-width: 720px) {
+  .show {
+    --slide-width: 90vw;
+  }
+
+  .show__track {
+    align-items: start;
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+
+  .slide {
+    align-content: start;
+    max-height: none;
+    overflow-y: auto;
+  }
+
+  .slide__info {
+    grid-area: auto;
+    margin: 0;
+    padding: 1rem 0.25rem;
+    background: none;
+  }
+
+  .show__track {
+    overflow-y: auto;
+  }
+}
+
+/* --- Door to picture ------------------------------------------------------ */
+
+::view-transition-group(work-hero) {
+  animation-duration: 0.6s;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(work-hero),
+::view-transition-new(work-hero) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.2s;
+  }
+
+  .slide {
+    transition: none;
+  }
+}

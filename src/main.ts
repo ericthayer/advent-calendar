@@ -1,0 +1,144 @@
+import './styles/base.css';
+import './styles/tower.css';
+import './styles/sheets.css';
+import './styles/showcase.css';
+
+import { announce, isComplete, store } from './app';
+import { config } from './data/config';
+import { installArt } from './lib/art';
+import { now, parseDayHash } from './lib/clock';
+import { wait } from './lib/motion';
+
+installArt();
+
+import { type BabelTower, type StoreySelect } from './components/babel-tower';
+import './components/babel-tower';
+import { type ClimbLedger } from './components/climb-ledger';
+import './components/climb-ledger';
+import { type TriviaGate } from './components/trivia-gate';
+import './components/trivia-gate';
+import { type WorkShowcase } from './components/work-showcase';
+import './components/work-showcase';
+
+const tower = document.querySelector<BabelTower>('babel-tower')!;
+const gate = document.querySelector<TriviaGate>('trivia-gate')!;
+const showcase = document.querySelector<WorkShowcase>('work-showcase')!;
+const ledger = document.querySelector<ClimbLedger>('climb-ledger')!;
+
+document.querySelector('[data-author]')!.textContent = `${config.author}, ${config.year}`;
+
+// --- Reaching the top -----------------------------------------------------
+
+let complete = isComplete();
+let celebrationDue = false;
+store.subscribe(() => {
+  const nowComplete = isComplete();
+  if (nowComplete && !complete) celebrationDue = true;
+  complete = nowComplete;
+});
+
+async function celebrateIfDue(): Promise<boolean> {
+  if (!celebrationDue) return false;
+  celebrationDue = false;
+  await closeShowcase();
+  announce(`You answered all ${config.days} questions. The summit is clear.`);
+  await tower.celebrate();
+  ledger.open();
+  return true;
+}
+
+// --- Doors, questions, the showcase ---------------------------------------
+
+/** True while this page's own history entry holds the open showcase. */
+let pushed = false;
+
+function openShowcase(day: number, from?: HTMLElement | null): void {
+  void showcase.show(day, from);
+  history.pushState(null, '', `#day-${day}`);
+  pushed = true;
+}
+
+/** Takes the storey out of the address: back over our own entry, or clear the hash. */
+function leaveShowcaseUrl(): void {
+  if (pushed) {
+    pushed = false;
+    history.back();
+  } else if (location.hash) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+}
+
+function closeShowcase(): Promise<void> {
+  if (!showcase.isOpen) return Promise.resolve();
+  const door = showcase.current === null ? null : tower.doorFor(showcase.current);
+  leaveShowcaseUrl();
+  return showcase.hide(door);
+}
+
+/** A sealed storey: ask its question, and open the door once it is answered. */
+async function unseal(day: number): Promise<boolean> {
+  if (!(await gate.ask(day))) return false;
+  store.openEarly(day);
+  // Never wait on the animation for long: a throttled tab can stretch it.
+  await Promise.race([tower.opened(day), wait(1200)]);
+  await wait(150);
+  return true;
+}
+
+tower.addEventListener('storey-select', async (event) => {
+  const { day, status, door } = (event as CustomEvent<StoreySelect>).detail;
+  if (status === 'sealed' && !(await unseal(day))) return;
+  if (await celebrateIfDue()) return;
+  openShowcase(day, door.querySelector<HTMLElement>('.door__art'));
+});
+
+showcase.addEventListener('answer-request', async (event) => {
+  await gate.ask((event as CustomEvent<{ day: number }>).detail.day);
+  // The button that opened the question is gone once it is answered.
+  if (!(await celebrateIfDue())) showcase.focusCurrent();
+});
+
+showcase.addEventListener('showcase-change', (event) => {
+  const { day } = (event as CustomEvent<{ day: number }>).detail;
+  if (location.hash !== `#day-${day}`) history.replaceState(null, '', `#day-${day}`);
+});
+
+showcase.addEventListener('showcase-dismiss', () => void closeShowcase());
+
+// The browser can close the dialog itself (a second Escape); keep the address in step.
+showcase.addEventListener('close', () => leaveShowcaseUrl(), true);
+
+// A reset can reseal the storey being shown.
+store.subscribe(() => {
+  if (showcase.isOpen && showcase.current !== null && !store.isOpen(showcase.current, now())) void closeShowcase();
+});
+
+// --- Links to a storey: #day-7 --------------------------------------------
+
+async function route(): Promise<void> {
+  const day = parseDayHash(location.hash);
+  if (day === null) {
+    pushed = false;
+    await closeShowcase();
+    return;
+  }
+  if (store.isOpen(day, now())) {
+    if (showcase.isOpen) showcase.goTo(day);
+    else void showcase.show(day);
+    return;
+  }
+  // A link to a storey that is still sealed leads to its question.
+  history.replaceState(null, '', location.pathname + location.search);
+  tower.doorFor(day)?.scrollIntoView({ block: 'center' });
+  if ((await unseal(day)) && !(await celebrateIfDue())) openShowcase(day, tower.doorFor(day)?.querySelector<HTMLElement>('.door__art'));
+}
+
+window.addEventListener('popstate', () => void route());
+
+history.scrollRestoration = 'manual';
+tower.scrollToClimb();
+void route();
+
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => void navigator.serviceWorker.register('./sw.js').catch(() => undefined));
+}

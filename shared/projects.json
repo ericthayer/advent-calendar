@@ -219,7 +219,10 @@
         "GSAP",
         "View Transitions"
       ],
-      "link": null,
+      "link": {
+        "href": "https://integrity-infrastructure.netlify.app/",
+        "label": "Visit integrity-infrastructure.netlify.app"
+      },
       "story": [
         {
           "heading": "The glow",
@@ -252,6 +255,16 @@
           "#8a8fa8"
         ],
         "client": true
+      },
+      "apps": {
+        "bento": {
+          "media": {
+            "hero": {
+              "src": "img/day-05.jpg",
+              "alt": "Integrity Infrastructure home page: \"Built to carry the signal.\" over glowing fiber strands"
+            }
+          }
+        }
       }
     },
     {

@@ -49,10 +49,10 @@
   const stateOf = (d) => (opened.has(d) ? "open" : isUnlocked(d) ? "ready" : "locked");
   const answeredCount = () => Object.keys(answers).length;
 
-  // ---------- generated art (replaced by project.image when set) ----------
+  // ---------- generated art: door thumbnails always use it; the detail view shows project.image when set ----------
   function rng(seed) { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
+  const shot = (p, alt = "") => p.image ? `<img src="${p.image}" alt="${alt}" loading="lazy">` : art(p);
   function art(p) {
-    if (p.image) return `<img src="${p.image}" alt="" loading="lazy">`;
     const [bg, a, l, s] = p.palette, r = rng(p.day * 17), W = 640, H = 360;
     let g = "";
     switch (p.motif) {
@@ -271,7 +271,7 @@
     const p = proj[d], q = quiz[d], a = answers[d];
     const visit = p.href ? `<a class="btn btn-ghost" href="${p.href}" target="_blank" rel="noopener">Visit ${new URL(p.href).hostname} <svg width="14" height="14"><use href="#i-arrow"/></svg></a>` : "";
     return `<article class="slide" data-day="${d}" aria-roledescription="slide" aria-label="${longDay(d)}: ${p.title}">
-      <div class="frame">${art(p)}<span class="shine"></span></div>
+      <div class="frame">${shot(p, p.imageAlt || `Screenshot of ${p.title}`)}<span class="shine"></span></div>
       <div class="copy">
         <div><span class="k">${dayLabel(d)} · ${p.kind}${p.when ? " · " + p.when : ""}${p.client ? " · Client work" : ""}</span><h2>${p.title}</h2><p>${p.summary}</p>
           <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div></div>
@@ -306,7 +306,7 @@
       gsap.to(track, { x, duration: .75, ease: "power3.out" });
       gsap.fromTo(slides[idx].querySelector(".copy"), { y: 16 }, { y: 0, duration: .6, ease: "power3.out" });
     } else if (gsap) gsap.set(track, { x }); else track.style.transform = `translateX(${x}px)`;
-    ambient.innerHTML = art(proj[d]);
+    ambient.innerHTML = shot(proj[d]);
     if (animate) gsap.fromTo(ambient, { opacity: 0 }, { opacity: .45, duration: .8 });
     $("#theater-pill").lastElementChild.textContent = `${dayLabel(d)} · ${idx + 1} of ${list.length} open`;
     $("#prev").disabled = idx === 0; $("#next").disabled = idx === list.length - 1;

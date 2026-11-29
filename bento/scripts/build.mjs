@@ -1,6 +1,6 @@
 // No bundler: sync the shared projects, then copy the static page into dist/.
 import { execSync } from 'node:child_process';
-import { cpSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -13,4 +13,5 @@ mkdirSync(dist);
 for (const file of readdirSync(root)) {
   if (/\.(html|css|js)$/.test(file)) cpSync(join(root, file), join(dist, file));
 }
+if (existsSync(join(root, 'img'))) cpSync(join(root, 'img'), join(dist, 'img'), { recursive: true });
 console.log('Built bento → dist/');

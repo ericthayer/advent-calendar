@@ -5,8 +5,9 @@
 // Review it before publishing. Notes:
 // - "atlas.client: true" marks client work (Integrity Infrastructure). Confirm you may show it.
 // - "link" is set only where the page is public. Most repos and artifacts are private.
-// - "media.hero.src" is empty everywhere: drop a screenshot path in (e.g. "img/day-05.webp") and it
-//   replaces the generated art on the door and in the fullscreen view.
+// - "media.hero" is a real screenshot. Bento keeps the generated art on the door thumbnail and
+//   shows the screenshot in the fullscreen view. Bento-only images go in apps.bento.media
+//   (files in bento/img/), so the Tower and Boardwalk keep their own art.
 // - Trivia definitions follow https://lawsofux.com/ (checked 2026-11-28).
 window.ADVENT = {
   config: {
@@ -35,7 +36,7 @@ window.ADVENT = {
       palette: p.atlas.palette, summary: p.summary, tags: p.tags,
       ...(p.atlas.client ? { client: true } : {}),
       ...(p.link ? { href: p.link.href } : {}),
-      ...(p.media && p.media.hero ? { image: p.media.hero.src } : {}),
+      ...(p.media && p.media.hero ? { image: p.media.hero.src, imageAlt: p.media.hero.alt } : {}),
     };
   }),
 

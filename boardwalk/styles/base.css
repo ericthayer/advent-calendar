@@ -1,0 +1,144 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--c-black);
+  color: var(--c-white);
+  font: 400 1rem/1.4 var(--font-ui);
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 4px solid var(--c-yellow);
+  outline-offset: 4px;
+}
+
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* NES text box */
+.nes-box {
+  background: var(--c-black);
+  color: var(--c-white);
+  border: 4px solid var(--c-white);
+  box-shadow:
+    0 0 0 4px var(--c-black),
+    8px 8px 0 4px rgb(0 0 0 / 0.45);
+}
+
+.nes-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.7em 1.1em;
+  font: 700 1rem/1 var(--font-ui);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--c-black);
+  background: var(--c-white);
+  border: 4px solid var(--c-black);
+  box-shadow: inset -4px -4px 0 var(--c-silver);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.12s;
+
+  &:hover {
+    box-shadow: inset -4px -4px 0 var(--c-gray);
+  }
+  &:active {
+    box-shadow: inset 4px 4px 0 var(--c-silver);
+  }
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.nes-btn--primary {
+  background: var(--c-yellow);
+  box-shadow: inset -4px -4px 0 var(--c-wood);
+
+  &:hover {
+    background: var(--c-gold);
+  }
+}
+
+.nes-btn--small {
+  min-height: 36px;
+  padding: 0.45em 0.8em;
+  font-size: 0.875rem;
+}
+
+kbd {
+  padding: 0.2em 0.45em;
+  font: 400 0.6rem/1 var(--font-display);
+  border: 2px solid currentColor;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+
+.bw-noscript {
+  max-width: 40rem;
+  margin: 4rem auto;
+  padding: 1.5rem;
+  font-family: var(--font-body);
+}
+
+@keyframes bw-pop {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+@keyframes bw-bob {
+  to {
+    translate: 0 -6px;
+  }
+}
+@keyframes bw-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes bw-waves {
+  to {
+    background-position-x: 64px, -48px, 32px;
+  }
+}
+@keyframes bw-bulbs {
+  50% {
+    background-position-x: 10px;
+  }
+}

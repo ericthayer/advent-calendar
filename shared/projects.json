@@ -1,0 +1,1129 @@
+{
+  "$schema": "./projects.schema.json",
+  "version": 1,
+  "calendar": {
+    "year": 2026,
+    "month": 12,
+    "days": 24,
+    "timeZone": "America/Denver",
+    "utcOffsetHours": -7,
+    "author": "Eric Thayer"
+  },
+  "reward": {
+    "product": "Univia",
+    "url": "https://univia.help",
+    "claimUrl": "https://univia.help/",
+    "offer": "one year of a paid Univia plan, free",
+    "code": "BABEL-ASCENT-24"
+  },
+  "days": [
+    {
+      "day": 1,
+      "slug": "integrity-design-system",
+      "title": "Integrity design system",
+      "tagline": "One brand core, four site concepts, one tokens file.",
+      "summary": "One brand core and four site concepts, built as themes over a shared set of 32+ components. One tokens file builds the pages, the design system and the WordPress Oxygen handoff.",
+      "role": "Design system design + build",
+      "when": "September 2026",
+      "tags": [
+        "Design tokens",
+        "Theming",
+        "WordPress + Oxygen"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "Open for business",
+          "body": "One brand core and four site concepts for Integrity Infrastructure, built as themes over a shared set of 32+ components."
+        },
+        {
+          "heading": "On the shelves",
+          "body": "One tokens file builds the pages, the design system and the WordPress Oxygen handoff."
+        },
+        {
+          "heading": "Delivery",
+          "body": "Each concept is a theme over the same components, so changing direction means changing tokens."
+        }
+      ],
+      "media": null,
+      "accent": "#F83800",
+      "glyph": "IDS",
+      "boardwalk": {
+        "kind": "shop",
+        "venue": "Token Hardware"
+      },
+      "atlas": {
+        "kind": "Design system",
+        "when": "Sep",
+        "motif": "grid",
+        "palette": [
+          "#171717",
+          "#e87722",
+          "#efd347",
+          "#fcfbdc"
+        ],
+        "client": true
+      }
+    },
+    {
+      "day": 2,
+      "slug": "work-light",
+      "title": "Work Light",
+      "tagline": "The dark, cinematic concept for Integrity Infrastructure.",
+      "summary": "The dark, cinematic concept for Integrity Infrastructure: a huge uppercase headline over night photography, services set as a large-type list, and notched corners cut from the logo.",
+      "role": "Concept + art direction",
+      "when": "September 2026",
+      "tags": [
+        "Concept",
+        "Art direction"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "Lights down",
+          "body": "A huge uppercase headline over night photography."
+        },
+        {
+          "heading": "The act",
+          "body": "Services set as a large-type list."
+        },
+        {
+          "heading": "The detail",
+          "body": "Notched corners cut from the logo."
+        }
+      ],
+      "media": null,
+      "accent": "#F83800",
+      "glyph": "WL",
+      "boardwalk": {
+        "kind": "tent",
+        "venue": "Night Shift"
+      },
+      "atlas": {
+        "kind": "Site concept",
+        "when": "Sep",
+        "motif": "type",
+        "palette": [
+          "#0e0f10",
+          "#e87722",
+          "#f2f0e8",
+          "#3a3d40"
+        ],
+        "client": true
+      }
+    },
+    {
+      "day": 3,
+      "slug": "as-built",
+      "title": "As-Built",
+      "tagline": "The light, engineered concept for Integrity Infrastructure.",
+      "summary": "The light, engineered concept: facts set in title-block plates, services on spec-sheet panels, thin rules and Michroma labels.",
+      "role": "Concept + information design",
+      "when": "September 2026",
+      "tags": [
+        "Concept",
+        "Information design"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "Aim",
+          "body": "Facts set in title-block plates."
+        },
+        {
+          "heading": "Throw",
+          "body": "Services laid out on spec-sheet panels."
+        },
+        {
+          "heading": "Bullseye",
+          "body": "Thin rules and Michroma labels hold it together."
+        }
+      ],
+      "media": null,
+      "accent": "#0058F8",
+      "glyph": "AB",
+      "boardwalk": {
+        "kind": "game",
+        "venue": "Blueprint Darts"
+      },
+      "atlas": {
+        "kind": "Site concept",
+        "when": "Sep",
+        "motif": "blueprint",
+        "palette": [
+          "#f4f3ef",
+          "#171717",
+          "#e87722",
+          "#c9c6bd"
+        ],
+        "client": true
+      }
+    },
+    {
+      "day": 4,
+      "slug": "crew",
+      "title": "Crew",
+      "tagline": "The people-first concept for Integrity Infrastructure.",
+      "summary": "The people-first concept: a magazine-style hero, rounded buttons and photo cards, and one full orange band per page.",
+      "role": "Concept + design",
+      "when": "September 2026",
+      "tags": [
+        "Concept",
+        "Editorial"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "Player select",
+          "body": "A magazine-style hero that leads with people."
+        },
+        {
+          "heading": "Controls",
+          "body": "Rounded buttons and photo cards."
+        },
+        {
+          "heading": "Bonus round",
+          "body": "One full orange band per page."
+        }
+      ],
+      "media": null,
+      "accent": "#F8B800",
+      "glyph": "CRW",
+      "boardwalk": {
+        "kind": "arcade",
+        "venue": "Crew Room"
+      },
+      "atlas": {
+        "kind": "Site concept",
+        "when": "Sep",
+        "motif": "bands",
+        "palette": [
+          "#fbfaf7",
+          "#e87722",
+          "#171717",
+          "#f4d9c2"
+        ],
+        "client": true
+      }
+    },
+    {
+      "day": 5,
+      "slug": "lit-fiber",
+      "title": "Lit Fiber",
+      "tagline": "The motion-led concept, with a complete static fallback.",
+      "summary": "The motion-led concept: a three.js hero of glass fiber strands with light pulses, GSAP scroll scenes, and service tiles that morph into detail sheets with view transitions. Every effect falls back to a complete static page.",
+      "role": "Concept, design + build",
+      "when": "September 2026",
+      "tags": [
+        "three.js",
+        "GSAP",
+        "View Transitions"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "The glow",
+          "body": "A three.js hero of glass fiber strands with light pulses."
+        },
+        {
+          "heading": "The show",
+          "body": "GSAP scroll scenes, and service tiles that morph into detail sheets with view transitions."
+        },
+        {
+          "heading": "The fallback",
+          "body": "Every effect falls back to a complete static page."
+        }
+      ],
+      "media": null,
+      "accent": "#F878F8",
+      "glyph": "LF",
+      "boardwalk": {
+        "kind": "shop",
+        "venue": "Fiber Optics Co."
+      },
+      "atlas": {
+        "kind": "Motion concept",
+        "when": "Sep",
+        "motif": "strands",
+        "palette": [
+          "#07080c",
+          "#e87722",
+          "#efd347",
+          "#8a8fa8"
+        ],
+        "client": true
+      }
+    },
+    {
+      "day": 6,
+      "slug": "integrity-brand-kit-boards",
+      "title": "Integrity brand-kit boards",
+      "tagline": "A 3×3 brand board for each Integrity concept.",
+      "summary": "A 3×3 brand board for each concept, built from the real logo, the client's photography and the live components.",
+      "role": "Brand presentation",
+      "when": "September 2026",
+      "tags": [
+        "Brand",
+        "Presentation"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "The menu",
+          "body": "A 3×3 brand board for each of the four concepts."
+        },
+        {
+          "heading": "Ingredients",
+          "body": "Built from the real logo, the client’s photography and the live components."
+        }
+      ],
+      "media": null,
+      "accent": "#AC7C00",
+      "glyph": "BK",
+      "boardwalk": {
+        "kind": "snack",
+        "venue": "Swatch Shack"
+      },
+      "atlas": {
+        "kind": "Brand kit",
+        "when": "Sep",
+        "motif": "mosaic",
+        "palette": [
+          "#171717",
+          "#e87722",
+          "#efd347",
+          "#e9e6de"
+        ],
+        "client": true
+      }
+    },
+    {
+      "day": 7,
+      "slug": "yofolio-on-bootstrap-6",
+      "title": "Yofolio on Bootstrap 6",
+      "tagline": "My open-source portfolio starter kit, moved to Bootstrap 6.",
+      "summary": "Moved my open-source portfolio starter kit to Bootstrap 6: Sass token maps, data-attribute color modes, and only the eight JavaScript components the pages use.",
+      "role": "Author + maintainer",
+      "when": "October 2026",
+      "tags": [
+        "Bootstrap 6",
+        "Sass",
+        "Vite"
+      ],
+      "link": {
+        "href": "https://yofolio.design/",
+        "label": "Visit yofolio.design"
+      },
+      "story": [
+        {
+          "heading": "Insert coin",
+          "body": "Yofolio, my open-source portfolio starter kit, moved to Bootstrap 6."
+        },
+        {
+          "heading": "Level design",
+          "body": "Sass token maps and data-attribute color modes."
+        },
+        {
+          "heading": "High score",
+          "body": "Only the eight JavaScript components the pages use."
+        }
+      ],
+      "media": null,
+      "accent": "#6844FC",
+      "glyph": "B6",
+      "boardwalk": {
+        "kind": "arcade",
+        "venue": "Bootstrap Arcade"
+      },
+      "atlas": {
+        "kind": "Open source",
+        "when": "Oct",
+        "motif": "layers",
+        "palette": [
+          "#0c0e0f",
+          "#7aa7ff",
+          "#fcfcfc",
+          "#272c2f"
+        ]
+      }
+    },
+    {
+      "day": 8,
+      "slug": "claude-atlas",
+      "title": "Claude Atlas",
+      "tagline": "A calm bento dashboard of my own Claude usage.",
+      "summary": "A calm bento dashboard of my own Claude usage: an orbit of workspaces, a ticked usage dial, a draggable session globe and an idea generator.",
+      "role": "Design + build",
+      "when": "October 2026",
+      "tags": [
+        "Data viz",
+        "Canvas",
+        "Bento grid"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "Reading the stars",
+          "body": "A calm bento dashboard of my own Claude usage."
+        },
+        {
+          "heading": "The chart",
+          "body": "An orbit of workspaces, a ticked usage dial and a draggable session globe."
+        },
+        {
+          "heading": "The fortune",
+          "body": "Plus an idea generator."
+        }
+      ],
+      "media": null,
+      "accent": "#3CBCFC",
+      "glyph": "ATL",
+      "boardwalk": {
+        "kind": "tent",
+        "venue": "Atlas Observatory"
+      },
+      "atlas": {
+        "kind": "Dashboard",
+        "when": "Oct",
+        "motif": "orbit",
+        "palette": [
+          "#d9d6cc",
+          "#f0490d",
+          "#1f5bff",
+          "#0e0e0c"
+        ]
+      }
+    },
+    {
+      "day": 9,
+      "slug": "claude-ledger",
+      "title": "Claude Ledger",
+      "tagline": "The same Claude data as gapless color blocks.",
+      "summary": "The same data as gapless color blocks and oversized serif numerals, with a pausable ticker of shipped work.",
+      "role": "Design + build",
+      "when": "October 2026",
+      "tags": [
+        "Editorial",
+        "Variable fonts"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "The climb",
+          "body": "The same usage data as Claude Atlas, redrawn as gapless color blocks."
+        },
+        {
+          "heading": "The view",
+          "body": "Oversized serif numerals carry the numbers."
+        },
+        {
+          "heading": "The loop",
+          "body": "A pausable ticker of shipped work."
+        }
+      ],
+      "media": null,
+      "accent": "#F8B800",
+      "glyph": "LDG",
+      "boardwalk": {
+        "kind": "ride",
+        "venue": "Ledger Lift",
+        "landmark": "sky-glider"
+      },
+      "atlas": {
+        "kind": "Dashboard",
+        "when": "Oct",
+        "motif": "blocks",
+        "palette": [
+          "#000000",
+          "#ffd12e",
+          "#5bc5ea",
+          "#f2664a"
+        ]
+      }
+    },
+    {
+      "day": 10,
+      "slug": "claude-studio",
+      "title": "Claude Studio",
+      "tagline": "A product-style take on the Claude dashboard.",
+      "summary": "A product-style take: sliding tabs that filter the grid with view transitions, switches, a usage gauge and a skills carousel.",
+      "role": "Design + build",
+      "when": "October 2026",
+      "tags": [
+        "View Transitions",
+        "Product UI"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "First sip",
+          "body": "A product-style take on the same Claude data."
+        },
+        {
+          "heading": "The fizz",
+          "body": "Sliding tabs filter the grid with view transitions."
+        },
+        {
+          "heading": "Refill",
+          "body": "Switches, a usage gauge and a skills carousel."
+        }
+      ],
+      "media": null,
+      "accent": "#6844FC",
+      "glyph": "STU",
+      "boardwalk": {
+        "kind": "snack",
+        "venue": "Studio Sodas"
+      },
+      "atlas": {
+        "kind": "Dashboard",
+        "when": "Oct",
+        "motif": "gauge",
+        "palette": [
+          "#f4f4f2",
+          "#6a4dff",
+          "#131313",
+          "#d6f84c"
+        ]
+      }
+    },
+    {
+      "day": 11,
+      "slug": "bento-skills",
+      "title": "Bento skills",
+      "tagline": "Three dashboards turned into three reusable Claude skills.",
+      "summary": "Turned the three dashboards into three reusable Claude skills, each with a style sheet, a data-agnostic interaction core and its own rules of the look.",
+      "role": "Author",
+      "when": "October 2026",
+      "tags": [
+        "AI tooling",
+        "Design systems"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "Boarding",
+          "body": "The Atlas, Ledger and Studio dashboards, turned into three reusable Claude skills."
+        },
+        {
+          "heading": "The ride",
+          "body": "Each skill has a style sheet and a data-agnostic interaction core."
+        },
+        {
+          "heading": "The view",
+          "body": "Each one also carries its own rules of the look."
+        }
+      ],
+      "media": null,
+      "accent": "#00A800",
+      "glyph": "SKL",
+      "boardwalk": {
+        "kind": "ride",
+        "venue": "Skill Lift",
+        "landmark": "sky-glider"
+      },
+      "atlas": {
+        "kind": "Claude skills",
+        "when": "Oct",
+        "motif": "cells",
+        "palette": [
+          "#1d1d1c",
+          "#ffd12e",
+          "#d9d6cc",
+          "#6a4dff"
+        ]
+      }
+    },
+    {
+      "day": 12,
+      "slug": "yofolio-ledger",
+      "title": "Yofolio Ledger",
+      "tagline": "A project dashboard for Yofolio.",
+      "summary": "A project dashboard for Yofolio: 153 commits, Lighthouse scores of 98 to 100, and the README roadmap as a checklist.",
+      "role": "Design + build",
+      "when": "October 2026",
+      "tags": [
+        "Vite",
+        "Lighthouse"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "Score",
+          "body": "153 commits on one project dashboard."
+        },
+        {
+          "heading": "Leaderboard",
+          "body": "Lighthouse scores of 98 to 100."
+        },
+        {
+          "heading": "Next level",
+          "body": "The README roadmap as a checklist."
+        }
+      ],
+      "media": null,
+      "accent": "#0058F8",
+      "glyph": "YL",
+      "boardwalk": {
+        "kind": "arcade",
+        "venue": "Commit Counter"
+      },
+      "atlas": {
+        "kind": "Dashboard",
+        "when": "Oct",
+        "motif": "bars",
+        "palette": [
+          "#000000",
+          "#ffd12e",
+          "#c3c95a",
+          "#5bc5ea"
+        ]
+      }
+    },
+    {
+      "day": 13,
+      "slug": "tide-tables-brand-kit",
+      "title": "Tide Tables brand kit",
+      "tagline": "A brand-kit board for a tide-tables app.",
+      "summary": "A brand-kit board for a tide-tables app, shipped with its README as the repository's first pull request.",
+      "role": "Brand design",
+      "when": "October 2026",
+      "tags": [
+        "Brand",
+        "Identity"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "High tide",
+          "body": "A brand-kit board for a tide-tables app."
+        },
+        {
+          "heading": "Launch",
+          "body": "It shipped with its README as the repository’s first pull request."
+        }
+      ],
+      "media": null,
+      "accent": "#008888",
+      "glyph": "TT",
+      "boardwalk": {
+        "kind": "ride",
+        "venue": "Tide Line",
+        "landmark": "sky-glider"
+      },
+      "atlas": {
+        "kind": "Brand kit",
+        "when": "Oct",
+        "motif": "waves",
+        "palette": [
+          "#0b2a3a",
+          "#6fd3e0",
+          "#f3efe4",
+          "#1d5b73"
+        ]
+      }
+    },
+    {
+      "day": 14,
+      "slug": "slack-water",
+      "title": "Slack Water",
+      "tagline": "A tide app that works offline.",
+      "summary": "A tide app built on the Slack Water design system, with offline support and end-to-end and axe tests. Motion and water set the direction; performance and WCAG 2.2 AA come first.",
+      "role": "Design + build",
+      "when": "October 2026",
+      "tags": [
+        "PWA",
+        "WCAG 2.2 AA",
+        "Offline"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "The target",
+          "body": "A tide app built on the Slack Water design system."
+        },
+        {
+          "heading": "The toss",
+          "body": "Offline support, with end-to-end and axe tests."
+        },
+        {
+          "heading": "The prize",
+          "body": "Motion and water set the direction; performance and WCAG 2.2 AA come first."
+        }
+      ],
+      "media": null,
+      "accent": "#3CBCFC",
+      "glyph": "SW",
+      "boardwalk": {
+        "kind": "game",
+        "venue": "Slack Water Splash"
+      },
+      "atlas": {
+        "kind": "Progressive web app",
+        "when": "Oct",
+        "motif": "waves",
+        "palette": [
+          "#06202c",
+          "#58c4dc",
+          "#e9f6f7",
+          "#f2b84b"
+        ]
+      }
+    },
+    {
+      "day": 15,
+      "slug": "top-heavy-tees",
+      "title": "Top Heavy Tees",
+      "tagline": "A custom T-shirt storefront with a design studio.",
+      "summary": "A custom T-shirt storefront with a design studio. Shipped release 1.1.0 with code splitting and release-please versioning.",
+      "role": "Design + build",
+      "when": "October 2026",
+      "tags": [
+        "React",
+        "Performance",
+        "Releases"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "Fresh off the press",
+          "body": "A custom T-shirt storefront with its own design studio."
+        },
+        {
+          "heading": "Print run",
+          "body": "Release 1.1.0 shipped with code splitting."
+        },
+        {
+          "heading": "Restock",
+          "body": "Versions are cut with release-please."
+        }
+      ],
+      "media": null,
+      "accent": "#F878F8",
+      "glyph": "THT",
+      "boardwalk": {
+        "kind": "shop",
+        "venue": "Top Heavy Tees"
+      },
+      "atlas": {
+        "kind": "E-commerce",
+        "when": "Oct",
+        "motif": "rings",
+        "palette": [
+          "#111111",
+          "#ff5a36",
+          "#fff4e6",
+          "#2b2b2b"
+        ]
+      }
+    },
+    {
+      "day": 16,
+      "slug": "career-timeline",
+      "title": "Career Timeline",
+      "tagline": "My career as a timeline.",
+      "summary": "My career as a timeline: a Swiss treatment on a quarter of the cards, Hanken Grotesk, and green unit, end-to-end and axe suites.",
+      "role": "Design + build",
+      "when": "October 2026",
+      "tags": [
+        "Swiss design",
+        "Testing"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "The window",
+          "body": "My career, laid out as a timeline."
+        },
+        {
+          "heading": "The display",
+          "body": "A Swiss treatment on a quarter of the cards, set in Hanken Grotesk."
+        },
+        {
+          "heading": "Quality check",
+          "body": "Green unit, end-to-end and axe suites."
+        }
+      ],
+      "media": null,
+      "accent": "#F83800",
+      "glyph": "CT",
+      "boardwalk": {
+        "kind": "shop",
+        "venue": "Career Kiosk"
+      },
+      "atlas": {
+        "kind": "Web app",
+        "when": "Oct",
+        "motif": "timeline",
+        "palette": [
+          "#f2f1ec",
+          "#e4002b",
+          "#111111",
+          "#c8c6be"
+        ]
+      }
+    },
+    {
+      "day": 17,
+      "slug": "frame-keeper",
+      "title": "Frame Keeper",
+      "tagline": "Scorekeeping for league night.",
+      "summary": "A scorekeeping app for league night: live lanes, photo scanning, typed score entry, and results sent through each phone's own mail app.",
+      "role": "Design + build",
+      "when": "October 2026",
+      "tags": [
+        "Mobile web",
+        "Netlify"
+      ],
+      "link": {
+        "href": "https://frame-keeper.netlify.app/",
+        "label": "Visit frame-keeper.netlify.app"
+      },
+      "story": [
+        {
+          "heading": "The lanes",
+          "body": "A scorekeeping app for league night, with live lanes."
+        },
+        {
+          "heading": "The scorecard",
+          "body": "Photo scanning and typed score entry."
+        },
+        {
+          "heading": "The results",
+          "body": "Results go out through each phone’s own mail app."
+        }
+      ],
+      "media": null,
+      "accent": "#F8B800",
+      "glyph": "FK",
+      "boardwalk": {
+        "kind": "tent",
+        "venue": "Frame Keeper"
+      },
+      "atlas": {
+        "kind": "Web app",
+        "when": "Oct",
+        "motif": "bars",
+        "palette": [
+          "#101418",
+          "#ffcc33",
+          "#f4f4f4",
+          "#3d7bff"
+        ]
+      }
+    },
+    {
+      "day": 18,
+      "slug": "flowdex",
+      "title": "flowdex",
+      "tagline": "A course platform taken from review to spec.",
+      "summary": "A course platform taken from review to spec: a principal review, Product Spec v1.3 and an alignment plan, backed by 28 passing Playwright checks.",
+      "role": "Product review + spec",
+      "when": "October 2026",
+      "tags": [
+        "Product",
+        "Playwright"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "Aim",
+          "body": "flowdex, a course platform, taken from review to spec."
+        },
+        {
+          "heading": "Throw",
+          "body": "A principal review, Product Spec v1.3 and an alignment plan."
+        },
+        {
+          "heading": "Ringer",
+          "body": "Backed by 28 passing Playwright checks."
+        }
+      ],
+      "media": null,
+      "accent": "#6844FC",
+      "glyph": "FDX",
+      "boardwalk": {
+        "kind": "game",
+        "venue": "Spec Ring Toss"
+      },
+      "atlas": {
+        "kind": "Product spec",
+        "when": "Oct",
+        "motif": "nodes",
+        "palette": [
+          "#1a1033",
+          "#a78bfa",
+          "#f5f3ff",
+          "#5b3fd1"
+        ]
+      }
+    },
+    {
+      "day": 19,
+      "slug": "rundown-studio",
+      "title": "Rundown Studio",
+      "tagline": "A project status board in vanilla web components.",
+      "summary": "A project status board built from vanilla TypeScript web components: files under 300 lines, DOM updated in place, color from tokens only.",
+      "role": "Design + build",
+      "when": "October 2026",
+      "tags": [
+        "Web Components",
+        "TypeScript"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "Player one",
+          "body": "A project status board built from vanilla TypeScript web components."
+        },
+        {
+          "heading": "House rules",
+          "body": "Files under 300 lines, and the DOM updated in place."
+        },
+        {
+          "heading": "Power-up",
+          "body": "Color comes from tokens only."
+        }
+      ],
+      "media": null,
+      "accent": "#0058F8",
+      "glyph": "RS",
+      "boardwalk": {
+        "kind": "arcade",
+        "venue": "Status Arcade"
+      },
+      "atlas": {
+        "kind": "Tool",
+        "when": "Oct",
+        "motif": "rows",
+        "palette": [
+          "#f6f5f1",
+          "#0e0e0c",
+          "#2f6bff",
+          "#e6e3db"
+        ]
+      }
+    },
+    {
+      "day": 20,
+      "slug": "tharness",
+      "title": "tharness",
+      "tagline": "An MCP gateway that serves design tokens to agents.",
+      "summary": "An MCP gateway, running on Netlify and over stdio, that serves DTCG design tokens to agents.",
+      "role": "Author",
+      "when": "October 2026",
+      "tags": [
+        "MCP",
+        "Design tokens"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "On tap",
+          "body": "An MCP gateway that serves DTCG design tokens to agents."
+        },
+        {
+          "heading": "Two pours",
+          "body": "It runs on Netlify and over stdio."
+        }
+      ],
+      "media": null,
+      "accent": "#00A800",
+      "glyph": "TH",
+      "boardwalk": {
+        "kind": "snack",
+        "venue": "Token Taps"
+      },
+      "atlas": {
+        "kind": "Developer tool",
+        "when": "Oct",
+        "motif": "nodes",
+        "palette": [
+          "#0d1117",
+          "#3fb950",
+          "#e6edf3",
+          "#30363d"
+        ]
+      }
+    },
+    {
+      "day": 21,
+      "slug": "token-map",
+      "title": "Token Map",
+      "tagline": "Two visual directions for mapping a design-token system.",
+      "summary": "Two visual directions for mapping a design-token system: Schematic Paper and Signal Room.",
+      "role": "Design + build",
+      "when": "October 2026",
+      "tags": [
+        "Design tokens",
+        "Art direction"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "The map",
+          "body": "Two visual directions for mapping a design-token system."
+        },
+        {
+          "heading": "Two routes",
+          "body": "Schematic Paper and Signal Room."
+        }
+      ],
+      "media": null,
+      "accent": "#F8B800",
+      "glyph": "TM",
+      "boardwalk": {
+        "kind": "game",
+        "venue": "Token Map"
+      },
+      "atlas": {
+        "kind": "Exploration",
+        "when": "Oct",
+        "motif": "blueprint",
+        "palette": [
+          "#efeae0",
+          "#1a1a1a",
+          "#d2452b",
+          "#9a9486"
+        ]
+      }
+    },
+    {
+      "day": 22,
+      "slug": "agentup",
+      "title": "AgentUp",
+      "tagline": "A plan, a dashboard and a draft app built around a FeatureBento.",
+      "summary": "A plan, a dashboard and a draft Vite and React app built around a FeatureBento component.",
+      "role": "Prototype",
+      "when": "October 2026",
+      "tags": [
+        "React",
+        "Vite"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "The climb",
+          "body": "AgentUp started as a plan and a dashboard."
+        },
+        {
+          "heading": "The drop",
+          "body": "Then a draft Vite and React app built around a FeatureBento component."
+        }
+      ],
+      "media": null,
+      "accent": "#F83800",
+      "glyph": "AU",
+      "boardwalk": {
+        "kind": "ride",
+        "venue": "Agent Coaster",
+        "landmark": "sky-glider"
+      },
+      "atlas": {
+        "kind": "Prototype",
+        "when": "Oct",
+        "motif": "cells",
+        "palette": [
+          "#0b0b0a",
+          "#f7a928",
+          "#f1f0ec",
+          "#1f5bff"
+        ]
+      }
+    },
+    {
+      "day": 23,
+      "slug": "semantic-release-skill",
+      "title": "semantic-release skill",
+      "tagline": "A Claude skill that sets up semantic-release.",
+      "summary": "A Claude skill that sets up semantic-release with squash merges and pull-request title linting, benchmarked over a first iteration.",
+      "role": "Author",
+      "when": "October 2026",
+      "tags": [
+        "CI/CD",
+        "AI tooling"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "The reading",
+          "body": "A Claude skill that sets up semantic-release."
+        },
+        {
+          "heading": "The spread",
+          "body": "Squash merges and pull-request title linting."
+        },
+        {
+          "heading": "The fortune",
+          "body": "Benchmarked over a first iteration."
+        }
+      ],
+      "media": null,
+      "accent": "#3CBCFC",
+      "glyph": "SR",
+      "boardwalk": {
+        "kind": "tent",
+        "venue": "Release Reader"
+      },
+      "atlas": {
+        "kind": "Claude skill",
+        "when": "Oct",
+        "motif": "rows",
+        "palette": [
+          "#0e0e0c",
+          "#c3c95a",
+          "#f4f2ea",
+          "#5bc5ea"
+        ]
+      }
+    },
+    {
+      "day": 24,
+      "slug": "ethayer-design",
+      "title": "ethayer.design",
+      "tagline": "What’s next: my own site, rebuilt.",
+      "summary": "What's next: my own site, rebuilt with Eleventy, vanilla web components and GSAP, plus a chat agent that only answers questions about my work.",
+      "role": "Design + build",
+      "when": "Coming 2027",
+      "tags": [
+        "Eleventy",
+        "GSAP",
+        "Coming 2027"
+      ],
+      "link": null,
+      "story": [
+        {
+          "heading": "Next ride",
+          "body": "My own site, rebuilt with Eleventy, vanilla web components and GSAP."
+        },
+        {
+          "heading": "The operator",
+          "body": "Plus a chat agent that only answers questions about my work."
+        },
+        {
+          "heading": "See you in ’27",
+          "body": "Coming in 2027. Until then, answer every Laws of UX question to win a year of Univia."
+        }
+      ],
+      "media": null,
+      "accent": "#F83800",
+      "glyph": "ET",
+      "boardwalk": {
+        "kind": "ride",
+        "venue": "The Big Wheel",
+        "landmark": "ferris-wheel"
+      },
+      "atlas": {
+        "kind": "Personal site",
+        "when": "Next",
+        "motif": "orbit",
+        "palette": [
+          "#0b0b0a",
+          "#f7a928",
+          "#f1f0ec",
+          "#f0490d"
+        ]
+      }
+    }
+  ]
+}

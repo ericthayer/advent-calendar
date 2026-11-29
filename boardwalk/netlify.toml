@@ -1,0 +1,23 @@
+# Boardwalk '26. In Netlify, create a site from this repo with Base directory = boardwalk
+# (Netlify reads this file from there). Paths below are relative to boardwalk/.
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # Rebuild only when this app or the shared projects change. Exit 0 skips the build.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../shared"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Deploy previews and branch deploys allow #dec-N and ?now= time travel for review links.
+[context.deploy-preview.environment]
+  BW_PREVIEW = "1"
+
+[context.branch-deploy.environment]
+  BW_PREVIEW = "1"
+
+# The service worker must never be cached, or visitors keep an old calendar.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

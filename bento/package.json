@@ -1,0 +1,12 @@
+{
+  "name": "advent-atlas",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Making Advent 2026: the Atlas bento advent calendar.",
+  "type": "module",
+  "scripts": {
+    "sync": "node ../shared/sync.mjs projects.generated.global.js",
+    "build": "node scripts/build.mjs",
+    "dev": "npm run sync && python3 -m http.server 5185 --bind 127.0.0.1"
+  }
+}

@@ -1,0 +1,10 @@
+# Bento (Atlas): Making Advent 2026. In Netlify, create a site from this repo with
+# Base directory = bento (Netlify reads this file from there). Paths are relative to bento/.
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # Rebuild only when this app or the shared projects change. Exit 0 skips the build.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../shared"
+
+[build.environment]
+  NODE_VERSION = "24"

@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tower",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "tower", "run", "dev", "--", "--port", "5183", "--strictPort"],
+      "port": 5183
+    },
+    {
+      "name": "boardwalk",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd boardwalk && BW_PREVIEW=1 npm run build && python3 -m http.server 4173 -d dist"],
+      "port": 4173
+    },
+    {
+      "name": "bento",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd bento && npm run dev"],
+      "port": 5185
+    }
+  ]
+}

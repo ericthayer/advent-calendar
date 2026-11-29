@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Placeholder plate 3 for day 7">
+  <defs>
+    <pattern id="p" width="80" height="40" patternUnits="userSpaceOnUse">
+      <rect width="80" height="40" fill="#4c5058"/>
+      <g fill="none" stroke="#24262a" stroke-width="2.5">
+        <circle cx="0" cy="40" r="40"/><circle cx="80" cy="40" r="40"/><circle cx="40" cy="0" r="40"/>
+      </g>
+      <g fill="none" stroke="#b9bdc4" stroke-width="1" opacity=".6">
+        <circle cx="0" cy="40" r="28"/><circle cx="80" cy="40" r="28"/><circle cx="40" cy="0" r="28"/>
+      </g>
+    </pattern>
+    <radialGradient id="v" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".7"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8fe8" stop-opacity=".95"/><stop offset="1" stop-color="#4f8fe8" stop-opacity=".25"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#24262a"/>
+  <rect width="1600" height="1000" fill="url(#p)"/>
+  <path d="M452 1000V470a170 170 0 0 1 340 0V1000Z" fill="#24262a"/>
+  <path d="M478 1000V474a144 144 0 0 1 288 0V1000Z" fill="url(#g)"/>
+  <rect width="1600" height="1000" fill="url(#v)"/>
+  <rect x="560" y="60" width="480" height="56" fill="#121110" opacity=".86"/>
+  <text x="800" y="98" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#e6dcc3">Day 7, gallery plate 2 (placeholder)</text>
+</svg>

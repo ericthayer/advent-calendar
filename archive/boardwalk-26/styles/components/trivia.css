@@ -1,0 +1,118 @@
+.bw-trivia {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  overflow: auto;
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[open] {
+      animation: bw-pop 0.25s steps(5);
+    }
+  }
+}
+
+.bw-trivia__eyebrow {
+  margin: 0 0 0.75rem;
+  font: 400 0.625rem/1.5 var(--font-display);
+  letter-spacing: 0.04em;
+  color: var(--c-yellow);
+}
+
+.bw-trivia__title,
+.bw-trivia__verdict {
+  margin: 0 0 0.75rem;
+  font: 400 clamp(1rem, 3vw, 1.4rem) / 1.35 var(--font-display);
+}
+
+.bw-trivia__verdict {
+  color: var(--c-yellow);
+  transform-origin: left center;
+}
+
+.bw-trivia__intro,
+.bw-trivia__explain,
+.bw-trivia__answer {
+  margin: 0 0 0.75rem;
+  font: 400 1rem/1.55 var(--font-body);
+}
+
+.bw-trivia__prize {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--c-silver);
+}
+
+.bw-trivia__form fieldset {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.bw-trivia__prompt {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font: 700 1.125rem/1.4 var(--font-ui);
+}
+
+.bw-trivia__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.7rem 0.9rem 0.7rem 2.25rem;
+  font: 400 1rem/1.4 var(--font-body);
+  border: 3px solid var(--c-gray);
+  cursor: pointer;
+
+  & input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  /* ▶ menu cursor */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0.8rem;
+    border-block: 7px solid transparent;
+    border-inline-start: 10px solid var(--c-yellow);
+    translate: 0 -50%;
+    opacity: 0;
+  }
+
+  &:hover {
+    border-color: var(--c-white);
+  }
+  &:has(input:checked) {
+    background: #1c1600;
+    border-color: var(--c-yellow);
+  }
+  &:has(input:checked)::before,
+  &:has(input:focus-visible)::before {
+    opacity: 1;
+  }
+  &:has(input:focus-visible) {
+    outline: 4px solid var(--c-yellow);
+    outline-offset: 2px;
+  }
+}
+
+.bw-trivia__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.bw-trivia__link {
+  font-family: var(--font-body);
+  color: var(--c-sky);
+  text-underline-offset: 3px;
+}

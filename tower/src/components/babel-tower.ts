@@ -1,0 +1,176 @@
+import { announce, escapeHtml, isComplete, store, unlockDateLabel } from '../app';
+import { config } from '../data/config';
+import { workFor } from '../data/works';
+import { starSvg } from '../lib/art';
+import { isUnlocked, nextUnlock, now } from '../lib/clock';
+import { animateSky, gsap, openDoor, reducedMotion, revealSummit, spinStar, wait } from '../lib/motion';
+import { placeholderArt } from '../lib/placeholder';
+import type { Status } from '../lib/store';
+
+export type StoreySelect = { day: number; status: Status; door: HTMLButtonElement };
+
+const MAX_TIMEOUT = 2 ** 31 - 1;
+
+/**
+ * The tower: twenty-four storeys, first at the bottom. Keeps every door in
+ * step with the clock and the visitor's progress.
+ */
+export class BabelTower extends HTMLElement {
+  #statuses = new Map<number, Status>();
+  #timer = 0;
+  #earned = false;
+  #summitDue = false;
+  #opening = new Map<number, Promise<void>>();
+
+  connectedCallback(): void {
+    this.innerHTML = this.#template();
+    this.#refresh(false);
+    animateSky(this);
+
+    this.addEventListener('click', (event) => {
+      const door = (event.target as Element).closest<HTMLButtonElement>('.door');
+      if (!door) return;
+      const day = Number(door.dataset.day);
+      const detail: StoreySelect = { day, status: this.#statuses.get(day) ?? 'sealed', door };
+      this.dispatchEvent(new CustomEvent('storey-select', { detail, bubbles: true }));
+    });
+
+    store.subscribe(() => this.#refresh(true));
+    // Timers stall in background tabs and across sleep, so look again on return.
+    document.addEventListener('visibilitychange', () => !document.hidden && this.#refresh(true));
+    window.addEventListener('focus', () => this.#refresh(true));
+    this.#schedule();
+  }
+
+  doorFor(day: number): HTMLButtonElement | null {
+    return this.querySelector<HTMLButtonElement>(`.door[data-day="${day}"]`);
+  }
+
+  /** Resolves once storey `day`'s door has finished swinging open. */
+  opened(day: number): Promise<void> {
+    return this.#opening.get(day) ?? Promise.resolve();
+  }
+
+  /** Puts the highest open storey in view, or the foot of the tower if none is. */
+  scrollToClimb(): void {
+    const open = [...this.#statuses].filter(([, status]) => status !== 'sealed').map(([day]) => day);
+    const target = open.length ? this.doorFor(Math.max(...open)) : null;
+    if (target) target.scrollIntoView({ block: 'center' });
+    else window.scrollTo(0, document.documentElement.scrollHeight);
+  }
+
+  #schedule(): void {
+    clearTimeout(this.#timer);
+    const next = nextUnlock(now());
+    if (!next) return;
+    this.#timer = window.setTimeout(() => this.#refresh(true), Math.min(next.at - now() + 50, MAX_TIMEOUT));
+  }
+
+  #refresh(animate: boolean): void {
+    const t = now();
+    for (let day = 1; day <= config.days; day++) {
+      const work = workFor(day);
+      const status = store.status(day, work.questionId, t);
+      const before = this.#statuses.get(day);
+      if (status === before) continue;
+      this.#statuses.set(day, status);
+
+      const door = this.doorFor(day)!;
+      door.closest<HTMLElement>('.storey')!.dataset.status = status;
+      door.setAttribute('aria-label', label(day, status, work.title));
+
+      if (animate && before === 'sealed') {
+        this.#opening.set(day, openDoor(door).finally(() => this.#opening.delete(day)));
+        if (isUnlocked(day, t)) announce(`Day ${day} has opened.`);
+      }
+    }
+
+    const earned = isComplete();
+    if (earned !== this.#earned) {
+      this.#earned = earned;
+      // Earned just now: hold the reveal until celebrate() brings it into view.
+      if (earned && animate) this.#summitDue = true;
+      else this.#setSummit(earned);
+    }
+    this.#schedule();
+  }
+
+  #setSummit(earned: boolean): HTMLElement {
+    const summit = this.querySelector<HTMLElement>('.summit')!;
+    summit.toggleAttribute('data-earned', earned);
+    gsap.set(summit.querySelectorAll('.cloud'), { clearProps: 'all' });
+    if (earned) spinStar(summit.querySelector('.star')!);
+    return summit;
+  }
+
+  /** Climbs to the summit and parts the cloud. Resolves when the star is lit. */
+  async celebrate(): Promise<void> {
+    if (!this.#summitDue) return;
+    this.#summitDue = false;
+    const summit = this.querySelector<HTMLElement>('.summit')!;
+    summit.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'instant' : 'smooth' });
+    await wait(reducedMotion() ? 0 : 900);
+    // Capped, so a throttled tab cannot hold the prize back.
+    await Promise.race([revealSummit(summit), wait(4000)]);
+    this.#setSummit(true);
+    await wait(reducedMotion() ? 300 : 1400);
+  }
+
+  #template(): string {
+    const storeys = Array.from({ length: config.days }, (_, index) => {
+      const day = index + 1;
+      const work = workFor(day);
+      const art = work.media?.poster ?? (work.media?.type === 'image' ? work.media.src : placeholderArt(day));
+      return `
+        <li class="storey" data-status="sealed" style="--i:${(index / (config.days - 1)).toFixed(4)}">
+          <span class="storey__arcade" aria-hidden="true"></span>
+          <span class="storey__shade" aria-hidden="true"></span>
+          <span class="storey__flight" aria-hidden="true"></span>
+          <span class="storey__cornice" aria-hidden="true"></span>
+          <button class="door" type="button" data-day="${day}">
+            <span class="door__inside"><img class="door__art" src="${escapeHtml(art)}" alt="" decoding="async" /></span>
+            <span class="door__leaf door__leaf--left"></span>
+            <span class="door__leaf door__leaf--right"></span>
+            <span class="door__plaque">${day}</span>
+            <svg class="door__mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
+          </button>
+        </li>`;
+    }).join('');
+
+    const cloud = (style: string, extra = '') => `<span class="cloud ${extra}" style="${style}"></span>`;
+    const sky = [
+      cloud('top:8%;left:-4%;--s:1.5'),
+      cloud('top:19%;right:-6%;--s:1.1', 'cloud--behind'),
+      cloud('top:33%;left:4%;--s:.8', 'cloud--behind'),
+      cloud('top:47%;right:2%;--s:1.3'),
+      cloud('top:61%;left:-8%;--s:1.2', 'cloud--behind'),
+      cloud('top:76%;right:-3%;--s:.9'),
+    ].join('');
+
+    const cover = [
+      cloud('bottom:-3%;left:50%;--s:2.4;--dx:-50%'),
+      cloud('bottom:6%;left:50%;--s:2.6;--dx:-66%'),
+      cloud('bottom:22%;left:50%;--s:2.2;--dx:-30%'),
+      cloud('bottom:38%;left:50%;--s:2;--dx:-70%'),
+      cloud('bottom:12%;left:50%;--s:1.9;--dx:-10%'),
+      cloud('bottom:52%;left:50%;--s:1.6;--dx:-44%'),
+    ].join('');
+
+    return `
+      <div class="ground" aria-hidden="true"></div>
+      <ol class="tower" aria-label="The tower, day 1 at the bottom">${storeys}</ol>
+      <div class="summit" aria-hidden="true">
+        <div class="summit__plinth">${starSvg()}</div>
+        ${cover}
+      </div>
+      <div class="sky" aria-hidden="true">${sky}</div>`;
+  }
+}
+
+function label(day: number, status: Status, title: string): string {
+  if (status === 'sealed') return `Day ${day}. Sealed until ${unlockDateLabel(day)}. Answer a question to open it early.`;
+  const question = status === 'answered' ? 'Question answered.' : 'Question not answered yet.';
+  return `Day ${day}, open. ${title}. ${question}`;
+}
+
+customElements.define('babel-tower', BabelTower);

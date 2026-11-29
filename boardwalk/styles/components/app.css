@@ -1,0 +1,68 @@
+bw-app {
+  /* Sky phase follows Denver time; set by bw-app[data-sky] */
+  --sky-1: #3cbcfc;
+  --sky-2: #68d0fc;
+  --sky-3: #a4e4fc;
+  --sea-1: #0078f8;
+  --sea-2: #0058f8;
+  --sea-foam: #a4e4fc;
+
+  display: grid;
+  grid-template-rows: var(--hud-h) minmax(0, 1fr);
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--c-black);
+
+  &[data-sky='dusk'] {
+    --sky-1: #6844fc;
+    --sky-2: #d870d8;
+    --sky-3: #f8a050;
+    --sea-1: #4428bc;
+    --sea-2: #0000bc;
+    --sea-foam: #f8a8f8;
+  }
+  &[data-sky='night'] {
+    --sky-1: #000018;
+    --sky-2: #000058;
+    --sky-3: #20208c;
+    --sea-1: #0000a0;
+    --sea-2: #000058;
+    --sea-foam: #6888fc;
+  }
+}
+
+.bw-app__main {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) var(--controls-h);
+  min-height: 0;
+}
+
+.bw-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 clamp(0.5rem, 2vw, 1.5rem);
+  background: var(--c-black);
+  border-top: 4px solid var(--c-white);
+}
+
+.bw-controls__hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--c-silver);
+  text-align: center;
+}
+
+.bw-controls__coarse {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .bw-controls__fine {
+    display: none;
+  }
+  .bw-controls__coarse {
+    display: inline;
+  }
+}

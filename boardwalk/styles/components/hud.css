@@ -1,0 +1,121 @@
+bw-hud {
+  display: block;
+  min-width: 0;
+}
+
+.bw-hud {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 2rem);
+  height: 100%;
+  padding: 0 clamp(0.75rem, 2vw, 1.5rem);
+  background: var(--c-black);
+  border-bottom: 4px solid var(--c-white);
+}
+
+.bw-hud__brand {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.bw-hud__logo {
+  font: 400 clamp(0.7rem, 1.6vw, 1rem) / 1 var(--font-display);
+  color: var(--c-yellow);
+  text-shadow: 3px 3px 0 var(--c-red);
+  white-space: nowrap;
+}
+
+.bw-hud__by {
+  font-size: 0.8125rem;
+  color: var(--c-silver);
+  white-space: nowrap;
+}
+
+.bw-hud__stats {
+  display: flex;
+  gap: clamp(0.75rem, 2.5vw, 2rem);
+  margin: 0 0 0 auto;
+
+  & > div {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+  }
+  & dt {
+    grid-column: 1 / -1;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-silver);
+  }
+  & dd {
+    margin: 0;
+    font: 400 0.75rem/1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+.bw-hud__meter {
+  appearance: none;
+  width: 72px;
+  height: 12px;
+  background: var(--c-black);
+  border: 2px solid var(--c-white);
+
+  &::-webkit-progress-bar {
+    background: var(--c-black);
+  }
+  &::-webkit-progress-value {
+    background: var(--c-yellow);
+  }
+  &::-moz-progress-bar {
+    background: var(--c-yellow);
+  }
+}
+
+.bw-hud__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.bw-hud__toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--controls-h) + 16px);
+  z-index: 20;
+  max-width: min(90vw, 520px);
+  margin: 0;
+  padding: 0.85rem 1.1rem;
+  font: 400 0.65rem/1.7 var(--font-display);
+  translate: -50% 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  &[data-show] {
+    visibility: visible;
+  }
+}
+
+@media (max-width: 760px) {
+  .bw-hud__by,
+  .bw-hud__stats > div:first-child,
+  .bw-hud__meter {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .bw-hud__stats > div:nth-child(2) {
+    display: none;
+  }
+  .bw-hud__logo {
+    font-size: 0.625rem;
+  }
+  .bw-hud__stats dd {
+    font-size: 0.625rem;
+  }
+}

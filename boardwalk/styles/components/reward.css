@@ -1,0 +1,58 @@
+.bw-reward {
+  width: min(560px, calc(100vw - 32px));
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  overflow: visible;
+  text-align: center;
+
+  & p {
+    font-family: var(--font-body);
+    line-height: 1.55;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[open] {
+      animation: bw-pop 0.3s steps(5);
+    }
+  }
+}
+
+.bw-reward__eyebrow {
+  margin: 0 0 0.75rem;
+  font: 400 0.625rem/1.5 var(--font-display) !important;
+  color: var(--c-yellow);
+}
+
+.bw-reward__title {
+  margin: 0 0 1rem;
+  font: 400 clamp(1rem, 3vw, 1.5rem) / 1.35 var(--font-display);
+  color: var(--c-yellow);
+  text-shadow: 3px 3px 0 var(--c-red);
+}
+
+.bw-reward__offer {
+  font-size: 1.2rem;
+}
+
+.bw-reward__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.bw-reward__confetti {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.bw-reward__bit {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--c);
+}

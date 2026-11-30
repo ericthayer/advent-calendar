@@ -5,6 +5,10 @@ babel-tower {
   align-items: center;
   padding-inline: 4vw;
   isolation: isolate;
+  /* Clouds hang past the edges by design. Clip them here: overflow that reaches
+     the page widens the phone's layout viewport and pushes fixed UI, like the
+     progress counter, off screen. */
+  overflow-x: clip;
 }
 
 /* --- The floor the tower stands on ---------------------------------------- */

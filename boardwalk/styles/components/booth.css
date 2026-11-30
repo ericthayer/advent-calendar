@@ -275,24 +275,3 @@ bw-booth:not([open]) .bw-booth__roof {
   filter: saturate(0.7) brightness(0.92);
 }
 
-/* --- Ride: Ferris wheel behind the booth --------------------------- */
-.bw-wheel {
-  position: absolute;
-  bottom: 196px;
-  left: 50%;
-  z-index: -1;
-  translate: -50% 0;
-  pointer-events: none;
-}
-
-.bw-wheel__svg {
-  display: block;
-}
-
-.bw-wheel__rotor {
-  transform-origin: 60px 60px;
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: bw-spin 30s steps(120) infinite;
-  }
-}

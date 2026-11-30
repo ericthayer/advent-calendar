@@ -17,6 +17,14 @@ export const config = {
     /** Keys map to the sprite grid in lib/sprites.ts. */
     palette: { c: '#F83800', b: '#0058F8', h: '#503000' },
   },
+  /** Hometown nods to the Santa Cruz Beach Boardwalk. Positions are booth indices (0-based). */
+  santaCruz: {
+    /** The wooden coaster spans four booths starting at this index. */
+    dipperAt: 1,
+    /** Client stands this far past the last booth, in booth pitches. */
+    clientOffset: 0.62,
+    clientLine: 'YOU MADE IT!',
+  },
   lawsUrl: 'https://lawsofux.com/',
   reward: {
     product: 'Univia',

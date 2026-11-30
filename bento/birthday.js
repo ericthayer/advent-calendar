@@ -1,5 +1,6 @@
 // birthday.js: the door 4 bonus. December 4 is Eric's birthday, so door 4 opens onto a
 // full-page celebration before its project. Content lives in data.js (ADVENT.birthday).
+// Layout: one full-bleed orange poster (no cards), so it reads differently from the calendar.
 // Exposes window.AtlasBirthday: open(opener) -> Promise (resolves on close), confetti().
 // A native modal <dialog> traps focus and closes on Escape; focus returns to the opener.
 (() => {
@@ -44,35 +45,39 @@
     wishBtn = el("button", { class: "btn btn-amber", type: "button", "aria-pressed": "false" }, [el("span", { text: "Blow out the candle" })]);
     wishBtn.addEventListener("click", wish);
 
-    const facts = el("ul", { class: "bday-facts" }, data.tidbits.map((f) =>
+    const facts = el("ol", { class: "bday-facts" }, data.tidbits.map((f) =>
       el("li", { class: f.placeholder ? "is-placeholder" : "" }, [el("small", { text: f.label }), el("span", { text: f.text })])));
     const also = el("ul", { class: "bday-also" }, t.also.map((p) => el("li", {}, [el("b", { text: p.name }), el("span", { text: String(p.year) })])));
 
-    const toDoor = el("button", { class: "btn btn-ink", type: "button" }, [el("span", { text: `See door ${data.day}` }), icon("i-right", 16)]);
+    const toDoor = el("button", { class: "btn bday-go", type: "button" }, [el("span", { text: `See door ${data.day}` }), icon("i-right", 16)]);
     toDoor.addEventListener("click", () => dlg.close());
 
+    // One full-bleed poster, no cards: headline and cake up top, two text columns under a hairline.
+    const label = (text) => el("p", { class: "bday-label", text });
     dlg = el("dialog", { id: "bday", class: "bday", "aria-labelledby": "bday-h", "aria-describedby": "bday-lede" }, [
       el("div", { class: "bday-confetti", "aria-hidden": "true" }),
+      el("span", { class: "b-num", "aria-hidden": "true", text: day }),
       el("div", { class: "bday-wrap" }, [
         el("header", { class: "bday-top" }, [pill(`Dec ${day} · Door ${data.day} bonus`), close]),
-        el("div", { class: "bday-grid" }, [
-          el("section", { class: "b-card b-hero", "aria-labelledby": "bday-h" }, [
-            el("span", { class: "b-num", "aria-hidden": "true", text: day }),
-            pill("It's a birthday"),
+        el("section", { class: "bday-hero", "aria-labelledby": "bday-h" }, [
+          el("div", { class: "bday-hero-copy" }, [
+            label(`December ${data.day} · It's a birthday`),
             el("h2", { id: "bday-h", text: data.headline }),
             el("p", { id: "bday-lede", class: "b-lede", text: data.lede }),
           ]),
-          el("section", { class: "b-card b-cake", "aria-label": "Birthday cake" }, [cake, wishBtn]),
-          el("section", { class: "b-card b-day", "aria-labelledby": "bday-otd" }, [
-            pill("On this day"),
+          el("div", { class: "bday-wish", role: "group", "aria-label": "Birthday cake" }, [cake, wishBtn]),
+        ]),
+        el("div", { class: "bday-cols" }, [
+          el("section", { class: "bday-otd", "aria-labelledby": "bday-otd" }, [
+            label("On this day"),
             el("h3", { id: "bday-otd", text: t.title }),
             el("p", { text: t.body }),
             el("p", { class: "b-muted", text: t.bowling }),
-            el("p", { class: "b-also-h", text: `Also born December ${data.day}` }),
+            label(`Also born December ${data.day}`),
             also,
           ]),
-          el("section", { class: "b-card b-about", "aria-labelledby": "bday-about" }, [
-            pill(`About ${data.name}`),
+          el("section", { class: "bday-about", "aria-labelledby": "bday-about" }, [
+            label(`About ${data.name}`),
             el("h3", { id: "bday-about", text: `A few things about ${data.name}` }),
             facts,
           ]),
@@ -95,7 +100,8 @@
   }
 
   // ---------- confetti: small bento tiles in the Atlas palette ----------
-  const COLORS = ["#f0490d", "#f7a928", "#1f5bff", "#0e0e0c", "#ffffff"];
+  // No orange: the page itself is orange, so orange confetti would vanish.
+  const COLORS = ["#ffffff", "#f7a928", "#1f5bff", "#0e0e0c", "#ffe8dc"];
   function confetti(n = 70) {
     const gsap = window.gsap;
     if (reduced || !gsap || !dlg) return;
@@ -114,7 +120,7 @@
   function intro() {
     const gsap = window.gsap;
     if (reduced || !gsap) return;
-    gsap.from(dlg.querySelectorAll(".b-card"), { y: 28, opacity: 0, duration: .8, ease: "power3.out", stagger: .07, clearProps: "transform,opacity" });
+    gsap.from(dlg.querySelectorAll(".bday-hero-copy > *, .bday-wish, .bday-cols > section, .bday-foot"), { y: 28, opacity: 0, duration: .8, ease: "power3.out", stagger: .07, clearProps: "transform,opacity" });
     gsap.from(dlg.querySelector(".b-num"), { scale: 1.3, xPercent: 16, yPercent: 16, opacity: 0, duration: 1.4, ease: "expo.out", delay: .1, clearProps: "transform,opacity" });
   }
 

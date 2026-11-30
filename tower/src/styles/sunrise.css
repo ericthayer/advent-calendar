@@ -55,6 +55,15 @@ babel-tower[data-sunlit] .summit__sun {
   filter: none;
 }
 
+/* The sun has no face until it rises. */
+.sun__face {
+  opacity: 0;
+}
+
+babel-tower[data-sunlit] .sun__face {
+  opacity: 1;
+}
+
 /* Risen, the cloud has gone. While the sunrise plays, script parts it. */
 babel-tower[data-sunlit]:not([data-sunrise]) .summit .cloud {
   display: none;
@@ -166,7 +175,8 @@ babel-tower[data-sunrise] .sunrise-replay {
 
 .person {
   position: absolute;
-  bottom: 1.5%;
+  /* 0.1 is DROP in lib/storey.ts: how far the floor rises at the tower's edges. */
+  bottom: calc(var(--storey-height) * (0.1 * var(--lift, 0) + 0.012));
   width: calc(var(--storey-height) * 0.08);
   height: calc(var(--storey-height) * 0.16);
   margin-left: calc(var(--storey-height) * -0.04);

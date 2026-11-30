@@ -61,7 +61,7 @@ function flame(angle: number, colour: string, flip: boolean): string {
   </g>`;
 }
 
-/** A calm, wide-awake face, engraved in a few lines. */
+/** The disc, and on it a calm, wide-awake face engraved in a few lines. The face is its own group: it stays hidden until the sunrise. */
 function face(): string {
   const eye = (x: number) => `
     <path d="M${x - 17} -14q17-15 34 0q-17 12-34 0z" fill="#fff8de" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>
@@ -77,6 +77,7 @@ function face(): string {
     <circle r="112" fill="url(#sun-hatch)" mask="url(#sun-rim)"/>
     <circle r="112" fill="none" stroke="${INK}" stroke-width="2.4"/>
     <circle r="104" fill="none" stroke="${INK}" stroke-width=".7" stroke-dasharray="2 3"/>
+    <g class="sun__face">
     ${eye(-38)}${eye(38)}
     <path d="M-4 -24c-3 16-8 26-11 33q8 9 18 3" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M10 8q5 2 4 6" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>
@@ -85,7 +86,8 @@ function face(): string {
     <path d="M-24 38q12-6 24-1q12-5 24 1q-12 14-24 13q-12 1-24-13z" fill="#ff6f61" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>
     <path d="M-24 38q24 7 48 0" fill="none" stroke="${INK}" stroke-width="1.3"/>
     <path d="M-30 37q-4 0-6 4M30 37q4 0 6 4" fill="none" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>
-    <path d="M-22 76q22 12 44 0" fill="none" stroke="${INK}" stroke-width="1" stroke-linecap="round"/>`;
+    <path d="M-22 76q22 12 44 0" fill="none" stroke="${INK}" stroke-width="1" stroke-linecap="round"/>
+    </g>`;
 }
 
 export function sunSvg(): string {
@@ -119,6 +121,6 @@ export function sunSvg(): string {
       <g class="sun__spikes">${spikes.join('')}</g>
       <g class="sun__flames">${flames.join('')}</g>
     </g>
-    <g class="sun__face">${face()}</g>
+    <g class="sun__disc">${face()}</g>
   </svg>`;
 }

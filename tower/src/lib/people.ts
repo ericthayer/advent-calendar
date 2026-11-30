@@ -3,6 +3,7 @@
  * small enough that the tower reads as enormous. Placement is seeded by the
  * storey number, so everyone stands in the same spot on every visit.
  */
+import { liftAt } from './storey';
 import { SPECTRUM } from './sun';
 
 export type Pose = 'stand' | 'walk' | 'wave' | 'cheer' | 'carry';
@@ -22,8 +23,8 @@ export type Person = {
 const POSES: readonly Pose[] = ['stand', 'walk', 'wave', 'cheer', 'carry'];
 const SKIN = ['#f3d2b3', '#d9a47c', '#a86b45', '#6e4126', '#f6e0c8'] as const;
 
-/** Spots on the floor, as % of the storey's width, clear of the door and its frame. */
-const FLOOR_ODD = [4, 28, 33, 67, 73, 80, 88, 95];
+/** Spots on the floor, as % of the storey's width, clear of the door and of the stairs on the right. */
+const FLOOR_ODD = [4, 10, 18, 25, 32, 91, 96];
 
 /** The door sits in the middle third; nobody stands in front of it. */
 export const DOOR_ZONE = [36, 64] as const;
@@ -38,7 +39,7 @@ function seeded(seed: number): () => number {
   };
 }
 
-/** Everyone on storey `day`. Even storeys have their stairs on the right, so the floor plan mirrors. */
+/** Everyone on storey `day`. Even storeys have their stairs on the left, so the floor plan mirrors. */
 export function peopleFor(day: number, top = 24): Person[] {
   const random = seeded(day);
   const pick = <T>(list: readonly T[]): T => list[Math.floor(random() * list.length)]!;
@@ -49,7 +50,7 @@ export function peopleFor(day: number, top = 24): Person[] {
   for (let i = 0; i < count && spots.length; i++) {
     const [at] = spots.splice(Math.floor(random() * spots.length), 1);
     // Keep neighbours from standing on each other's toes.
-    for (let j = spots.length - 1; j >= 0; j--) if (Math.abs(spots[j]! - at!) < 7) spots.splice(j, 1);
+    for (let j = spots.length - 1; j >= 0; j--) if (Math.abs(spots[j]! - at!) < 6) spots.splice(j, 1);
     people.push(person(at!));
   }
   if (random() < 0.55) people.push({ ...person(undefined), pose: 'walk', step: Math.floor(random() * 6), facing: 1 });
@@ -70,7 +71,8 @@ export function peopleFor(day: number, top = 24): Person[] {
 
 /** One person, drawn from the sprite. Floor people go in the storey; climbers go in the flight. */
 export function personHtml(p: Person): string {
-  const place = p.step === undefined ? `left:${p.at}%` : `--step:${p.step}`;
+  // The floor rises toward the tower's edges; --lift keeps feet on it.
+  const place = p.step === undefined ? `left:${p.at}%;--lift:${liftAt(p.at! / 100).toFixed(3)}` : `--step:${p.step}`;
   return `<svg class="person${p.step === undefined ? '' : ' person--climbing'}" viewBox="0 -1 12 25" style="${place};--coat:${p.coat};--skin:${p.skin}"><g${p.facing < 0 ? ' transform="matrix(-1 0 0 1 12 0)"' : ''}><use href="#person-${p.pose}"/>${p.hat ? '<use href="#person-hat"/>' : ''}</g></svg>`;
 }
 

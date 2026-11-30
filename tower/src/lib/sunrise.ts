@@ -16,7 +16,7 @@ export type Sunrise = { done: Promise<void>; skip: () => void };
 /** Puts the tower in, or out of, its sunlit end state with nothing in between. */
 export function setSunlit(tower: HTMLElement, lit: boolean): void {
   tower.toggleAttribute('data-sunlit', lit);
-  gsap.set(tower.querySelectorAll('.summit__sun, .sun__rays, .sun__spike, .person, .summit .cloud'), { clearProps: 'transform,opacity,filter' });
+  gsap.set(tower.querySelectorAll('.summit__sun, .sun__rays, .sun__face, .sun__spike, .person, .summit .cloud'), { clearProps: 'transform,opacity,filter' });
   tower.querySelector<HTMLElement>('.tower-rays')?.style.removeProperty('--reveal');
 }
 
@@ -55,6 +55,8 @@ export function playSunrise(tower: HTMLElement): Sunrise {
   gsap.set(cover, { x: 0, xPercent: 0, opacity: 1 });
   // Back to how it waited before day 24: small, uncoloured, behind the cloud.
   gsap.set(sun, { scale: 0.4, transformOrigin: '50% 100%', filter: 'grayscale(1)' });
+  const face = tower.querySelector('.sun__face');
+  gsap.set(face, { opacity: 0 });
   gsap.set(tower.querySelectorAll('.sun__spike'), { scale: 0.35, svgOrigin: '0 0' });
   gsap.set(people, { scaleY: 0, opacity: 0, transformOrigin: '50% 100%' });
   towerRays.style.setProperty('--reveal', '0px');
@@ -89,6 +91,8 @@ export function playSunrise(tower: HTMLElement): Sunrise {
     .to(cover, { xPercent: (i) => (i % 2 ? 130 : -130), opacity: 0, duration: 2.2, ease: 'power2.inOut', stagger: 0.08 }, rise - 0.3)
     .to(sun, { scale: 1, duration: 2.2, ease: 'power3.out' }, rise + 0.3)
     .to(sun, { filter: 'grayscale(0)', duration: 1.6, ease: 'power1.inOut' }, rise + 0.5)
+    // Its face appears only now.
+    .to(face, { opacity: 1, duration: 1.2, ease: 'power1.out' }, rise + 0.9)
     .to(tower.querySelectorAll('.sun__spike'), { scale: 1, svgOrigin: '0 0', duration: 1.4, ease: 'back.out(1.8)', stagger: 0.04 }, rise + 0.7)
     .fromTo(tower.querySelector('.sun__rays'), { rotate: -50, svgOrigin: '0 0' }, { rotate: 0, svgOrigin: '0 0', duration: 2.8, ease: 'power2.out' }, rise + 0.5)
     // Colour floods out from it, over everything.

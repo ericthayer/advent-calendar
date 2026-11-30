@@ -6,6 +6,7 @@ import { animateSky, openDoor } from '../lib/motion';
 import { peopleFor, peopleSprite, personHtml } from '../lib/people';
 import { placeholderArt } from '../lib/placeholder';
 import { sunSvg } from '../lib/sun';
+import { storeyArt, storeyDefs } from '../lib/storey';
 import { playSunrise, setSunlit, type Sunrise } from '../lib/sunrise';
 import type { Status } from '../lib/store';
 
@@ -28,6 +29,9 @@ export class BabelTower extends HTMLElement {
     this.innerHTML = this.#template();
     this.#refresh(false);
     animateSky(this);
+    // The storeys are drawn at their real size, so they are redrawn when it changes.
+    new ResizeObserver(() => this.#draw()).observe(this.querySelector('.tower')!);
+    this.#draw();
 
     this.addEventListener('click', (event) => {
       if ((event.target as Element).closest('.sunrise-replay')) return void this.sunrise();
@@ -43,6 +47,25 @@ export class BabelTower extends HTMLElement {
     document.addEventListener('visibilitychange', () => !document.hidden && this.#refresh(true));
     window.addEventListener('focus', () => this.#refresh(true));
     this.#schedule();
+  }
+
+  #drawn = '';
+
+  #draw(): void {
+    const storeys = [...this.querySelectorAll<HTMLElement>('.storey')];
+    const sizes = storeys.map((storey) => [storey.offsetWidth, storey.offsetHeight] as const);
+    const key = sizes.join('|');
+    if (key === this.#drawn || !sizes[0]?.[0]) return;
+    this.#drawn = key;
+    // Measure everything first, then write, so the browser lays out once.
+    const door = storeys[0]!.querySelector<HTMLElement>('.door')!;
+    const doorWidth = door.offsetWidth + 2 * (parseFloat(getComputedStyle(door).getPropertyValue('--frame')) || 8) + 6;
+    storeys.forEach((storey, index) => {
+      const [width, height] = sizes[index]!;
+      const art = storey.querySelector<SVGElement>('.storey__art')!;
+      art.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      art.innerHTML = storeyArt(width, height, doorWidth, index % 2 === 1);
+    });
   }
 
   doorFor(day: number): HTMLButtonElement | null {
@@ -127,10 +150,8 @@ export class BabelTower extends HTMLElement {
       const art = work.media?.poster ?? (work.media?.type === 'image' ? work.media.src : placeholderArt(day));
       return `
         <li class="storey" data-status="sealed" style="--i:${(index / (config.days - 1)).toFixed(4)}">
-          <span class="storey__arcade" aria-hidden="true"></span>
-          <span class="storey__shade" aria-hidden="true"></span>
+          <svg class="storey__art" aria-hidden="true" focusable="false"></svg>
           <span class="storey__flight" aria-hidden="true">${people.filter((p) => p.step !== undefined).map(personHtml).join('')}</span>
-          <span class="storey__cornice" aria-hidden="true"></span>
           <span class="storey__people" aria-hidden="true">${people.filter((p) => p.step === undefined).map(personHtml).join('')}</span>
           <button class="door" type="button" data-day="${day}">
             <span class="door__inside"><img class="door__art" src="${escapeHtml(art)}" alt="" decoding="async" /></span>
@@ -171,7 +192,7 @@ export class BabelTower extends HTMLElement {
         <button class="button sunrise-replay" type="button" hidden>Watch the sun rise again</button>
       </div>
       <div class="tower-rays" aria-hidden="true"></div>
-      ${peopleSprite()}
+      ${peopleSprite()}${storeyDefs()}
       <div class="sky" aria-hidden="true">${sky}</div>`;
   }
 }

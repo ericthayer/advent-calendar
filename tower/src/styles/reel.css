@@ -1,0 +1,110 @@
+/* A storey's slideshow: three pictures in the same lit frame, one at a time. */
+
+.reel {
+  position: relative;
+  display: grid;
+  container-type: inline-size;
+}
+
+.reel__frames {
+  display: grid;
+  height: 100%;
+}
+
+.reel__frame {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.45s var(--ease-out),
+    visibility 0s linear 0.45s;
+}
+
+.reel__frame[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s var(--ease-out);
+}
+
+.reel__frame > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Top right, clear of the words card in the bottom left. */
+.reel__controls {
+  position: absolute;
+  top: clamp(0.5rem, 1.6vw, 1.25rem);
+  right: clamp(0.5rem, 1.6vw, 1.25rem);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 100vmax;
+  background: rgb(0 0 0 / 0.82);
+  transition: opacity 0.3s;
+}
+
+/* Neighbouring storeys show their picture only; their controls are out of reach. */
+.slide:not([data-current]) .reel__controls {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.reel__count {
+  min-width: 3.5em;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  font: italic 400 1.05rem/1 var(--display);
+  color: var(--paper-lit);
+  font-variant-numeric: lining-nums;
+}
+
+.reel__nav {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid #8d8d86;
+  border-radius: 100vmax;
+  background: none;
+  color: var(--paper-lit);
+  cursor: pointer;
+}
+
+.reel__nav:hover {
+  background: var(--paper-lit);
+  color: #000;
+}
+
+.reel__nav svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A small hero (narrow phones) keeps the controls compact but still 44px targets. */
+@container (max-width: 380px) {
+  .reel__count {
+    min-width: 3em;
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel__frame,
+  .reel__frame[data-active],
+  .reel__controls {
+    transition: none;
+  }
+}

@@ -2,6 +2,7 @@ import './styles/base.css';
 import './styles/tower.css';
 import './styles/sheets.css';
 import './styles/showcase.css';
+import './styles/reel.css';
 
 import { announce, isComplete, quizPref, store } from './app';
 import { config } from './data/config';

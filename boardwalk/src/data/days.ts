@@ -28,6 +28,7 @@ export interface DayEntry {
   /** 2–3 characters shown on the booth screen. */
   glyph: string;
   link?: { href: string; label: string };
+  extraLinks?: { href: string; label: string }[];
   slides: readonly Slide[];
 }
 
@@ -51,6 +52,7 @@ export const DAYS: readonly DayEntry[] = projects.days.map((shared) => {
     color: entry.accent,
     glyph: entry.glyph,
     ...(entry.link ? { link: entry.link } : {}),
+    ...(entry.link && entry.extraLinks?.length ? { extraLinks: entry.extraLinks } : {}),
     slides: entry.story.map((part) => ({
       heading: part.heading,
       body: part.body,

@@ -160,9 +160,9 @@ export class BwShowcase extends HTMLElement {
     const foot = h(
       'footer',
       { class: 'bw-showcase__foot' },
-      e.link
-        ? h('a', { class: 'nes-btn nes-btn--primary', href: e.link.href, target: '_blank', rel: 'noopener' }, e.link.label, h('span', { class: 'visually-hidden' }, ' (opens in a new tab)'), ' ↗')
-        : null,
+      ...(e.link ? [e.link, ...(e.extraLinks ?? [])] : []).map((link, i) =>
+        h('a', { class: i === 0 ? 'nes-btn nes-btn--primary' : 'nes-btn', href: link.href, target: '_blank', rel: 'noopener' }, link.label, h('span', { class: 'visually-hidden' }, ' (opens in a new tab)'), ' ↗'),
+      ),
       h('p', { class: 'bw-showcase__hint' }, '◀ ▶ browse · ESC back to the boardwalk'),
     );
 

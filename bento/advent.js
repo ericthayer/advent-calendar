@@ -12,6 +12,8 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const pad = (n) => String(n).padStart(2, "0");
   const byDay = (list) => Object.fromEntries(list.map((x) => [x.day, x]));
+  // Escape text that goes inside an HTML attribute (alt text and titles can hold quotes).
+  const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const proj = byDay(P), quiz = byDay(T);
 
   // ---------- clock (MST, fixed UTC−7 in December) ----------
@@ -51,7 +53,18 @@
 
   // ---------- generated art: door thumbnails always use it; the detail view shows project.image when set ----------
   function rng(seed) { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
-  const shot = (p, alt = "") => p.image ? `<img src="${p.image}" alt="${alt}" loading="lazy">` : art(p);
+  // A missing or broken image falls back to the generated art (see fallbackToArt below).
+  const shot = (p, alt = "") => p.image ? `<img src="${esc(p.image)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="1600" height="900" data-day="${p.day}">` : art(p);
+  function fallbackToArt(e) {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.dataset.day) return;
+    const tpl = document.createElement("template");
+    tpl.innerHTML = art(proj[+img.dataset.day]);
+    const svg = tpl.content.firstElementChild;
+    // The image carried the description; keep it on the art so screen readers still hear it.
+    if (img.alt) { svg.removeAttribute("aria-hidden"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", img.alt); }
+    img.replaceWith(svg);
+  }
   function art(p) {
     const [bg, a, l, s] = p.palette, r = rng(p.day * 17), W = 640, H = 360;
     let g = "";
@@ -256,8 +269,10 @@
   let list = [], idx = 0;
   function slideHTML(d) {
     const p = proj[d], q = quiz[d], a = answers[d];
-    const visit = p.href ? `<a class="btn btn-ghost" href="${p.href}" target="_blank" rel="noopener">Visit ${new URL(p.href).hostname} <svg width="14" height="14"><use href="#i-arrow"/></svg></a>` : "";
-    return `<article class="slide" data-day="${d}" aria-roledescription="slide" aria-label="${longDay(d)}: ${p.title}">
+    const visitLink = (href, text) => `<a class="btn btn-ghost" href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}<span class="sr-only"> (opens in a new tab)</span> <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>`;
+    const visit = p.links ? `<div class="visits">${p.links.map((l) => visitLink(l.href, l.label)).join("")}</div>`
+      : p.href ? visitLink(p.href, `Visit ${new URL(p.href).hostname}`) : "";
+    return `<article class="slide" data-day="${d}" aria-roledescription="slide" aria-label="${esc(`${longDay(d)}: ${p.title}`)}">
       <div class="frame">${shot(p, p.imageAlt || `Screenshot of ${p.title}`)}<span class="shine"></span></div>
       <div class="copy">
         <div><span class="k">${dayLabel(d)} · ${p.kind}${p.when ? " · " + p.when : ""}${p.client ? " · Client work" : ""}</span><h2>${p.title}</h2><p>${p.summary}</p>
@@ -276,6 +291,7 @@
     if (!s) return;
     const fresh = document.createElement("div"); fresh.innerHTML = slideHTML(d);
     s.querySelector(".side").replaceWith(fresh.querySelector(".side"));
+    if (s.getAttribute("aria-current") !== "true") $$("a, button", s).forEach((el) => (el.tabIndex = -1));
   }
   function buildTheater() {
     list = [...opened].sort((a, b) => a - b);
@@ -286,7 +302,16 @@
   function setIndex(i, { instant = false } = {}) {
     idx = Math.max(0, Math.min(list.length - 1, i));
     const slides = $$(".slide", track), d = list[idx];
-    slides.forEach((s, k) => s.setAttribute("aria-current", String(k === idx)));
+    slides.forEach((s, k) => {
+      const current = k === idx;
+      s.setAttribute("aria-current", String(current));
+      // Side slides are dimmed and their copy is hidden: keep their links out of the tab order
+      // and the accessibility tree, but leave them clickable so a tap still moves to that day.
+      if (current) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true");
+      $$("a, button", s).forEach((el) => (current ? el.removeAttribute("tabindex") : (el.tabIndex = -1)));
+    });
+    // Arrowing away while focus sat on the old slide's link would strand it in hidden content.
+    if (document.activeElement?.closest(".slide[aria-hidden='true']")) $("#theater-close").focus();
     $$("button", dots).forEach((b, k) => b.setAttribute("aria-current", String(k === idx)));
     const x = -(slides[idx].offsetLeft - slides[0].offsetLeft);
     if (animate && !instant) {
@@ -320,14 +345,26 @@
       $("#theater-close").focus();
     });
   }
+  let closing = false;
   function closeTheater() {
+    if (closing || !th.open) return;
+    closing = true;
     const d = list[idx], door = doorEl(d);
     door.scrollIntoView({ block: "center" });
-    withTransition(() => { th.close(); document.documentElement.style.overflow = ""; }, { from: frameOf(d), to: door.querySelector(".inside .art") })
-      .then(() => door.querySelector("button").focus());
+    withTransition(() => th.close(), { from: frameOf(d), to: door.querySelector(".inside .art") })
+      .then(() => door.querySelector("button").focus())
+      .finally(() => (closing = false));
   }
+  // Every close, including one the browser forces on a repeated Escape, unlocks the page
+  // scroll and puts focus back on the door that was showing.
+  th.addEventListener("close", () => {
+    document.documentElement.style.overflow = "";
+    if (!closing) doorEl(list[idx]).querySelector("button").focus();
+  });
   $("#theater-close").addEventListener("click", closeTheater);
   th.addEventListener("cancel", (e) => { e.preventDefault(); closeTheater(); });
+  track.addEventListener("error", fallbackToArt, true);
+  ambient.addEventListener("error", fallbackToArt, true);
   $("#prev").addEventListener("click", () => setIndex(idx - 1));
   $("#next").addEventListener("click", () => setIndex(idx + 1));
   dots.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) setIndex(list.indexOf(+b.dataset.go)); });

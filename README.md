@@ -37,8 +37,19 @@ Before `dev` or `build`, each app runs `npm run sync`. That copies the JSON into
 | `accent`, `glyph`, `boardwalk.*` | | booth look | |
 | `atlas.*` | | | kind, short date, door art, client label |
 | `media.hero` | hero image | | door and viewer image |
+| `media.gallery[]` | detail slideshow, 3 slides | | |
 
-`apps.tower`, `apps.boardwalk` and `apps.bento` can override any field for one app. None are in use.
+`apps.tower`, `apps.boardwalk` and `apps.bento` can override any field for one app. Image paths are relative to each app's own static folder, so images go in an override.
+
+**Tower slideshow images.** Every Tower detail view has a three-slide slideshow. Put real slides in `apps.tower.media.gallery` (up to 3 `{ "src", "alt" }`, files in `tower/public/work/`, 16:9, about 1600×900). The override replaces the whole `media` object, so repeat `hero` there if the day has one. Slide 1 falls back to `hero`; any slide still missing shows generated art.
+
+```json
+"apps": { "tower": { "media": { "gallery": [
+  { "src": "work/05-1.jpg", "alt": "Lit Fiber home page" },
+  { "src": "work/05-2.jpg", "alt": "Service tile opening into its detail sheet" },
+  { "src": "work/05-3.jpg", "alt": "The static fallback page" }
+] } } }
+```
 
 ### Why a JSON file and not Netlify DB
 

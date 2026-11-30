@@ -69,7 +69,7 @@ export class BwWorld extends HTMLElement {
     }
     const sc = this.#santaCruz;
     const glider = sc.glider();
-    this.#scroller = h('div', { class: 'bw-world__scroller' }, sc.logRide.el, sc.dipper.el, sc.waveJammer, sc.colonnade, sc.pirateShip, glider, this.#track, sc.client, this.#npcs.el);
+    this.#scroller = h('div', { class: 'bw-world__scroller' }, sc.logRide.el, sc.dipper.el, sc.waveJammer, sc.pirateShip, sc.colonnade, glider, this.#track, sc.client, this.#npcs.el);
     this.append(buildSky(), sc.sky.badge, h('div', { class: 'bw-world__sea', 'aria-hidden': 'true' }), this.#scenery, this.#scroller, sc.sky.hit, this.player, sc.surf);
 
     this.#scroller.addEventListener('scroll', () => this.#kick(), { passive: true });

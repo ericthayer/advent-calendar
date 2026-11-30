@@ -94,7 +94,7 @@
    and clipped there, so its right edge bleeds off screen at the last booth. */
 .bw-colonnade {
   --bleed: calc(64px * var(--booth-scale, 1));
-  --colonnade-w: calc(var(--colonnade-cells) * 4px * var(--booth-scale, 1));
+  --colonnade-w: calc(var(--colonnade-cells) * var(--colonnade-cell, 4px) * var(--booth-scale, 1));
 
   position: absolute;
   bottom: var(--deck-h);

@@ -7,7 +7,7 @@ import { LOG_BOAT } from './sprites-santa-cruz.js';
 /**
  * Log flume in the spirit of the Boardwalk's Cave Train corner: a green
  * trough on green steel pillars climbs out past a low rock outcrop with a
- * cave mouth (it fills the gap after the Dec 2 shop) and a pinwheel sign, runs high over the shops, then
+ * cave mouth (it fills the gap after the Dec 2 shop), runs high over the shops, then
  * drops behind the Dec 5 shop into a splash pool. Original pixel art.
  */
 const W = 270;
@@ -28,9 +28,8 @@ const FLUME: readonly (readonly [number, number])[] = [
 const TOP_START = 50;
 const DROP_START = 204;
 const POOL_X = 244;
-/** Rock outcrop and pinwheel, centred in the gap after the Dec 2 shop. */
+/** Rock outcrop, centred in the gap after the Dec 2 shop. */
 const ROCK_X = 75;
-const WHEEL: readonly [number, number, number] = [ROCK_X, 94, 11];
 
 const rockTop = (x: number): number => {
   const d = x - ROCK_X;
@@ -53,24 +52,9 @@ function art(): string[] {
   }
   g.rect(ROCK_X - 16, 0, ROCK_X + 16, 1, 'h');
   for (let x = ROCK_X - 16; x <= ROCK_X + 16; x += 3) g.set(x, 1, 'k');
-  /* Pinwheel sign on a post above the rock */
-  const [wx, wy, wr] = WHEEL;
-  g.rect(wx, rockTop(wx), wx + 1, wy, 'k');
-  for (let x = wx - wr; x <= wx + wr; x += 1) {
-    for (let y = wy - wr; y <= wy + wr; y += 1) {
-      const r = Math.hypot(x - wx, y - wy);
-      if (r > wr + 0.4) continue;
-      const a = Math.atan2(y - wy, x - wx) + Math.PI;
-      if (r > wr - 0.8) g.set(x, y, 'k');
-      else if (r > wr - 2.2) g.set(x, y, Math.floor((a / (2 * Math.PI)) * 24) % 2 === 0 ? 'w' : 'y');
-      else if (r < 1.6) g.set(x, y, 'y');
-      else g.set(x, y, Math.floor(((a + r * 0.32) / (2 * Math.PI)) * 12) % 2 === 0 ? 'p' : 'v');
-    }
-  }
   /* Green steel pillars wherever the trough is above the ground */
   for (let x = 6; x < W; x += 18) {
     const floor = profileAt(FLUME, x);
-    if (Math.abs(x - wx) < wr + 3) continue;
     for (let y = rockTop(x); y < floor; y += 1) {
       g.set(x, y, 'k');
       g.set(x + 1, y, 'e');

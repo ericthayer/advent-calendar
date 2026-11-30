@@ -24,10 +24,23 @@
           <span data-author></span>
         </p>
         <div class="plate__body">
-          <p>
-            Each story holds something I designed or built this year. One door opens by itself every night of advent,
-            at midnight Mountain Time, starting at the bottom.
-          </p>
+          <div class="plate__intro">
+            <p>
+              Each story holds something I designed or built this year. One door opens by itself every night of advent,
+              at midnight Mountain Time, starting at the bottom.
+            </p>
+            <button type="button" class="plate__why-toggle" popovertarget="why-tower">Why a tower?</button>
+            <div class="why-pop" id="why-tower" popover role="dialog" aria-labelledby="why-tower-title">
+              <h2 class="why-pop__title" id="why-tower-title">Why a tower?</h2>
+              <p>
+                Because we are building one. Every AI tool we take into our work adds a storey and widens the view.
+                Babel stalled when its builders stopped understanding each other. So we keep talking, and climb anyway.
+              </p>
+              <button type="button" class="why-pop__close" popovertarget="why-tower" popovertargetaction="hide">
+                Close
+              </button>
+            </div>
+          </div>
           <div class="plate__quiz">
             <p>
               Can’t wait? Any sealed door will open if you answer its question about the
@@ -40,10 +53,6 @@
             </button>
             <p class="switch__note" id="quiz-toggle-note">Off: sealed doors open early without a question.</p>
           </div>
-          <p class="plate__why">
-            Why a tower? Because we are building one. With every AI tool we take into our work we reach a little
-            higher, toward something god-like. Babel is the story of how that went last time. Climb anyway.
-          </p>
         </div>
       </header>
 

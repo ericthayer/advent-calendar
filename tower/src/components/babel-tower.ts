@@ -4,7 +4,10 @@ import { workFor } from '../data/works';
 import { starSvg } from '../lib/art';
 import { isUnlocked, nextUnlock, now } from '../lib/clock';
 import { animateSky, gsap, openDoor, reducedMotion, revealSummit, spinStar, wait } from '../lib/motion';
+import { peopleFor, peopleSprite, personHtml } from '../lib/people';
 import { placeholderArt } from '../lib/placeholder';
+import { sunSvg } from '../lib/sun';
+import { playSunrise, setSunlit, type Sunrise } from '../lib/sunrise';
 import type { Status } from '../lib/store';
 
 export type StoreySelect = { day: number; status: Status; door: HTMLButtonElement };
@@ -21,6 +24,8 @@ export class BabelTower extends HTMLElement {
   #earned = false;
   #summitDue = false;
   #opening = new Map<number, Promise<void>>();
+  #reached = false;
+  #sunrise: Sunrise | null = null;
 
   connectedCallback(): void {
     this.innerHTML = this.#template();
@@ -28,6 +33,7 @@ export class BabelTower extends HTMLElement {
     animateSky(this);
 
     this.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('.sunrise-replay')) return void this.sunrise();
       const door = (event.target as Element).closest<HTMLButtonElement>('.door');
       if (!door) return;
       const day = Number(door.dataset.day);
@@ -85,6 +91,14 @@ export class BabelTower extends HTMLElement {
       }
     }
 
+    const reached = this.sunReached();
+    if (reached !== this.#reached) {
+      this.#reached = reached;
+      // Reaching day 24 just now is the parent's to celebrate; a reset puts the sun down.
+      if (!reached) this.setSunlit(false);
+      else if (animate) this.dispatchEvent(new CustomEvent('sun-reached', { bubbles: true }));
+    }
+
     const earned = isComplete();
     if (earned !== this.#earned) {
       this.#earned = earned;
@@ -116,17 +130,39 @@ export class BabelTower extends HTMLElement {
     await wait(reducedMotion() ? 300 : 1400);
   }
 
+  /** True once storey 24 is open, by the clock or by answering its question. */
+  sunReached(): boolean {
+    return this.#statuses.get(config.days) !== 'sealed';
+  }
+
+  setSunlit(lit: boolean): void {
+    this.#sunrise?.skip();
+    setSunlit(this, lit);
+    this.querySelector<HTMLElement>('.sunrise-replay')!.hidden = !lit;
+  }
+
+  /** The day 24 reward: sun up, colour, and back down past everyone. Resolves when it is over or skipped. */
+  sunrise(): Promise<void> {
+    if (this.#sunrise) return this.#sunrise.done;
+    this.querySelector<HTMLElement>('.sunrise-replay')!.hidden = false;
+    const sunrise = playSunrise(this);
+    this.#sunrise = sunrise;
+    return sunrise.done.finally(() => (this.#sunrise = null));
+  }
+
   #template(): string {
     const storeys = Array.from({ length: config.days }, (_, index) => {
       const day = index + 1;
       const work = workFor(day);
+      const people = peopleFor(day, config.days);
       const art = work.media?.poster ?? (work.media?.type === 'image' ? work.media.src : placeholderArt(day));
       return `
         <li class="storey" data-status="sealed" style="--i:${(index / (config.days - 1)).toFixed(4)}">
           <span class="storey__arcade" aria-hidden="true"></span>
           <span class="storey__shade" aria-hidden="true"></span>
-          <span class="storey__flight" aria-hidden="true"></span>
+          <span class="storey__flight" aria-hidden="true">${people.filter((p) => p.step !== undefined).map(personHtml).join('')}</span>
           <span class="storey__cornice" aria-hidden="true"></span>
+          <span class="storey__people" aria-hidden="true">${people.filter((p) => p.step === undefined).map(personHtml).join('')}</span>
           <button class="door" type="button" data-day="${day}">
             <span class="door__inside"><img class="door__art" src="${escapeHtml(art)}" alt="" decoding="async" /></span>
             <span class="door__leaf door__leaf--left"></span>
@@ -159,10 +195,14 @@ export class BabelTower extends HTMLElement {
     return `
       <div class="ground" aria-hidden="true"></div>
       <ol class="tower" aria-label="The tower, day 1 at the bottom">${storeys}</ol>
-      <div class="summit" aria-hidden="true">
-        <div class="summit__plinth">${starSvg()}</div>
+      <div class="summit">
+        <div class="summit__sun" aria-hidden="true">${sunSvg()}</div>
+        <div class="summit__plinth" aria-hidden="true">${starSvg()}</div>
         ${cover}
+        <button class="button sunrise-replay" type="button" hidden>Watch the sun rise again</button>
       </div>
+      <div class="tower-rays" aria-hidden="true"></div>
+      ${peopleSprite()}
       <div class="sky" aria-hidden="true">${sky}</div>`;
   }
 }

@@ -3,6 +3,7 @@ import './styles/tower.css';
 import './styles/sheets.css';
 import './styles/showcase.css';
 import './styles/reel.css';
+import './styles/sunrise.css';
 
 import { announce, isComplete, store } from './app';
 import { config } from './data/config';
@@ -44,8 +45,56 @@ async function celebrateIfDue(): Promise<boolean> {
   await closeShowcase();
   announce(`You answered all ${config.days} questions. The summit is clear.`);
   await tower.celebrate();
+  await sunriseIfDue();
   ledger.open();
   return true;
+}
+
+// --- Day 24: the sun comes up ---------------------------------------------
+
+const SUNRISE_SEEN = 'advent-tower:sunrise-seen';
+/** ?sunrise plays the reward on load whatever the date, for checking it. */
+const sunriseForced = new URLSearchParams(location.search).has('sunrise');
+let sunriseDue = false;
+/** Counts the visitor's own steps in progress, so the sun waits for them to finish. */
+let busy = 0;
+
+function sunriseSeen(): boolean {
+  try {
+    return localStorage.getItem(SUNRISE_SEEN) === '1';
+  } catch {
+    return false;
+  }
+}
+
+async function sunriseIfDue(): Promise<boolean> {
+  if (!sunriseDue) return false;
+  sunriseDue = false;
+  await closeShowcase();
+  try {
+    localStorage.setItem(SUNRISE_SEEN, '1');
+  } catch {
+    // Without storage the sun simply rises again next visit.
+  }
+  announce('Day 24. The sun is up over the tower, and people have come out on every storey.');
+  await tower.sunrise();
+  return true;
+}
+
+tower.addEventListener('sun-reached', () => {
+  if (sunriseSeen()) return tower.setSunlit(true);
+  sunriseDue = true;
+  if (!busy) void sunriseIfDue();
+});
+
+/** Runs one of the visitor's own steps, holding the sunrise until it is done. */
+async function step(run: () => Promise<void>): Promise<void> {
+  busy++;
+  try {
+    await run();
+  } finally {
+    busy--;
+  }
 }
 
 // --- Doors, questions, the showcase ---------------------------------------
@@ -86,12 +135,14 @@ async function unseal(day: number): Promise<boolean> {
   return true;
 }
 
-tower.addEventListener('storey-select', async (event) => {
-  const { day, status, door } = (event as CustomEvent<StoreySelect>).detail;
-  if (status === 'sealed' && !(await unseal(day))) return;
-  if (await celebrateIfDue()) return;
-  openShowcase(day, door.querySelector<HTMLElement>('.door__art'));
-});
+tower.addEventListener('storey-select', (event) =>
+  step(async () => {
+    const { day, status, door } = (event as CustomEvent<StoreySelect>).detail;
+    if (status === 'sealed' && !(await unseal(day))) return;
+    if ((await celebrateIfDue()) || (await sunriseIfDue())) return;
+    openShowcase(day, door.querySelector<HTMLElement>('.door__art'));
+  }),
+);
 
 showcase.addEventListener('answer-request', async (event) => {
   await gate.ask((event as CustomEvent<{ day: number }>).detail.day);
@@ -131,14 +182,24 @@ async function route(): Promise<void> {
   // A link to a storey that is still sealed leads to its question.
   history.replaceState(null, '', location.pathname + location.search);
   tower.doorFor(day)?.scrollIntoView({ block: 'center' });
-  if ((await unseal(day)) && !(await celebrateIfDue())) openShowcase(day, tower.doorFor(day)?.querySelector<HTMLElement>('.door__art'));
+  await step(async () => {
+    if (!(await unseal(day)) || (await celebrateIfDue()) || (await sunriseIfDue())) return;
+    openShowcase(day, tower.doorFor(day)?.querySelector<HTMLElement>('.door__art'));
+  });
 }
 
 window.addEventListener('popstate', () => void route());
 
 history.scrollRestoration = 'manual';
 tower.scrollToClimb();
-void route();
+void route().then(() => {
+  if (!tower.sunReached() && !sunriseForced) return;
+  // A link straight to a storey is not interrupted; the sun waits for the next visit.
+  if (sunriseForced || (!sunriseSeen() && parseDayHash(location.hash) === null)) {
+    sunriseDue = true;
+    void sunriseIfDue();
+  } else tower.setSunlit(true);
+});
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => void navigator.serviceWorker.register('./sw.js').catch(() => undefined));

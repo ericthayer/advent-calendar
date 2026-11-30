@@ -122,18 +122,22 @@ export function storeyArt(width: number, height: number, doorWidth: number, stai
     // The cornice: a row of whole blocks, however wide the face.
     const [low, high] = [CORNICE * height, height];
     parts.push(`<path d="M${at(x0, low)}L${at(x0, high)}L${at(x1, high)}L${at(x1, low)}z" fill="${PAPER}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`);
+    // A capping slab along the top: the floor of the storey above, seen edge on. The blocks hang
+    // from its underside like dentils, so the band reads as part of the floor, not a loose frieze.
+    const cap = high - 0.055 * height;
     const blocks = wholeCount(span, 0.26 * height);
     const block = span / blocks;
     for (let i = 0; i < blocks; i++) {
       const left = x0 + block * (i + 0.12);
       const right = left + block * 0.58;
       const side = right + block * 0.2;
-      const [foot, head] = [low + 0.03 * height, high - 0.045 * height];
+      const [foot, head] = [low + 0.03 * height, cap];
       parts.push(
-        `<path d="M${at(right, foot)}L${at(right, head)}L${at(side, head + 0.03 * height)}L${at(side, foot + 0.03 * height)}z" fill="${INK}"/>`,
+        `<path d="M${at(right, foot)}L${at(right, head)}L${at(side, head)}L${at(side, foot + 0.03 * height)}z" fill="${INK}"/>`,
         `<path d="M${at(left, foot)}L${at(left, head)}L${at(right, head)}L${at(right, foot)}z" fill="${LIT}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/>`,
       );
     }
+    parts.push(`<path d="M${at(x0, cap)}L${at(x0, high)}L${at(x1, high)}L${at(x1, cap)}z" fill="${LIT}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`);
     // The corner where this face meets the next.
     parts.push(`<path d="M${at(x0, 0)}L${at(x0, height)}M${at(x1, 0)}L${at(x1, height)}" stroke="${INK}" stroke-width="1.5"/>`);
   }

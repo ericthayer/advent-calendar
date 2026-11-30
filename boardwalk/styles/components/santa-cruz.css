@@ -284,7 +284,8 @@
 .bw-logride {
   position: absolute;
   bottom: var(--deck-h);
-  left: calc(var(--start) + var(--d0) * var(--spacing) - 40px * var(--booth-scale, 1));
+  /* Station sits behind the Dec 1 shop; the climb starts in the gap after it */
+  left: calc(var(--start) + var(--d0) * var(--spacing) - 280px * var(--booth-scale, 1));
   z-index: 1;
   width: var(--logride-w);
   height: var(--logride-h);

@@ -194,7 +194,7 @@ export class BabelTower extends HTMLElement {
         <div class="summit__plinth" aria-hidden="true"></div>
         <div class="summit__sun" aria-hidden="true">${sunSvg()}</div>
         ${cover}
-        <button class="button sunrise-replay" type="button" hidden>Watch the sun rise again</button>
+        <button class="button sunrise-replay" type="button" hidden>Watch the sun shine again</button>
       </div>
       <div class="tower-rays" aria-hidden="true"></div>
       ${peopleSprite()}${storeyDefs()}

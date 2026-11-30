@@ -23,7 +23,7 @@ export function isComplete(): boolean {
 
 const dateFormat = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long' });
 
-/** "7 December" for storey 7. */
+/** "December 7" for day 7. */
 export function unlockDateLabel(day: number): string {
   return dateFormat.format(new Date(config.year, 11, day));
 }

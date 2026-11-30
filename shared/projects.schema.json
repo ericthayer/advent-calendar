@@ -40,7 +40,7 @@
             }
           ]
         },
-        "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "Boardwalk booth screen colour." },
+        "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "Boardwalk booth screen color." },
         "glyph": { "type": "string", "maxLength": 3, "description": "Boardwalk booth screen text." },
         "boardwalk": {
           "type": "object",

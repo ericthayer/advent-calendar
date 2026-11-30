@@ -1,6 +1,6 @@
 # Project candidates
 
-Every project any of the calendars has listed, and where it ended up. Rebuilt on 29 November 2026 from the repo, because the first draft of this file was never committed.
+Every project any of the calendars has listed, and where it ended up. Rebuilt on November 29, 2026 from the repo, because the first draft of this file was never committed.
 
 `projects.json` is the Atlas draft (`archive/atlas-advent/data.js`), which Eric confirmed as the source of truth. Its 24 titles, palettes, tags and summaries match that draft entry for entry, apart from the copy edits listed at the end.
 
@@ -48,7 +48,7 @@ Every project any of the calendars has listed, and where it ended up. Rebuilt on
 |---|---|
 | ethayer.design v2 | Kept as day 24, ethayer.design |
 | Ask-Eric chat agent | Merged into day 24 (the chat agent on the new site) |
-| Univia | The prize for answering all 24 questions, and day 1 since 30 November 2026 (replacing the Integrity design system) |
+| Univia | The prize for answering all 24 questions, and day 1 since November 30, 2026 (replacing the Integrity design system) |
 | tharness | Kept as day 20 |
 | Token Map: Schematic Paper | Merged into day 21, Token Map |
 | Token Map: Signal Room | Merged into day 21, Token Map |
@@ -75,7 +75,7 @@ The "left out" reasons are inferred from what the Atlas draft dropped. Nothing i
 
 ## Edits made while finalizing
 
-Copy changes to `summary`, which the Tower and Bento show on its own, with no neighbouring day for context:
+Copy changes to `summary`, which the Tower and Bento show on its own, with no neighboring day for context:
 
 | Day | Before | After |
 |---:|---|---|
@@ -89,12 +89,12 @@ Copy changes to `summary`, which the Tower and Bento show on its own, with no ne
 
 Day 13 swap (#4): Tide Tables brand kit was effectively the same project as day 14, Slack Water, and both used teal `waves` art side by side on the Bento wall. Day 13 is now the White-label brand kit, with copy from its first Boardwalk booth and `type` door art in cream and coral. Tide Tables is no longer listed.
 
-Day 1 swap (30 November 2026): Univia replaced the Integrity design system, which is no longer listed. Days 2–6 still cover the Integrity concepts, and the design system is described in their repo.
+Day 1 swap (November 30, 2026): Univia replaced the Integrity design system, which is no longer listed. Days 2–6 still cover the Integrity concepts, and the design system is described in their repo.
 
 Apostrophes in copy are now all curly (’). The Atlas summaries used straight ones and the Boardwalk slides curly ones.
 
 ## Open questions
 
-- **Client clearance.** Days 2–6 are Integrity Infrastructure work. Confirm the client is happy to be named before 1 December.
-- **Boardwalk booth colours** (`accent`) are an 8-bit set picked for variety along the walk and don't follow the Atlas palette. Bento is the only app that shows the palette.
+- **Client clearance.** Days 2–6 are Integrity Infrastructure work. Confirm the client is happy to be named before December 1.
+- **Boardwalk booth colors** (`accent`) are an 8-bit set picked for variety along the walk and don't follow the Atlas palette. Bento is the only app that shows the palette.
 - **`projects.schema.json`** nests the per-day fields (`media`, `accent`, `atlas`…) under `reward` and has no `days` entry, so editors don't check day entries at all. Needs its own change.

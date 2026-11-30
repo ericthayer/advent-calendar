@@ -322,7 +322,7 @@ export const questions: Question[] = [
     id: 'flow',
     law: 'Flow',
     url: law('flow'),
-    prompt: 'Flow is a state of full, energised focus. What balance brings it about?',
+    prompt: 'Flow is a state of full, energized focus. What balance brings it about?',
     options: [
       'Novelty against familiarity',
       'The difficulty of the task against the skill of the person',

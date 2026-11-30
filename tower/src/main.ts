@@ -87,7 +87,7 @@ async function sunriseIfDue(): Promise<boolean> {
   } catch {
     // Without storage the sun simply rises again next visit.
   }
-  announce('Day 24. The sun is up over the tower, and people have come out on every storey.');
+  announce('Day 24. The sun is up over the tower, and people have come out on every story.');
   await tower.sunrise();
   return true;
 }

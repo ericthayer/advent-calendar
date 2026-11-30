@@ -52,7 +52,8 @@ for (const [pkg, file] of [
 
 // 6. Service worker precache
 const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
-const files = walk(dist).filter((f) => !f.endsWith('sw.js'));
+// Audio summaries stream when played, so they stay out of the install.
+const files = walk(dist).filter((f) => !f.endsWith('sw.js') && !/[\\/]audio[\\/]/.test(f));
 const hash = createHash('sha256');
 for (const f of files.sort()) hash.update(readFileSync(f));
 const version = hash.digest('hex').slice(0, 10);

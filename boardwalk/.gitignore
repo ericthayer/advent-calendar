@@ -3,3 +3,4 @@ dist/
 .netlify/
 src/data/projects.generated.*
 public/shots/
+public/audio/

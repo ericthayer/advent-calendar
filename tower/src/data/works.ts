@@ -28,6 +28,8 @@ export type Work = {
    * slide 1 falls back to `media`.
    */
   gallery: Media[];
+  /** Recorded summary under public/, from shared/audio/. */
+  audio?: string;
   /** Id of this storey's question in trivia.ts. */
   questionId: string;
 };
@@ -56,6 +58,7 @@ export const works: Work[] = projects.days.slice(0, config.days).map((shared, in
     ],
     media: hero ? { type: 'image', src: hero.src, alt: hero.alt } : undefined,
     gallery: (entry.media?.gallery ?? []).slice(0, 3).map((image) => ({ type: 'image', src: image.src, alt: image.alt })),
+    ...(entry.audio ? { audio: entry.audio.src } : {}),
     questionId: questions[index]!.id,
   };
 });

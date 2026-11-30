@@ -39,6 +39,7 @@ window.ADVENT = {
       // Several live pieces: show each by its label, since they can share a hostname.
       ...(p.link && p.extraLinks && p.extraLinks.length ? { links: [p.link, ...p.extraLinks] } : {}),
       ...(p.repo ? { repo: p.repo } : {}),
+      ...(p.audio ? { audio: p.audio.src } : {}),
       ...(p.media && p.media.hero ? { image: p.media.hero.src, imageAlt: p.media.hero.alt } : {}),
     };
   }),

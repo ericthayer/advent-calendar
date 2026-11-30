@@ -35,6 +35,8 @@ export interface DayEntry {
   extraLinks?: { href: string; label: string }[];
   /** Public source repository, shown after the live links. */
   repo?: { href: string; label: string };
+  /** Recorded summary (shared/audio/), played from the showcase footer. */
+  audio?: string;
   slides: readonly Slide[];
 }
 
@@ -60,6 +62,7 @@ export const DAYS: readonly DayEntry[] = projects.days.map((shared) => {
     ...(entry.link ? { link: entry.link } : {}),
     ...(entry.link && entry.extraLinks?.length ? { extraLinks: entry.extraLinks } : {}),
     ...(entry.repo ? { repo: entry.repo } : {}),
+    ...(entry.audio ? { audio: entry.audio.src } : {}),
     slides: entry.story.map((part, i) => {
       // Slides fall back to the project's screenshots from shared/capture.mjs: gallery first, then hero on slide 1.
       const image = part.image ?? entry.media?.gallery?.[i] ?? (i === 0 ? entry.media?.hero : undefined);

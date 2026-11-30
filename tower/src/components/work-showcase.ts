@@ -3,6 +3,7 @@ import { config } from '../data/config';
 import { type Work, works } from '../data/works';
 import { now } from '../lib/clock';
 import { reducedMotion } from '../lib/motion';
+import { listenHtml, stopListening, toggleListen } from '../lib/listen';
 import { morph } from '../lib/morph';
 import { reelHtml } from './work-reel';
 
@@ -49,6 +50,8 @@ export class WorkShowcase extends HTMLElement {
     this.#dialog.addEventListener('click', (event) => {
       const target = event.target as Element;
       if (target.closest('.show__close')) return dismiss();
+      const listen = target.closest<HTMLElement>('[data-listen]');
+      if (listen) return toggleListen(listen);
       const nav = target.closest<HTMLElement>('.show__nav');
       if (nav) return this.#step(Number(nav.dataset.step));
       const answer = target.closest<HTMLElement>('.slide__answer');
@@ -105,6 +108,7 @@ export class WorkShowcase extends HTMLElement {
     if (!this.isOpen) return Promise.resolve();
     const hero = this.current === null ? null : this.#hero(this.current);
     this.#track.querySelectorAll('video').forEach((video) => video.pause());
+    stopListening();
     this.current = null;
     this.#closing = true;
     return morph(
@@ -200,6 +204,7 @@ export class WorkShowcase extends HTMLElement {
   }
 
   #setCurrent(day: number): void {
+    if (day !== this.current) stopListening();
     this.current = day;
     for (const slide of this.#track.querySelectorAll<HTMLElement>('.slide')) {
       const active = Number(slide.dataset.day) === day;
@@ -224,6 +229,7 @@ export class WorkShowcase extends HTMLElement {
       const answered = store.answerFor(work.questionId) !== undefined;
       slide.querySelector('.slide__actions')!.innerHTML = `
         ${work.links.map(visitLinkHtml).join('')}
+        ${work.audio ? listenHtml(work.audio, 'button slide__visit', escapeHtml) : ''}
         ${
           answered
             ? `<p class="slide__answered"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>Question answered</p>`

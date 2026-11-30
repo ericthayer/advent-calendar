@@ -273,6 +273,7 @@
     const visits = p.links ? p.links.map((l) => visitLink(l.href, l.label))
       : p.href ? [visitLink(p.href, `Visit ${new URL(p.href).hostname}`)] : [];
     if (p.repo) visits.push(visitLink(p.repo.href, p.repo.label));
+    if (p.audio) visits.push(AtlasListen.html(p.audio, esc));
     const visit = visits.length > 1 ? `<div class="visits">${visits.join("")}</div>` : visits.join("");
     return `<article class="slide" data-day="${d}" aria-roledescription="slide" aria-label="${esc(`${longDay(d)}: ${p.title}`)}">
       <div class="frame">${shot(p, p.imageAlt || `Screenshot of ${p.title}`)}<span class="shine"></span></div>
@@ -302,6 +303,7 @@
   }
   function frameOf(d) { return track.querySelector(`.slide[data-day="${d}"] .frame`); }
   function setIndex(i, { instant = false } = {}) {
+    if (Math.max(0, Math.min(list.length - 1, i)) !== idx) AtlasListen.stop();
     idx = Math.max(0, Math.min(list.length - 1, i));
     const slides = $$(".slide", track), d = list[idx];
     slides.forEach((s, k) => {
@@ -376,6 +378,7 @@
   // Every close, including one the browser forces on a repeated Escape, unlocks the page
   // scroll and puts focus back on the door that was showing.
   th.addEventListener("close", () => {
+    AtlasListen.stop();
     document.documentElement.style.overflow = "";
     if (!closing) doorEl(list[idx]).querySelector("button").focus();
   });
@@ -389,6 +392,8 @@
   track.addEventListener("click", (e) => {
     const ask = e.target.closest("[data-ask]");
     if (ask) return askQuiz(+ask.dataset.ask, "inline");
+    const listen = e.target.closest("[data-listen]");
+    if (listen) return AtlasListen.toggle(listen);
     const s = e.target.closest(".slide");
     if (s && s.getAttribute("aria-current") !== "true") setIndex(list.indexOf(+s.dataset.day));
   });

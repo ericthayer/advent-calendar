@@ -64,8 +64,9 @@
 .ledger__toggle {
   position: fixed;
   z-index: 10;
-  top: max(0.75rem, env(safe-area-inset-top));
-  right: max(0.75rem, env(safe-area-inset-right));
+  /* Tucked inside the top-right corner flourish (base.css), clear of its curls. */
+  top: max(calc(var(--corner-inset) + var(--corner-size) * var(--corner-tuck, 0.32)), env(safe-area-inset-top));
+  right: max(calc(var(--corner-inset) + var(--corner-size) * var(--corner-tuck, 0.32)), env(safe-area-inset-right));
   min-height: 2.75rem;
   padding: 0.35rem 0.9rem;
   border: var(--line);

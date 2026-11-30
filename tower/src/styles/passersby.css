@@ -1,4 +1,4 @@
-/* Passersby (lib/passersby.ts): birds, balloons and a rocket crossing the sky
+/* Passersby (lib/passersby.ts): birds, balloons and a flying saucer crossing the sky
    behind the tower. GSAP owns each one's transform; the wing beat and the
    balloon's sway run on inner elements so they never fight it. */
 
@@ -48,15 +48,16 @@
   }
 }
 
-.passerby__flame {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
-  animation: passerby-flicker 0.18s steps(2) infinite alternate;
+.passerby__lights circle {
+  animation: passerby-blink 0.9s steps(1) infinite;
+}
+.passerby__lights circle:nth-child(even) {
+  animation-delay: -0.45s;
 }
 
-@keyframes passerby-flicker {
-  to {
-    transform: scaleY(0.7);
+@keyframes passerby-blink {
+  50% {
+    opacity: 0.15;
   }
 }
 

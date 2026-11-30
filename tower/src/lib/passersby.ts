@@ -1,6 +1,6 @@
 /**
  * Things that pass the tower in the distance: a flock of birds, two hot air
- * balloons and a rocket. Each waits beside one storey and crosses the sky
+ * balloons and a flying saucer. Each waits beside one storey and crosses the sky
  * when that storey scrolls into view, going either way. Drawn in the same
  * ink-on-lit-paper line as the clouds; nothing here runs with reduced motion.
  */
@@ -9,7 +9,7 @@ import { gsap, reducedMotion } from './motion';
 const INK = '#000';
 const LIT = '#f1f1ea';
 
-type Kind = 'birds' | 'balloon' | 'rocket';
+type Kind = 'birds' | 'balloon' | 'saucer';
 /** `head`: how far across (0 to 1) it already is when it appears, so the slow ones are seen at once. */
 type Passerby = { kind: Kind; style: string; seconds: number; head?: number; leftward?: boolean };
 
@@ -24,7 +24,7 @@ const PASSERSBY: Record<number, Passerby[]> = {
   ],
   13: [{ kind: 'balloon', style: 'top:-70%;--w:clamp(60px,7.5vw,96px)', seconds: 170, head: 0.2, leftward: true }],
   15: [{ kind: 'birds', style: 'top:-40%;--w:clamp(110px,13vw,170px);opacity:.8', seconds: 24, leftward: true }],
-  21: [{ kind: 'rocket', style: 'top:10%;--w:clamp(40px,5vw,64px)', seconds: 6 }],
+  21: [{ kind: 'saucer', style: 'top:10%;--w:clamp(64px,8vw,104px)', seconds: 6 }],
 };
 
 /** A gull as two curved strokes; the wing beat is a CSS animation on the inner path. */
@@ -47,15 +47,18 @@ const ART: Record<Kind, string> = {
     `<path d="M23 66l2 10M37 66l-2 10" stroke-width="1"/>` +
     `<path d="M24 76h12l-1.5 8h-9z" fill="${LIT}" stroke-width="1.3"/><path d="M27 76v8M30 76v8M33 76v8" stroke-width=".8"/>` +
     `</g></svg>`,
-  rocket:
-    // Drawn nose-up, tipped 45 degrees to the upper right, with a short trail of exhaust.
-    `<svg viewBox="0 0 80 80"><g transform="rotate(45 40 40)" fill="${LIT}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">` +
-    `<path d="M40 4c9 9 12 22 12 36v14H28V40c0-14 3-27 12-36z"/>` +
-    `<path d="M28 42l-9 10v8l9-4zM52 42l9 10v8l-9-4z"/>` +
-    `<circle cx="40" cy="28" r="5"/><path d="M33 16h14" fill="none" stroke-width="1"/>` +
-    `<path d="M33 54l2 6h10l2-6" />` +
-    `<path class="passerby__flame" d="M36 61c0 6 2 10 4 14 2-4 4-8 4-14" fill="none" stroke-width="1.2"/>` +
-    `<path d="M40 64v6" fill="none" stroke-width="1"/>` +
+  saucer:
+    // A retro flying saucer, nose tipped up into its climb: glass dome over a banded disc with
+    // portholes, a short antenna, and a few speed lines trailing behind.
+    `<svg viewBox="0 0 96 52"><g transform="rotate(-14 48 30)" stroke="${INK}" stroke-linejoin="round" stroke-linecap="round">` +
+    `<path d="M10 40h-8M14 45H6M12 35H5" fill="none" stroke-width="1"/>` +
+    `<path d="M48 6v-4" fill="none" stroke-width="1.2"/><circle cx="48" cy="2" r="1.6" fill="${INK}" stroke="none"/>` +
+    `<path d="M32 26c0-11 7-19 16-19s16 8 16 19z" fill="${LIT}" stroke-width="1.5"/>` +
+    `<path d="M40 14c2-3 5-4 8-4" fill="none" stroke-width="1"/>` +
+    `<path d="M14 32c0-4 15-7 34-7s34 3 34 7-15 7-34 7-34-3-34-7z" fill="${LIT}" stroke-width="1.5"/>` +
+    `<path d="M16 32h64" fill="none" stroke-width=".9"/>` +
+    `<g class="passerby__lights" fill="${INK}" stroke="none"><circle cx="26" cy="35.5" r="1.6"/><circle cx="37" cy="36.8" r="1.6"/><circle cx="48" cy="37.2" r="1.6"/><circle cx="59" cy="36.8" r="1.6"/><circle cx="70" cy="35.5" r="1.6"/></g>` +
+    `<path d="M38 39l-4 7M58 39l4 7M32 46h4M60 46h4" fill="none" stroke-width="1.1"/>` +
     `</g></svg>`,
 };
 
@@ -90,7 +93,7 @@ export function animatePassersby(tower: HTMLElement): void {
       const [from, to] = span(el);
       const done = () => ((busy = false), (last = performance.now()), gsap.set(el, { autoAlpha: 0 }));
       gsap.set(el, { autoAlpha: 1 });
-      if (el.classList.contains('passerby--rocket')) {
+      if (el.classList.contains('passerby--saucer')) {
         // Low on the left, then up and away off the top right, speeding as it goes.
         gsap.fromTo(el, { x: from, y: 0 }, { x: to, y: -window.innerHeight, duration: seconds, ease: 'power2.in', onComplete: done });
         return;

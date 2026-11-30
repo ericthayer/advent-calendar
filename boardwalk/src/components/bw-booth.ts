@@ -4,7 +4,9 @@ import { emit, h, pad2 } from '../lib/dom.js';
 import { quizPref } from '../lib/quiz-pref.js';
 import { reducedMotion } from '../lib/motion.js';
 import { pixelSvg } from '../lib/pixel.js';
-import { ICONS, LOCK, STAR } from '../lib/sprites.js';
+import { BOARDWALK_PALETTE } from '../lib/boardwalk-palette.js';
+import { ICONS } from '../lib/booth-art.js';
+import { LOCK, STAR } from '../lib/sprites.js';
 import { daysUntil } from '../lib/time.js';
 
 export interface BoothState {
@@ -59,7 +61,7 @@ export class BwBooth extends HTMLElement {
       pixelSvg(LOCK, { scale: 3 }),
       h('span', { class: 'bw-booth__shutter-label' }, `DAY ${dd}`),
     );
-    this.#prize = h('span', { class: 'bw-booth__prize', 'aria-hidden': 'true' }, pixelSvg(ICONS[e.kind], { scale: 4 }));
+    this.#prize = h('span', { class: 'bw-booth__prize', 'aria-hidden': 'true' }, pixelSvg(ICONS[e.kind], { scale: 2, palette: BOARDWALK_PALETTE }));
     this.#flag = h('span', { class: 'bw-booth__flag', 'aria-hidden': 'true' });
     this.#bubble = h('span', { class: 'bw-booth__bubble', 'aria-hidden': 'true' }, 'ENTER ▶');
 

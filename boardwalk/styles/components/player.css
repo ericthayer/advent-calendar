@@ -15,6 +15,13 @@ bw-player {
   transform-origin: center bottom;
 }
 
+.bw-skater-art {
+  display: block;
+  background: url("./art/skater.png") no-repeat;
+  background-size: 384px 88px;
+  image-rendering: pixelated;
+}
+
 .bw-player__frame {
   display: block;
 
@@ -48,10 +55,6 @@ bw-player[tricking] {
 .bw-player__rider,
 .bw-player__deck {
   display: block;
-
-  & svg {
-    display: block;
-  }
 }
 
 .bw-player__deck {

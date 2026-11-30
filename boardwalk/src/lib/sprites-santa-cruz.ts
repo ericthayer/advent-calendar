@@ -1,7 +1,7 @@
 /**
  * Original pixel sprites for the Santa Cruz nods: the caveman who rides the
- * Sky Glider, the client waiting at the end of the boardwalk, a wharf sea
- * lion, the point lighthouse and a surfer. Same key scheme as sprites.ts.
+ * Sky Glider, the client waiting at the end of the boardwalk, the point
+ * lighthouse and a surfer. Same key scheme as sprites.ts.
  */
 
 /** Sky Glider chair with its famous passenger. 'c' is the chair colour. */
@@ -55,33 +55,6 @@ export const CLIENT: readonly string[] = [
   '........kssk.ksk....',
   '.......kbbk.kbbk....',
   '.......kkkk.kkkk....',
-];
-
-/** Lounging sea lion, a wharf regular. Doubles as a deck obstacle. */
-export const SEA_LION: readonly string[] = [
-  '...........kkkk.',
-  '..........khhhhk',
-  '.........khwhhhk',
-  '.........khhhhlk',
-  '..kkkkkkkhhhkk..',
-  '.khhhhhhhhhhk...',
-  'khhhhhhhhhhhhk..',
-  'khhgggggggghhk..',
-  'kkhkkkkkkkhhkk..',
-  '.kk.......kk....',
-];
-
-export const SEA_LION_BARK: readonly string[] = [
-  '..........kkkk..',
-  '.........khhhhk.',
-  '........khwhhhhk',
-  '........khhhhkkk',
-  '..kkkkkkkhhhk...',
-  '.khhhhhhhhhhkk..',
-  'khhhhhhhhhhhhk..',
-  'khhgggggggghhk..',
-  'kkhkkkkkkkhhkk..',
-  '.kk.......kk....',
 ];
 
 /** Brick lighthouse on the point, with a lit lantern. */

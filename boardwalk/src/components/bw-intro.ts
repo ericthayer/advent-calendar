@@ -4,7 +4,8 @@ import { giantDipper } from '../lib/dipper.js';
 import { h } from '../lib/dom.js';
 import { reducedMotion } from '../lib/motion.js';
 import { pixelSvg } from '../lib/pixel.js';
-import { CLOUD, PLAYER_CRUISE, PLAYER_PUSH } from '../lib/sprites.js';
+import { CLOUD } from '../lib/sprites.js';
+import { SKATE_CYCLE, skaterFrame } from '../lib/skater.js';
 import { CLIENT, LIGHTHOUSE } from '../lib/sprites-santa-cruz.js';
 
 const SEEN_KEY = 'bw26:intro';
@@ -28,7 +29,7 @@ export class BwIntro extends HTMLElement {
   #dialog!: HTMLDialogElement;
   #typed!: HTMLElement;
   #skater!: HTMLElement;
-  #frames: SVGSVGElement[] = [];
+  #frames: HTMLSpanElement[] = [];
   #start!: HTMLButtonElement;
   #timeline: gsap.core.Timeline | null = null;
   #done: (() => void) | null = null;
@@ -46,10 +47,7 @@ export class BwIntro extends HTMLElement {
 
   connectedCallback(): void {
     if (this.#dialog) return;
-    const palette = config.player.palette;
-    this.#frames = [PLAYER_CRUISE, PLAYER_PUSH].map((grid, i) =>
-      pixelSvg(grid, { scale: 4, palette, className: i === 0 ? '' : 'is-off' }),
-    );
+    this.#frames = SKATE_CYCLE.map((pose, i) => skaterFrame(pose, i === 0 ? '' : 'is-off'));
     this.#skater = h('span', { class: 'bw-intro__skater' }, h('span', { class: 'bw-intro__tag' }, config.player.tag), ...this.#frames);
     this.#typed = h('p', { class: 'bw-intro__typed', 'aria-hidden': 'true' });
     this.#start = h('button', { type: 'button', class: 'nes-btn nes-btn--primary bw-intro__start', autofocus: true }, 'Press start ▶');
@@ -145,7 +143,7 @@ export class BwIntro extends HTMLElement {
   }
 
   #stride(t: number): void {
-    this.#show(Math.floor(t / 0.15) % 2);
+    this.#show(Math.floor(t / 0.15) % this.#frames.length);
   }
 
   #show(i: number): void {

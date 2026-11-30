@@ -14,8 +14,8 @@ export const config = {
   playerAnchor: 0.3,
   player: {
     tag: 'P1 ERIC',
-    /** Keys map to the sprite grid in lib/sprites.ts. */
-    palette: { c: '#F83800', b: '#0058F8', h: '#503000' },
+    /** Six-digit hex colours for the cap (c), jacket (b), and hair (h) in the skater atlas. */
+    palette: { c: '#f25538', b: '#2679bf', h: '#593947' },
   },
   /** Hometown nods to the Santa Cruz Beach Boardwalk. Positions are booth indices (0-based). */
   santaCruz: {

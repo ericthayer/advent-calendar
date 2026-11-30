@@ -1,6 +1,6 @@
 /* Passersby (lib/passersby.ts): birds, balloons and a flying saucer crossing the sky
-   behind the tower. GSAP owns each one's transform; the wing beat and the
-   balloon's sway run on inner elements so they never fight it. */
+   behind the tower. GSAP owns each one's transform; the balloon's sway runs on
+   the inner svg so it never fights it. Birds beat their wings in SMIL. */
 
 .passerby {
   position: absolute;
@@ -21,18 +21,6 @@
 /* A flock flying right to left faces that way. */
 .passerby--birds.passerby--leftward svg {
   scale: -1 1;
-}
-
-.passerby__wing {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: passerby-flap 1.3s ease-in-out infinite alternate;
-}
-
-@keyframes passerby-flap {
-  to {
-    transform: scaleY(-0.55);
-  }
 }
 
 .passerby--balloon svg {

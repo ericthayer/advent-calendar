@@ -27,16 +27,28 @@ const PASSERSBY: Record<number, Passerby[]> = {
   21: [{ kind: 'saucer', style: 'top:10%;--w:clamp(64px,8vw,104px)', seconds: 13 }],
 };
 
-/** A gull as two curved strokes; the wing beat is a CSS animation on the inner path. */
-const bird = (x: number, y: number, delay: number) =>
-  `<g transform="translate(${x} ${y})"><path class="passerby__wing" style="animation-delay:-${delay}s" d="M0 4Q4 -1 8 4Q12 -1 16 4" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+/**
+ * A gull as two curved strokes. The wings beat by changing the stroke's shape (SMIL, so Safari
+ * plays it too): up, down, up, then a glide with wings level, the way gulls fly.
+ */
+const WINGS = {
+  up: 'M0 4Q4 -1.5 8 4Q12 -1.5 16 4',
+  down: 'M0 7Q4 6.5 8 4Q12 6.5 16 7',
+  glide: 'M0 4.6Q4 2.6 8 4Q12 2.6 16 4.6',
+};
+const BEAT = [WINGS.up, WINGS.down, WINGS.up, WINGS.glide, WINGS.glide, WINGS.up].join(';');
+const bird = (x: number, y: number, delay: string) =>
+  `<g transform="translate(${x} ${y})"><path d="${WINGS.glide}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">` +
+  `<animate attributeName="d" dur="2.4s" begin="-${delay}s" repeatCount="indefinite" values="${BEAT}" keyTimes="0;.16;.32;.46;.86;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;0 0 1 1;.4 0 .6 1"/>` +
+  `<animateTransform attributeName="transform" type="translate" dur="2.4s" begin="-${delay}s" repeatCount="indefinite" values="0 0;0 -1.2;0 0.6;0 0" keyTimes="0;.3;.6;1"/>` +
+  `</path></g>`;
 
 const FLOCK: Array<[number, number]> = [
   [0, 30], [22, 20], [40, 34], [58, 8], [70, 26], [92, 16], [108, 36], [124, 4],
 ];
 
 const ART: Record<Kind, string> = {
-  birds: `<svg viewBox="0 0 142 44">${FLOCK.map(([x, y], i) => bird(x, y, (i * 0.37) % 0.9)).join('')}</svg>`,
+  birds: `<svg viewBox="0 0 142 44">${FLOCK.map(([x, y], i) => bird(x, y, ((i * 0.53) % 2.4).toFixed(2))).join('')}</svg>`,
   balloon:
     `<svg viewBox="0 0 60 86"><g fill="none" stroke="${INK}" stroke-linejoin="round" stroke-linecap="round">` +
     // Envelope, gores and a band of hatching round its waist.

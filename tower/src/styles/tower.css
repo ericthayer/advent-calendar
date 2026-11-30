@@ -242,6 +242,21 @@ babel-tower {
   pointer-events: none;
 }
 
+/* Some clouds are mirrored so the one drawing doesn't read as a stamp. The
+   mirror lives on a pseudo-element: GSAP owns the cloud's own transform for
+   drift and the summit parting, and a flipped parent would reverse those. */
+.cloud--flip {
+  background: none;
+}
+
+.cloud--flip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--art-cloud) no-repeat 50% / contain;
+  scale: -1 1;
+}
+
 .sky .cloud--behind {
   opacity: 0.75;
 }

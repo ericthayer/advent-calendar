@@ -171,19 +171,19 @@ export class BabelTower extends HTMLElement {
     const cloud = (style: string, extra = '') => `<span class="cloud ${extra}" style="${style}"></span>`;
     const sky = [
       cloud('top:8%;left:-4%;--s:1.5'),
-      cloud('top:19%;right:-6%;--s:1.1', 'cloud--behind'),
+      cloud('top:19%;right:-6%;--s:1.1', 'cloud--behind cloud--flip'),
       cloud('top:33%;left:4%;--s:.8', 'cloud--behind'),
-      cloud('top:47%;right:2%;--s:1.3'),
-      cloud('top:61%;left:-8%;--s:1.2', 'cloud--behind'),
+      cloud('top:47%;right:2%;--s:1.3', 'cloud--flip'),
+      cloud('top:61%;left:-8%;--s:1.2', 'cloud--behind cloud--flip'),
       cloud('top:76%;right:-3%;--s:.9'),
     ].join('');
 
     const cover = [
       cloud('bottom:-3%;left:50%;--s:2.4;--dx:-50%'),
-      cloud('bottom:6%;left:50%;--s:2.6;--dx:-66%'),
+      cloud('bottom:6%;left:50%;--s:2.6;--dx:-66%', 'cloud--flip'),
       cloud('bottom:22%;left:50%;--s:2.2;--dx:-30%'),
-      cloud('bottom:38%;left:50%;--s:2;--dx:-70%'),
-      cloud('bottom:12%;left:50%;--s:1.9;--dx:-10%'),
+      cloud('bottom:38%;left:50%;--s:2;--dx:-70%', 'cloud--flip'),
+      cloud('bottom:12%;left:50%;--s:1.9;--dx:-10%', 'cloud--flip'),
       cloud('bottom:52%;left:50%;--s:1.6;--dx:-44%'),
     ].join('');
 

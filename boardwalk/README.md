@@ -19,7 +19,7 @@ Clear progress with `localStorage.removeItem('bw26:v1')`.
 
 **Intro:** the title screen plays once per browser session. Add `?intro` to the URL to see it again.
 
-**Easter eggs (Santa Cruz nods):** tap the caveman on the Sky Glider or type `OOGA`; tap the GIANT DIPPER sign or type `1924`; type `SURF` for a wave; tap the sun or moon or type `SANTACRUZ` for a hometown badge (red by day, black at dusk, crescent at night). Found eggs are saved with progress.
+**Easter eggs (Santa Cruz nods):** tap the caveman on the Sky Glider or type `OOGA`; tap the GIANT DIPPER sign or type `1924`; type `SURF` for a 20-second surfing round (arrows or drag; reduced motion shows a passing wave instead); tap the sun or moon or type `SANTACRUZ` for a hometown badge (red by day, black at dusk, crescent at night). Found eggs are saved with progress. Reaching the client at the end of the boardwalk earns a handplant.
 
 ## Edit content
 

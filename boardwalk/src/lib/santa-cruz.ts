@@ -11,6 +11,7 @@ import { pixelSvg } from './pixel.js';
 import { skyGlider } from './scenery.js';
 import { skyBadge, type SkyBadge } from './sky-badge.js';
 import { CLIENT } from './sprites-santa-cruz.js';
+import { SurfGame } from './surf-game.js';
 import { bigWave } from './wave.js';
 
 const SHOUT_MS = 1800;
@@ -38,6 +39,7 @@ export class SantaCruz {
   #glider: HTMLElement | null = null;
   #stop: () => void = () => undefined;
   #surfing: Animation | null = null;
+  #surfGame: SurfGame | null = null;
   #laps = 0;
 
   constructor(host: HTMLElement) {
@@ -99,7 +101,13 @@ export class SantaCruz {
     });
   }
 
+  /** SURF: a quick surfing round; reduced motion keeps the gentler passing wave. */
   #ride(): void {
+    if (!reducedMotion()) {
+      this.#surfGame ??= new SurfGame();
+      if (!this.#surfGame.open) this.#surfGame.play();
+      return;
+    }
     const el = this.surf;
     if (this.#surfing) return;
     el.toggleAttribute('riding', true);

@@ -1,0 +1,144 @@
+/**
+ * Original pixel sprites for the Santa Cruz nods: the caveman who rides the
+ * Sky Glider, the client waiting at the end of the boardwalk, a wharf sea
+ * lion, the point lighthouse and a surfer. Same key scheme as sprites.ts.
+ */
+
+/** Sky Glider chair with its famous passenger. 'c' is the chair colour. */
+export const CAVEMAN_CHAIR: readonly string[] = [
+  '.....kk.............',
+  '.....kk..kkkkk......',
+  '.....kk.khhhhhk.....',
+  '.....kkkhhhhhhhk....',
+  '.....kkhhhssssshk...',
+  '.....kkhhsskssssk...',
+  '.....kkhhssssssssk..',
+  '.....kkhhsskkksk....',
+  '.....kkhhhsssssk....',
+  'kkkkkkkkkhhkssk.....',
+  'kcckkyyhyyyyyk......',
+  'kcckyyyyyhyyyysk..xx',
+  'kcckyhyyyyyyhkssskxx',
+  'kcckyyyyhyyyyk.kkxk.',
+  'kcckkyyyyyyhyyyyykk.',
+  'kccccccccccccsssssk.',
+  'kkkkkkkkkkkkksssssk.',
+  '............kssssk..',
+  '............kssssk..',
+  '............kssssk..',
+  '...........krrrrrk..',
+  '...........kkkkkkk..',
+];
+
+/** The client: suit, tie, briefcase, waving. Faces left toward the skater. */
+export const CLIENT: readonly string[] = [
+  '.....kkkkk......',
+  '....kgggggk..kk.',
+  '...kgggggggk.ksk',
+  '...kgsssssgk.ksk',
+  '...kskssksk..ksk',
+  '...kssssssk..ksk',
+  '....kskkssk.knk.',
+  '.....kssssk.knk.',
+  '...kkkwrwkkknk..',
+  '..knnnwrwnnnnk..',
+  '..knnnwrwnnnk...',
+  '..knnnnrnnnnk...',
+  '..knnnnnnnnnk...',
+  '..ksknnnnnnnk...',
+  '..ksknnnnnnk....',
+  '.kkhkknnnnnk....',
+  'khhhhkknknnk....',
+  'khhhhk.knknk....',
+  'khxhhk.knknk....',
+  'kkkkkk.knknk....',
+  '.......knknk....',
+  '......kkkkkkk...',
+];
+
+/** Lounging sea lion, a wharf regular. Doubles as a deck obstacle. */
+export const SEA_LION: readonly string[] = [
+  '...........kkkk.',
+  '..........khhhhk',
+  '.........khwhhhk',
+  '.........khhhhlk',
+  '..kkkkkkkhhhkk..',
+  '.khhhhhhhhhhk...',
+  'khhhhhhhhhhhhk..',
+  'khhgggggggghhk..',
+  'kkhkkkkkkkhhkk..',
+  '.kk.......kk....',
+];
+
+export const SEA_LION_BARK: readonly string[] = [
+  '..........kkkk..',
+  '.........khhhhk.',
+  '........khwhhhhk',
+  '........khhhhkkk',
+  '..kkkkkkkhhhk...',
+  '.khhhhhhhhhhkk..',
+  'khhhhhhhhhhhhk..',
+  'khhgggggggghhk..',
+  'kkhkkkkkkkhhkk..',
+  '.kk.......kk....',
+];
+
+/** Brick lighthouse on the point, with a lit lantern. */
+export const LIGHTHOUSE: readonly string[] = [
+  '....kk....',
+  '...kyyk...',
+  '..kkkkkk..',
+  '..kwyywk..',
+  '..kwyywk..',
+  '.kkkkkkkk.',
+  '..krrrrk..',
+  '..krwwrk..',
+  '..krrrrk..',
+  '..krrrrk..',
+  '.krrrrrrk.',
+  '.krrwwrrk.',
+  '.krrrrrrk.',
+  'kkkkkkkkkk',
+  'kggggggggk',
+];
+
+/** Surfer up and riding, facing right. */
+export const SURFER: readonly string[] = [
+  '.....kkk....',
+  '....khhhk...',
+  '....ksskk...',
+  '.....kssk...',
+  '...kknnnkk..',
+  '..ks.knnk.sk',
+  '.....knnk...',
+  '....knkknk..',
+  '...knk..knk.',
+  '.kkkkkkkkkkk',
+  'kyyyyyyyyyyk',
+  '.kkkkkkkkkk.',
+];
+
+/** Surfer sitting on a board, waiting for a set. */
+export const SURFER_WAIT: readonly string[] = [
+  '...kkk.....',
+  '..khhhk....',
+  '..ksskk....',
+  '...knnk....',
+  '..knnnnk...',
+  'kkkkkkkkkk.',
+  'kyyyyyyyyyk',
+  '.kkkkkkkkk.',
+];
+
+/** One car of the wooden coaster train, riders' arms up. */
+export const COASTER_CAR: readonly string[] = [
+  '..s....s....',
+  '..s.k..sk...',
+  '.kkk..kkk...',
+  '.khk..khk...',
+  'kkkkkkkkkkk.',
+  'krrrrrrrrrk.',
+  'krwwwwwwwrk.',
+  'kkkkkkkkkkk.',
+  '.kgk...kgk..',
+];

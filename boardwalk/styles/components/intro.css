@@ -1,0 +1,225 @@
+/* Title screen: dusk over the boardwalk, the client waiting at the far end. */
+.bw-intro {
+  --sky-1: #6844fc;
+  --sky-2: #d870d8;
+  --sky-3: #f8a050;
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--c-white);
+  background: var(--c-black);
+  border: 0;
+
+  &[open] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+}
+
+/* --- Scene ---------------------------------------------------------- */
+.bw-intro__scene {
+  --deck: 22%;
+
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom, transparent 56%, var(--sea-foam, #f8a8f8) 56% calc(56% + 4px), #4428bc calc(56% + 4px) 66%, #0000bc 66%),
+    linear-gradient(to bottom, var(--sky-1), var(--sky-2) 30%, var(--sky-3) 56%);
+
+  & svg {
+    display: block;
+  }
+}
+
+.bw-intro__cloud {
+  position: absolute;
+  top: 26%;
+  left: 8%;
+  opacity: 0.9;
+}
+
+.bw-intro__cloud--2 {
+  top: 18%;
+  left: 64%;
+}
+
+.bw-intro__light {
+  position: absolute;
+  top: calc(56% - 52px);
+  left: 72%;
+
+  /* Rocky point */
+  &::after {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 14px;
+    margin: -2px 0 0 -12px;
+    background: var(--c-gray);
+    border: 3px solid var(--c-black);
+    clip-path: polygon(0 100%, 12% 30%, 30% 0, 70% 0, 88% 40%, 100% 100%);
+  }
+}
+
+.bw-intro__dipper {
+  position: absolute;
+  bottom: var(--deck);
+  left: 4%;
+  opacity: 0.95;
+
+  & .bw-dipper {
+    position: relative;
+    inset: auto;
+    scale: 1;
+  }
+}
+
+.bw-intro__deck {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--deck);
+  background:
+    linear-gradient(var(--c-black) 0 4px, var(--c-gold) 4px 8px, var(--c-black) 8px 12px, transparent 12px),
+    repeating-linear-gradient(90deg, transparent 0 60px, var(--c-wood-dark) 60px 64px),
+    repeating-linear-gradient(180deg, var(--c-wood) 0 20px, var(--c-wood-mid) 20px 24px);
+}
+
+.bw-intro__skater,
+.bw-intro__client {
+  position: absolute;
+  bottom: calc(var(--deck) - 30px);
+}
+
+.bw-intro__skater {
+  left: 28%;
+
+  & .is-off {
+    display: none;
+  }
+}
+
+.bw-intro__tag {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  padding: 3px 4px;
+  font: 400 8px/1 var(--font-display);
+  white-space: nowrap;
+  background: var(--c-black);
+  translate: -50% -6px;
+}
+
+.bw-intro__client {
+  right: 6%;
+}
+
+.bw-intro__ask {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  padding: 4px 7px;
+  font: 400 12px/1 var(--font-display);
+  color: var(--c-black);
+  background: var(--c-white);
+  border: 3px solid var(--c-black);
+  translate: -50% 0;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: bw-bob 0.5s steps(2) infinite alternate;
+  }
+}
+
+/* --- Title + story box ---------------------------------------------- */
+.bw-intro__head {
+  grid-row: 1;
+  grid-column: 1;
+  z-index: 1;
+  align-self: start;
+  padding-top: clamp(1.25rem, 7vh, 4rem);
+  text-align: center;
+}
+
+.bw-intro__title {
+  margin: 0;
+  font: 400 clamp(1.5rem, 6vw, 3.5rem) / 1.1 var(--font-display);
+  color: var(--c-yellow);
+  text-shadow:
+    4px 4px 0 var(--c-red),
+    8px 8px 0 var(--c-black);
+}
+
+.bw-intro__sub {
+  margin: 0.9rem 0 0;
+  font: 400 clamp(0.55rem, 1.6vw, 0.75rem) / 1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 var(--c-black);
+}
+
+.bw-intro__box {
+  grid-row: 2;
+  grid-column: 1;
+  z-index: 1;
+  width: min(100% - 32px, 760px);
+  margin: clamp(12px, 3vh, 24px) auto clamp(16px, 4vh, 32px);
+  padding: clamp(0.9rem, 2.5vw, 1.4rem);
+}
+
+.bw-intro__typed {
+  min-height: 9em;
+  margin: 0 0 1rem;
+  white-space: pre-line;
+  font: 400 clamp(0.6rem, 1.7vw, 0.8rem) / 1.8 var(--font-display);
+}
+
+.bw-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bw-intro[data-ready] .bw-intro__start:not(:hover, :focus-visible) {
+    animation: bw-blink 0.9s steps(1) infinite;
+  }
+}
+
+@keyframes bw-blink {
+  50% {
+    background: var(--c-white);
+  }
+}
+
+@media (max-width: 640px) {
+  .bw-intro__dipper {
+    scale: 0.6;
+    transform-origin: left bottom;
+  }
+  .bw-intro__light {
+    left: 56%;
+  }
+}
+
+@media (max-height: 560px) {
+  .bw-intro__typed {
+    min-height: 0;
+  }
+  .bw-intro__head {
+    padding-top: 0.75rem;
+  }
+}

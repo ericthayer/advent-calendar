@@ -56,7 +56,21 @@
         "hero": {
           "src": "shots/day-01.webp",
           "alt": "Univia: the univia.help home page"
-        }
+        },
+        "gallery": [
+          {
+            "src": "shots/day-01.webp",
+            "alt": "Univia: the univia.help home page"
+          },
+          {
+            "src": "shots/day-01-2.webp",
+            "alt": "Univia: the univia.help home page, scrolled one screen down"
+          },
+          {
+            "src": "shots/day-01-3.webp",
+            "alt": "Univia: the Site Audit view on univia.help"
+          }
+        ]
       },
       "accent": "#F83800",
       "glyph": "UV",
@@ -268,7 +282,21 @@
         "hero": {
           "src": "shots/day-05.webp",
           "alt": "Lit Fiber: the integrity-infrastructure.netlify.app home page"
-        }
+        },
+        "gallery": [
+          {
+            "src": "shots/day-05.webp",
+            "alt": "Lit Fiber: the integrity-infrastructure.netlify.app home page"
+          },
+          {
+            "src": "shots/day-05-2.webp",
+            "alt": "Lit Fiber: the integrity-infrastructure.netlify.app home page, scrolled one screen down"
+          },
+          {
+            "src": "shots/day-05-3.webp",
+            "alt": "Lit Fiber: the integrity-infrastructure.netlify.app home page, scrolled 2 screens down"
+          }
+        ]
       },
       "accent": "#F878F8",
       "glyph": "LF",
@@ -385,7 +413,21 @@
         "hero": {
           "src": "shots/day-07.webp",
           "alt": "Yofolio on Bootstrap 6: the yofolio.design home page"
-        }
+        },
+        "gallery": [
+          {
+            "src": "shots/day-07.webp",
+            "alt": "Yofolio on Bootstrap 6: the yofolio.design home page"
+          },
+          {
+            "src": "shots/day-07-2.webp",
+            "alt": "Yofolio on Bootstrap 6: the yofolio.design home page, scrolled one screen down"
+          },
+          {
+            "src": "shots/day-07-3.webp",
+            "alt": "Yofolio on Bootstrap 6: the yofolio.design home page, scrolled 2 screens down"
+          }
+        ]
       },
       "accent": "#6844FC",
       "glyph": "B6",
@@ -730,7 +772,17 @@
         "hero": {
           "src": "shots/day-14.webp",
           "alt": "Slack Water: the app-slack-water.netlify.app home page"
-        }
+        },
+        "gallery": [
+          {
+            "src": "shots/day-14.webp",
+            "alt": "Slack Water: the app-slack-water.netlify.app home page"
+          },
+          {
+            "src": "shots/day-14-2.webp",
+            "alt": "Slack Water: the Next 30 days page on app-slack-water.netlify.app"
+          }
+        ]
       },
       "accent": "#3CBCFC",
       "glyph": "SW",
@@ -785,7 +837,21 @@
         "hero": {
           "src": "shots/day-15.webp",
           "alt": "Top Heavy Tees: the top-heavy-tees.netlify.app home page"
-        }
+        },
+        "gallery": [
+          {
+            "src": "shots/day-15.webp",
+            "alt": "Top Heavy Tees: the top-heavy-tees.netlify.app home page"
+          },
+          {
+            "src": "shots/day-15-2.webp",
+            "alt": "Top Heavy Tees: the top-heavy-tees.netlify.app home page, scrolled one screen down"
+          },
+          {
+            "src": "shots/day-15-3.webp",
+            "alt": "Top Heavy Tees: the top-heavy-tees.netlify.app home page, scrolled 2 screens down"
+          }
+        ]
       },
       "accent": "#F878F8",
       "glyph": "THT",
@@ -843,7 +909,21 @@
         "hero": {
           "src": "shots/day-16.webp",
           "alt": "Career Timeline: the work.ethayer.design home page"
-        }
+        },
+        "gallery": [
+          {
+            "src": "shots/day-16.webp",
+            "alt": "Career Timeline: the work.ethayer.design home page"
+          },
+          {
+            "src": "shots/day-16-2.webp",
+            "alt": "Career Timeline: the work.ethayer.design home page, scrolled one screen down"
+          },
+          {
+            "src": "shots/day-16-3.webp",
+            "alt": "Career Timeline: the work.ethayer.design home page, scrolled 2 screens down"
+          }
+        ]
       },
       "accent": "#F83800",
       "glyph": "CT",
@@ -901,7 +981,21 @@
         "hero": {
           "src": "shots/day-17.webp",
           "alt": "Frame Keeper: the frame-keeper.netlify.app home page"
-        }
+        },
+        "gallery": [
+          {
+            "src": "shots/day-17.webp",
+            "alt": "Frame Keeper: the frame-keeper.netlify.app home page"
+          },
+          {
+            "src": "shots/day-17-2.webp",
+            "alt": "Frame Keeper: the Leaders view on frame-keeper.netlify.app"
+          },
+          {
+            "src": "shots/day-17-3.webp",
+            "alt": "Frame Keeper: the History view on frame-keeper.netlify.app"
+          }
+        ]
       },
       "accent": "#F8B800",
       "glyph": "FK",
@@ -955,7 +1049,21 @@
         "hero": {
           "src": "shots/day-18.webp",
           "alt": "flowdex: the flowdex.works home page"
-        }
+        },
+        "gallery": [
+          {
+            "src": "shots/day-18.webp",
+            "alt": "flowdex: the flowdex.works home page"
+          },
+          {
+            "src": "shots/day-18-2.webp",
+            "alt": "flowdex: the Courses page on flowdex.works"
+          },
+          {
+            "src": "shots/day-18-3.webp",
+            "alt": "flowdex: the About page on flowdex.works"
+          }
+        ]
       },
       "accent": "#6844FC",
       "glyph": "FDX",
@@ -1111,7 +1219,21 @@
         "hero": {
           "src": "shots/day-21.webp",
           "alt": "Token Map: the token-map.netlify.app home page"
-        }
+        },
+        "gallery": [
+          {
+            "src": "shots/day-21.webp",
+            "alt": "Token Map: the token-map.netlify.app home page"
+          },
+          {
+            "src": "shots/day-21-2.webp",
+            "alt": "Token Map: the Output view on token-map.netlify.app"
+          },
+          {
+            "src": "shots/day-21-3.webp",
+            "alt": "Token Map: the DTCG JSON view on token-map.netlify.app"
+          }
+        ]
       },
       "accent": "#F8B800",
       "glyph": "TM",
@@ -1255,7 +1377,21 @@
         "hero": {
           "src": "shots/day-24.webp",
           "alt": "ethayer.design: the ethayer.design home page"
-        }
+        },
+        "gallery": [
+          {
+            "src": "shots/day-24.webp",
+            "alt": "ethayer.design: the ethayer.design home page"
+          },
+          {
+            "src": "shots/day-24-2.webp",
+            "alt": "ethayer.design: the ethayer.design home page, scrolled one screen down"
+          },
+          {
+            "src": "shots/day-24-3.webp",
+            "alt": "ethayer.design: the ethayer.design home page, scrolled 2 screens down"
+          }
+        ]
       },
       "accent": "#F83800",
       "glyph": "ET",

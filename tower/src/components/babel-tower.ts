@@ -2,6 +2,7 @@ import { announce, escapeHtml, quizPref, store, unlockDateLabel } from '../app';
 import { config } from '../data/config';
 import { workFor } from '../data/works';
 import { isUnlocked, nextUnlock, now } from '../lib/clock';
+import { floorSvg } from '../lib/floor';
 import { animateSky, openDoor } from '../lib/motion';
 import { peopleFor, peopleSprite, personHtml } from '../lib/people';
 import { placeholderArt } from '../lib/placeholder';
@@ -188,7 +189,7 @@ export class BabelTower extends HTMLElement {
     ].join('');
 
     return `
-      <div class="ground" aria-hidden="true"></div>
+      <div class="ground" aria-hidden="true">${floorSvg()}</div>
       <ol class="tower" aria-label="The tower, day 1 at the bottom">${storeys}</ol>
       <div class="summit">
         <div class="summit__plinth" aria-hidden="true"></div>

@@ -70,7 +70,7 @@ export class Npcs {
 
   constructor(hooks: NpcHooks) {
     this.#hooks = hooks;
-    const slots = shuffle(Array.from({ length: config.days - 1 }, (_, i) => i + 0.5)).slice(0, COUNT).sort((a, b) => a - b);
+    const slots = shuffle(Array.from({ length: config.days - 1 }, (_, i) => i + 0.5).filter((s) => s !== config.santaCruz.surferAt)).slice(0, COUNT).sort((a, b) => a - b);
     const kinds = shuffle([...KINDS, ...Array.from({ length: COUNT - KINDS.length }, () => FILLERS[Math.floor(Math.random() * FILLERS.length)] ?? 'trash')]);
     slots.forEach((slot, i) => this.#add(kinds[i] ?? 'trash', slot));
   }

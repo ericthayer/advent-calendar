@@ -6,16 +6,18 @@ import { LOG_BOAT } from './sprites-santa-cruz.js';
 
 /**
  * Log flume in the spirit of the Boardwalk's Cave Train corner: a covered
- * loading station with a line of riders waiting, perched above the Dec 1
- * shop, then a green trough on green steel pillars climbs past a low rock
+ * loading station behind the Dec 1 shop, with riders queuing up a stair from
+ * the boardwalk, then a green trough on green steel pillars climbs past a low rock
  * outcrop with a cave mouth (the gap after the Dec 2 shop), runs high over
  * the shops, and drops behind the Dec 5 shop into a splash pool. Original
  * pixel art.
  */
 const W = 330;
 const H = 118;
-/** Loading station: trough height and length, high enough to peek over the Dec 1 awning. */
-const STATION_Y = 66;
+/** Loading station: trough height and length, tucked low behind the Dec 1 shop. */
+const STATION_Y = 22;
+/** Foot of the stair the queue climbs, near the shop's right edge. */
+const STAIR_X = 40;
 const STATION_END = 50;
 /** [x, height] of the trough floor, in cells from the ground. */
 const FLUME: readonly (readonly [number, number])[] = [
@@ -45,32 +47,42 @@ const rockTop = (x: number): number => {
 /** Shirt colours for the riders waiting in line. */
 const QUEUE = ['r', 'b', 'y', 'e', 'p', 'v', 'r', 'w'] as const;
 
-/** Covered loading platform with riders lined up beside the trough. */
+/**
+ * Covered loading platform behind the Dec 1 shop. Riders wait on the
+ * boardwalk at its foot and climb a stair up to it; the end of the line
+ * peeks out in the gap after the shop.
+ */
 function station(g: ReturnType<typeof grid>): void {
   const deck = STATION_Y + 5;
   const roof = deck + 16;
   /* Deck, posts and a striped roof */
   g.rect(0, deck - 1, STATION_END + 2, deck - 1, 'h');
-  for (const x of [1, Math.floor(STATION_END / 2), STATION_END]) g.rect(x, deck, x, roof - 1, 'k');
+  for (const x of [1, Math.floor(STATION_END / 2), STATION_END]) g.rect(x, 0, x, roof - 1, 'k');
   for (let x = -1; x <= STATION_END + 3; x += 1) {
     g.set(x, roof, 'k');
     g.set(x, roof + 1, Math.floor(x / 4) % 2 ? 'w' : 'e');
     g.set(x, roof + 2, Math.floor(x / 4) % 2 ? 'w' : 'e');
     g.set(x, roof + 3, 'k');
   }
-  /* Riders in line, facing the loading end */
+  /* Stair from the boardwalk up to the platform, rising toward the station */
+  for (let i = 0; i < deck; i += 2) {
+    const x = STAIR_X - Math.round((i / deck) * (STAIR_X - STATION_END + 2));
+    g.rect(x - 2, i, x + 1, i, 'h');
+    g.set(x + 2, i, 'k');
+  }
+  /* Riders in line on the boardwalk, facing the stair */
   QUEUE.forEach((shirt, i) => {
-    const x = 4 + i * 5;
+    const x = STAIR_X + 4 + i * 5;
     const hair = i % 3 === 0 ? 'y' : i % 3 === 1 ? 'h' : 'k';
-    g.rect(x, deck, x, deck + 2, 'n');
-    g.rect(x + 2, deck, x + 2, deck + 2, 'n');
-    g.rect(x, deck + 3, x + 2, deck + 6, shirt);
-    g.rect(x, deck + 7, x + 2, deck + 8, 's');
-    g.rect(x, deck + 9, x + 2, deck + 9, hair);
-    if (i % 4 === 1) g.set(x + 3, deck + 6, 's');
+    g.rect(x, 0, x, 2, 'n');
+    g.rect(x + 2, 0, x + 2, 2, 'n');
+    g.rect(x, 3, x + 2, 6, shirt);
+    g.rect(x, 7, x + 2, 8, 's');
+    g.rect(x, 9, x + 2, 9, hair);
+    if (i % 4 === 1) g.set(x - 1, 6, 's');
   });
-  /* Stair down the back for the line to climb */
-  for (let i = 0; i < STATION_Y; i += 3) g.rect(-1, i, 0, i, 'h');
+  /* Stanchion posts along the queue */
+  for (let i = 0; i <= QUEUE.length; i += 2) g.rect(STAIR_X + 3 + i * 5, 0, STAIR_X + 3 + i * 5, 4, 'y');
 }
 
 function art(): string[] {

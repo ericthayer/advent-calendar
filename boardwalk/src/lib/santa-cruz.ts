@@ -10,7 +10,7 @@ import { reducedMotion } from './motion.js';
 import { pixelSvg } from './pixel.js';
 import { skyGlider } from './scenery.js';
 import { skyBadge, type SkyBadge } from './sky-badge.js';
-import { CLIENT } from './sprites-santa-cruz.js';
+import { CLIENT, SURFER_STAND } from './sprites-santa-cruz.js';
 import { SurfGame } from './surf-game.js';
 import { bigWave } from './wave.js';
 
@@ -33,6 +33,8 @@ export class SantaCruz {
   /** Casino-style colonnade behind the client at the end of the boardwalk. */
   readonly colonnade: HTMLElement = colonnade();
   readonly surf: HTMLElement = bigWave();
+  /** Surfer on the boardwalk who hints at the SURF egg when the skater rolls by. */
+  readonly surfer: HTMLElement;
   /** Sun / moon tap target and the badge it pops. */
   readonly sky: SkyBadge = skyBadge(() => this.play('sky'));
   #host: HTMLElement;
@@ -57,6 +59,19 @@ export class SantaCruz {
       h('span', { class: 'bw-client__tag' }, 'CLIENT'),
     );
     this.client.style.setProperty('--o', String(config.days - 1 + config.santaCruz.clientOffset));
+    this.surfer = h(
+      'div',
+      { class: 'bw-surfer' },
+      h(
+        'div',
+        { class: 'bw-surfer__bubble', role: 'group', 'aria-label': 'Surfer says' },
+        h('p', { class: 'bw-surfer__line' }, 'Dude, the point is firing!'),
+        h('p', { class: 'bw-surfer__how' }, 'Type ', h('kbd', {}, 'S U R F'), ' any time, or hit the button.'),
+        h('button', { type: 'button', class: 'nes-btn bw-surfer__go', tabindex: -1, onclick: () => this.play('surf') }, 'SURF!'),
+      ),
+      h('span', { class: 'bw-surfer__sprite', 'aria-hidden': 'true' }, pixelSvg(SURFER_STAND, { scale: 4 })),
+    );
+    this.surfer.style.setProperty('--o', String(config.santaCruz.surferAt));
   }
 
   glider(): HTMLElement | null {
@@ -78,6 +93,13 @@ export class SantaCruz {
   stop(): void {
     this.#stop();
     clearInterval(this.#laps);
+  }
+
+  /** Opens the surfer's hint while the skater is within reach of him. */
+  surferNear(near: boolean): void {
+    if (near === this.surfer.hasAttribute('talking')) return;
+    this.surfer.toggleAttribute('talking', near);
+    this.surfer.querySelector<HTMLButtonElement>('.bw-surfer__go')?.setAttribute('tabindex', near ? '0' : '-1');
   }
 
   /** The skater reached the last booth: the client waves them over. */

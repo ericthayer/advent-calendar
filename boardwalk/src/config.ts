@@ -27,6 +27,8 @@ export const config = {
     waveJammerAt: 5,
     /** Sky Glider towers (Dec 16 to Dec 22). */
     gliderTowers: [15, 17, 19, 21],
+    /** Surfer on the boardwalk just past the Wave Jammer (gap after Dec 7) who hints at the SURF egg. NPC slot, so obstacles skip it. */
+    surferAt: 6.5,
     /** Pirate ship straddles this booth and the next (Dec 23 and Dec 24). */
     pirateAt: 22,
     /** Client stands this far past the last booth, in booth pitches. */

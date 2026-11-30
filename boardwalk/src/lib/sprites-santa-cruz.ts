@@ -119,6 +119,25 @@ export const SURFER: readonly string[] = [
   '.kkkkkkkkkk.',
 ];
 
+/** Surfer standing on the boardwalk with a longboard upright beside him. */
+export const SURFER_STAND: readonly string[] = [
+  '.........kk.',
+  '..kkk...kyyk',
+  '.khhhk..kyyk',
+  '.ksskk..kyyk',
+  '..kssk..kyyk',
+  '.kkbbkk.kryk',
+  'ks.bb.sk.kyyk',
+  '...bb..skyyk',
+  '..kbbk..kyyk',
+  '..kssk..kyyk',
+  '..ks.sk.kyyk',
+  '..ks.sk.kyyk',
+  '..ks.sk.kyyk',
+  '.kkk.kkk.kk.',
+]
+;
+
 /** Surfer sitting on a board, waiting for a set. */
 export const SURFER_WAIT: readonly string[] = [
   '...kkk.....',

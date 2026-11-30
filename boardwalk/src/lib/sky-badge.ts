@@ -4,8 +4,8 @@ import { pixelSvg } from './pixel.js';
 
 /**
  * Sun / moon easter egg: tapping the sun (or the moon at night) morphs it
- * into a hometown "SANTA CRUZ" badge in the same spot; tapping again morphs
- * it back. It's an original pixel homage in
+ * into a hometown "SANTA CRUZ" badge in the same spot, behind the boardwalk
+ * art. It morphs back on its own after a few seconds, or on the next tap. It's an original pixel homage in
  * the site's display font, not the skate company's logo. One colourway per
  * sky phase, picked in CSS from bw-app[data-sky]:
  *   day   red disc, yellow lettering
@@ -14,6 +14,8 @@ import { pixelSvg } from './pixel.js';
  */
 const R = 28;
 type Variant = 'day' | 'dusk' | 'night';
+/** How long the badge stays before morphing back to the sun / moon. */
+const HOLD_MS = 4000;
 
 function disc(variant: Variant): string[] {
   const size = R * 2 + 1;
@@ -62,8 +64,11 @@ export function skyBadge(onTap: () => void): SkyBadge {
     ...discs,
     h('span', { class: 'bw-skyegg__word' }, h('span', {}, 'SANTA'), h('span', {}, 'CRUZ')),
   );
+  let timer = 0;
   const toggle = (): void => {
-    badge.toggleAttribute('showing');
+    window.clearTimeout(timer);
+    const on = badge.toggleAttribute('showing');
+    if (on) timer = window.setTimeout(() => badge.toggleAttribute('showing', false), HOLD_MS);
   };
   return { hit, badge, toggle };
 }

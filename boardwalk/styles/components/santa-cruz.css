@@ -562,7 +562,8 @@
 }
 
 /* --- Sun / moon easter egg: the sun (or moon) morphs into a hometown
-   badge in place, and back again on the next tap. ------------------- */
+   badge in place, behind the boardwalk art, and back after 4 s or on
+   the next tap. ---------------------------------------------------- */
 .bw-skyegg__hit {
   position: absolute;
   top: calc(9% - 8px);
@@ -582,7 +583,6 @@
   position: absolute;
   top: calc(9% - 38px);
   right: calc(12% - 38px);
-  z-index: 3;
   width: 136px;
   height: 136px;
   pointer-events: none;

@@ -32,7 +32,7 @@ Clear progress with `localStorage.removeItem('bw26:v1')`.
 | Santa Cruz sprites (caveman, client, sea lion, lighthouse, surfer) | `src/lib/sprites-santa-cruz.ts` |
 | Intro story lines | `src/components/bw-intro.ts` (`STORY`) |
 | Easter egg codes and toasts | `src/lib/eggs.ts` |
-| Coaster position, client line | `src/config.ts` (`santaCruz`) |
+| Ride positions (log ride, coaster, Wave Jammer, Sky Glider towers), client line | `src/config.ts` (`santaCruz`) |
 
 To add screenshots, give a `story` part in `shared/projects.json` an `image: { "src": "./media/x.webp", "alt": "…" }`. Files in `public/` are copied over and precached.
 
@@ -44,8 +44,9 @@ bw-app        orchestrator: intro, arrival, Denver-midnight unlocks, booth flow,
 ├─ bw-hud     status bar, countdown, install prompt, toast + live region
 ├─ bw-world   horizontal scroller, parallax scenery, keyboard nav, glide
 │  ├─ bw-booth ×24   door states, shutter animation, accessible labels
-│  ├─ Sky Glider     chairlift over ride booths (landmark: 'sky-glider' in days.ts), caveman rider
-│  ├─ Santa Cruz     wooden coaster, big wave, colonnade and client past booth 24, egg codes (lib/santa-cruz.ts)
+│  ├─ Sky Glider     chairlift from Dec 16 (config.santaCruz.gliderTowers), caveman rider
+│  ├─ Santa Cruz     log ride (Dec 1), wooden coaster (Dec 8), Wave Jammer (Dec 13), big wave, colonnade and client past booth 24, egg codes (lib/santa-cruz.ts)
+│  ├─ Pirate Ship    swinging ship on the Dec 24 finale booth (lib/pirate-ship.ts)
 │  ├─ NPCs           random trash, gulls, workers, strollers, one sea lion (lib/npcs.ts)
 │  └─ bw-player      sprite frames + trick rig (tap 1×/2×/3×: ollie, shove-it, kickflip)
 ├─ bw-trivia  <dialog>: gate mode (locked) or bonus mode (open)
@@ -55,7 +56,7 @@ bw-app        orchestrator: intro, arrival, Denver-midnight unlocks, booth flow,
 
 - Components use light DOM with tag-scoped CSS in `styles/components/*`, so View Transitions can pair the booth screen with the showcase stage.
 - `lib/carousel.ts` follows the scroll-snap carousel pattern: native scrolling, settles on `scrollend`, polite status, finite navigation, focus redirected when an end button disables.
-- Reduced motion disables the morph, glide, tilt, wheel spin and waves, shows the intro story at once with no iris, parks the coaster train on its lift hill, and holds the big wave still. End states are always applied.
+- Reduced motion disables the morph, glide, tilt, pirate ship swing, Wave Jammer spin, log ride and waves, shows the intro story at once with no iris, parks the coaster train on its lift hill, and holds the big wave still. End states are always applied.
 
 ## Before launch
 

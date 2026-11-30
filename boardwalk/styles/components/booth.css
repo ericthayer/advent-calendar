@@ -275,24 +275,72 @@ bw-booth:not([open]) .bw-booth__roof {
   filter: saturate(0.7) brightness(0.92);
 }
 
-/* --- Ride: Ferris wheel behind the booth --------------------------- */
-.bw-wheel {
+/* --- Ride: pirate ship behind the finale booth --------------------- */
+.bw-pirate {
   position: absolute;
   bottom: 196px;
   left: 50%;
   z-index: -1;
+  width: 264px;
+  height: 290px;
   translate: -50% 0;
   pointer-events: none;
+
+  & svg {
+    display: block;
+  }
 }
 
-.bw-wheel__svg {
-  display: block;
-}
-
-.bw-wheel__rotor {
-  transform-origin: 60px 60px;
+/* Hull and arms pendulum from the frame's apex. */
+.bw-pirate__swing {
+  position: absolute;
+  top: 17px;
+  left: 0;
+  width: 264px;
+  transform-origin: 132px 0;
+  rotate: -18deg;
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: bw-spin 30s steps(120) infinite;
+    animation: bw-swing 2.8s ease-in-out infinite alternate;
+  }
+}
+
+.bw-pirate__arms {
+  height: 160px;
+}
+
+.bw-pirate__hull {
+  position: absolute;
+  top: 92px;
+  left: 72px;
+}
+
+.bw-pirate__frame {
+  position: absolute;
+  inset: 0;
+}
+
+.bw-pirate__sign {
+  position: absolute;
+  top: 40px;
+  left: 150px;
+  font: 400 12px/1 var(--font-display);
+  white-space: nowrap;
+  color: var(--c-red);
+  text-shadow:
+    2px 0 0 var(--c-white),
+    -2px 0 0 var(--c-white),
+    0 2px 0 var(--c-white),
+    0 -2px 0 var(--c-white),
+    3px 3px 0 var(--c-black);
+  rotate: 14deg;
+}
+
+@keyframes bw-swing {
+  from {
+    rotate: -34deg;
+  }
+  to {
+    rotate: 34deg;
   }
 }

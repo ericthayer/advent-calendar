@@ -1,6 +1,8 @@
 import { config } from '../config.js';
 import { colonnade } from './colonnade.js';
 import { giantDipper, type Dipper } from './dipper.js';
+import { logRide, type LogRide } from './log-ride.js';
+import { waveJammer } from './wave-jammer.js';
 import { emit, h } from './dom.js';
 import { listenForCodes, type EggDetail, type EggId } from './eggs.js';
 import { reducedMotion } from './motion.js';
@@ -14,12 +16,15 @@ const SHOUT_MS = 1800;
 const LAP_MS = 22_000;
 
 /**
- * Hometown set pieces placed in the world: the Giant Dipper style coaster,
+ * Hometown set pieces placed in the world: the log flume, the Giant Dipper
+ * style coaster, the Wave Jammer,
  * the caveman on the Sky Glider, the big wave, and the client waiting at the
  * end of the boardwalk. Owns the easter egg effects and emits `bw:egg`.
  */
 export class SantaCruz {
   readonly dipper: Dipper;
+  readonly logRide: LogRide = logRide();
+  readonly waveJammer: HTMLElement = waveJammer();
   readonly client: HTMLElement;
   /** Casino-style colonnade behind the client at the end of the boardwalk. */
   readonly colonnade: HTMLElement = colonnade();
@@ -34,6 +39,8 @@ export class SantaCruz {
     this.#host = host;
     this.dipper = giantDipper(4, () => this.play('dipper'));
     this.dipper.el.style.setProperty('--d0', String(config.santaCruz.dipperAt));
+    this.logRide.el.style.setProperty('--d0', String(config.santaCruz.logRideAt));
+    this.waveJammer.style.setProperty('--d0', String(config.santaCruz.waveJammerAt));
     this.client = h(
       'span',
       { class: 'bw-client', 'aria-hidden': 'true' },
@@ -44,8 +51,8 @@ export class SantaCruz {
     this.client.style.setProperty('--o', String(config.days - 1 + config.santaCruz.clientOffset));
   }
 
-  glider(towers: readonly number[]): HTMLElement | null {
-    this.#glider = skyGlider(towers, () => this.play('caveman'));
+  glider(): HTMLElement | null {
+    this.#glider = skyGlider(config.santaCruz.gliderTowers, () => this.play('caveman'));
     return this.#glider;
   }
 
@@ -54,7 +61,9 @@ export class SantaCruz {
     this.#stop = listenForCodes((id) => this.play(id));
     clearInterval(this.#laps);
     this.#laps = window.setInterval(() => {
-      if (!document.hidden) void this.dipper.ride(false);
+      if (document.hidden) return;
+      void this.dipper.ride(false);
+      window.setTimeout(() => void this.logRide.ride(), LAP_MS / 2);
     }, LAP_MS);
   }
 

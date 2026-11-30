@@ -3,7 +3,7 @@ import type { DayEntry } from '../data/days.js';
 import { emit, h, pad2 } from '../lib/dom.js';
 import { reducedMotion } from '../lib/motion.js';
 import { pixelSvg } from '../lib/pixel.js';
-import { ferrisWheel } from '../lib/scenery.js';
+import { pirateShip } from '../lib/pirate-ship.js';
 import { ICONS, LOCK, STAR } from '../lib/sprites.js';
 import { daysUntil } from '../lib/time.js';
 
@@ -82,7 +82,8 @@ export class BwBooth extends HTMLElement {
     );
     this.#button.addEventListener('click', () => emit<ActivateDetail>(this, 'bw:activate', { day: e.day }));
 
-    if (e.landmark === 'ferris-wheel') this.append(ferrisWheel());
+    /* The finale landmark is drawn as the swinging pirate ship. */
+    if (e.landmark === 'ferris-wheel') this.append(pirateShip());
     this.append(this.#button);
   }
 

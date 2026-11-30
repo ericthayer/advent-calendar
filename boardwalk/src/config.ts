@@ -19,8 +19,14 @@ export const config = {
   },
   /** Hometown nods to the Santa Cruz Beach Boardwalk. Positions are booth indices (0-based). */
   santaCruz: {
-    /** The wooden coaster spans four booths starting at this index. */
-    dipperAt: 1,
+    /** Log flume, just after Dec 1. */
+    logRideAt: 1,
+    /** The wooden coaster spans four booths starting at this index (Dec 8). */
+    dipperAt: 7,
+    /** Wave Jammer spinner, in the gap after this booth (Dec 13). */
+    waveJammerAt: 12,
+    /** Sky Glider towers (Dec 16 to Dec 22). */
+    gliderTowers: [15, 17, 19, 21],
     /** Client stands this far past the last booth, in booth pitches. */
     clientOffset: 0.62,
     clientLine: 'YOU MADE IT!',

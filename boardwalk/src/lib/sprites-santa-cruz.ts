@@ -142,3 +142,38 @@ export const COASTER_CAR: readonly string[] = [
   'kkkkkkkkkkk.',
   '.kgk...kgk..',
 ];
+
+/** Hollowed-log boat with two riders, for the log flume. */
+export const LOG_BOAT: readonly string[] = [
+  '...kkk....kkk....',
+  '..khhhk..kyyyk...',
+  '..ksssk..ksssk...',
+  '...kbk....krk....',
+  'kkkkkkkkkkkkkkkk.',
+  'kxhxxxxhxxxxhxxxk',
+  'kxxxxhxxxxhxxxxxk',
+  '.kkkkkkkkkkkkkkk.',
+];
+
+/** Pirate ship hull, side view, with a mast and a black flag. */
+export const PIRATE_SHIP: readonly string[] = [
+  '..................kk..........',
+  '..................kkkkk.......',
+  '..................kkwkk.......',
+  '..................kkkkk.......',
+  '..................kh..........',
+  '..............kkkkkhkkkk......',
+  '..............kwwwwhwwwk......',
+  '..............kwwwwhwwwk......',
+  '..............kwwwwhwwwk......',
+  '...............kwwwhwwk.......',
+  '................kkkhkk........',
+  '.kk...............h........kk.',
+  '.kxkkkkkkkkkkkkkkkhkkkkkkkkxk.',
+  '.kxxxxxxxxxxxxxxxxxxxxxxxxxxk.',
+  '.krrrrrrrrrrrrrrrrrrrrrrrrrrk.',
+  '..kxxkyxxkyxxkyxxkyxxkyxxkxk..',
+  '..khhhhhhhhhhhhhhhhhhhhhhhhk..',
+  '...khhhhhhhhhhhhhhhhhhhhhhk...',
+  '....kkkkkkkkkkkkkkkkkkkkkk....',
+];

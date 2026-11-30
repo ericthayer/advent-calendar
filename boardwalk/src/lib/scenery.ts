@@ -1,6 +1,6 @@
 import { h } from './dom.js';
 import { mulberry32 } from './motion.js';
-import { pixelSvg, svgEl } from './pixel.js';
+import { pixelSvg } from './pixel.js';
 import { CLOUD, GLIDER_CHAIR, MOON, PALM, SUN } from './sprites.js';
 import { CAVEMAN_CHAIR, LIGHTHOUSE, SURFER_WAIT } from './sprites-santa-cruz.js';
 
@@ -77,35 +77,6 @@ export function buildSky(): HTMLElement {
     h('span', { class: 'bw-sky__sun' }, pixelSvg(SUN, { scale: 6 })),
     h('span', { class: 'bw-sky__moon' }, pixelSvg(MOON, { scale: 6 })),
   );
-}
-
-/** A crisp-edged Ferris wheel for "ride" booths. */
-export function ferrisWheel(): HTMLElement {
-  const svg = svgEl('svg', { viewBox: '0 0 120 132', width: 264, height: 290, 'shape-rendering': 'crispEdges', class: 'bw-wheel__svg' });
-  svg.setAttribute('aria-hidden', 'true');
-  svg.append(
-    svgEl('path', { d: 'M60 60 L26 132 M60 60 L94 132', stroke: '#000', 'stroke-width': 6, fill: 'none' }),
-    svgEl('path', { d: 'M60 60 L26 132 M60 60 L94 132', stroke: '#FCFCFC', 'stroke-width': 2, fill: 'none' }),
-  );
-  const rotor = svgEl('g', { class: 'bw-wheel__rotor' });
-  rotor.append(
-    svgEl('circle', { cx: 60, cy: 60, r: 52, fill: 'none', stroke: '#000', 'stroke-width': 7 }),
-    svgEl('circle', { cx: 60, cy: 60, r: 52, fill: 'none', stroke: '#F83800', 'stroke-width': 3 }),
-    svgEl('circle', { cx: 60, cy: 60, r: 30, fill: 'none', stroke: '#FCFCFC', 'stroke-width': 2 }),
-  );
-  const cars = ['#F8B800', '#0058F8', '#F878F8', '#00A800'];
-  for (let i = 0; i < 8; i += 1) {
-    const a = (i / 8) * Math.PI * 2;
-    const x = 60 + Math.cos(a) * 52;
-    const y = 60 + Math.sin(a) * 52;
-    rotor.append(
-      svgEl('line', { x1: 60, y1: 60, x2: x, y2: y, stroke: '#FCFCFC', 'stroke-width': 2 }),
-      svgEl('rect', { x: x - 6, y: y - 5, width: 12, height: 10, fill: cars[i % 4] ?? '#F8B800', stroke: '#000', 'stroke-width': 2 }),
-    );
-  }
-  rotor.append(svgEl('rect', { x: 54, y: 54, width: 12, height: 12, fill: '#F8B800', stroke: '#000', 'stroke-width': 2 }));
-  svg.append(rotor);
-  return h('span', { class: 'bw-wheel', 'aria-hidden': 'true' }, svg);
 }
 
 const CHAIR_COLORS = ['#F83800', '#F8B800', '#0058F8', '#00A800', '#F878F8'];

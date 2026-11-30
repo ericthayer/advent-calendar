@@ -278,3 +278,145 @@
   background: var(--c-yellow);
   translate: -50% 0;
 }
+
+/* --- Log flume (after Dec 1) ---------------------------------------- */
+.bw-logride {
+  position: absolute;
+  bottom: var(--deck-h);
+  left: calc(var(--start) + var(--d0) * var(--spacing) - 40px * var(--booth-scale, 1));
+  z-index: 1;
+  width: var(--logride-w);
+  height: var(--logride-h);
+  scale: var(--booth-scale, 1);
+  transform-origin: left bottom;
+  pointer-events: none;
+
+  & svg {
+    display: block;
+  }
+}
+
+.bw-logride__boat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  offset-distance: var(--top);
+  offset-anchor: 50% 100%;
+  offset-rotate: auto;
+}
+
+.bw-logride__splash {
+  position: absolute;
+  bottom: 24px;
+  left: var(--pool-x);
+  width: 72px;
+  height: 56px;
+  background:
+    linear-gradient(var(--c-white) 0 0) 8px 24px / 8px 8px no-repeat,
+    linear-gradient(var(--c-white) 0 0) 28px 4px / 8px 12px no-repeat,
+    linear-gradient(var(--c-white) 0 0) 48px 16px / 8px 8px no-repeat,
+    linear-gradient(var(--sea-foam) 0 0) 16px 40px / 40px 12px no-repeat;
+  visibility: hidden;
+
+  &[splashing] {
+    visibility: visible;
+  }
+}
+
+.bw-logride__sign,
+.bw-jammer__sign {
+  position: absolute;
+  padding: 4px 6px;
+  font: 400 8px/1 var(--font-display);
+  white-space: nowrap;
+  color: var(--c-white);
+  border: 3px solid var(--c-black);
+  translate: -50% 0;
+}
+
+.bw-logride__sign {
+  bottom: 322px;
+  left: 330px;
+  background: var(--c-wood-dark);
+}
+
+/* --- Wave Jammer (between the Dipper and the Sky Glider) ------------- */
+.bw-jammer {
+  position: absolute;
+  bottom: var(--deck-h);
+  left: calc(var(--start) + var(--d0) * var(--spacing) + 262px * var(--booth-scale, 1) - 140px * var(--booth-scale, 1));
+  z-index: 1;
+  width: 280px;
+  height: 400px;
+  scale: var(--booth-scale, 1);
+  transform-origin: left bottom;
+  pointer-events: none;
+
+  & svg {
+    display: block;
+  }
+}
+
+.bw-jammer__pedestal {
+  position: absolute;
+  bottom: 0;
+  left: 108px;
+}
+
+.bw-jammer__deck {
+  position: absolute;
+  bottom: 290px;
+  left: 0;
+  width: 280px;
+  height: 80px;
+  transform-origin: 50% 50%;
+  rotate: -9deg;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: bw-jam 3.2s ease-in-out infinite alternate;
+  }
+}
+
+.bw-jammer__seat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  offset-anchor: 50% 85%;
+  offset-rotate: 0deg;
+  offset-distance: calc(var(--k) * 100%);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: bw-orbit 3.6s linear infinite;
+    animation-delay: calc(var(--k) * -3.6s);
+  }
+}
+
+.bw-jammer__hub {
+  position: absolute;
+  top: 8px;
+  left: 110px;
+}
+
+.bw-jammer__sign {
+  bottom: 264px;
+  left: 140px;
+  background: var(--c-blue);
+}
+
+@keyframes bw-orbit {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes bw-jam {
+  from {
+    rotate: -10deg;
+  }
+  to {
+    rotate: 10deg;
+  }
+}

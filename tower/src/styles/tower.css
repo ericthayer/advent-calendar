@@ -142,6 +142,10 @@ babel-tower {
     0 0 0 var(--frame) var(--paper-lit),
     0 0 0 calc(var(--frame) + 1.5px) var(--ink);
   overflow: hidden;
+  /* The frame is a box-shadow, which would also run along the floor and over the
+     cornice blocks of the storey below. Clip it off at the floor line so the jambs
+     stand on the floor, like a doorway cut in the wall. */
+  clip-path: inset(-100vmax -100vmax 0 -100vmax);
   perspective: 420px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;

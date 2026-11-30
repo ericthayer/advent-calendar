@@ -31,30 +31,30 @@ export const CAVEMAN_CHAIR: readonly string[] = [
 ];
 
 /** The client, dressed for the beach: backwards cap, shades, aloha shirt,
- * board shorts, flip-flops and a corn dog. Waves at the skater. */
+ * board shorts, flip-flops and a big pink cotton candy. Waves at the skater. */
 export const CLIENT: readonly string[] = [
-  '.....kkkkk......',
-  '....kbbbbbk..kk.',
-  '..kkbbbbbbbk.ksk',
-  '...khhhhhhhk.ksk',
-  '...kskkkkkk..ksk',
-  '...kssssssk..ksk',
-  '.kk.kskkssk.ksk.',
-  'kyyk.kssssk.ksk.',
-  'kyrkkkeeekkkfk..',
-  'krykeefeeyeefk..',
-  'kyrkeyeefeeek...',
-  'kxxkeeeeyefek...',
-  '.kkkefeeeeyek...',
-  '.kwksyeefeeek...',
-  '.kskseeeeyek....',
-  '..kkkrrrrrrk....',
-  '....krrrkrrk....',
-  '....kssk.ksk....',
-  '....kssk.ksk....',
-  '....kssk.ksk....',
-  '...kbbk.kbbk....',
-  '...kkkk.kkkk....',
+  '.kkkkk...kkkkk......',
+  'kpppppk.kbbbbbk..kk.',
+  'kpwwppkkbbbbbbbk.ksk',
+  'kpwpppkkhhhhhhhk.ksk',
+  'kpppvpkkskkkkkk..ksk',
+  'kppppvkkssssssk..ksk',
+  '.kvpvk..kskkssk.ksk.',
+  '..kkk....kssssk.ksk.',
+  '....l..kkkeeekkkfk..',
+  '....l..keefeeyeefk..',
+  '.....l.keyeefeeek...',
+  '.....l.keeeeyefek...',
+  '.....kkkefeeeeyek...',
+  '.....kwksyeefeeek...',
+  '.....kskseeeeyek....',
+  '......kkkrrrrrrk....',
+  '........krrrkrrk....',
+  '........kssk.ksk....',
+  '........kssk.ksk....',
+  '........kssk.ksk....',
+  '.......kbbk.kbbk....',
+  '.......kkkk.kkkk....',
 ];
 
 /** Lounging sea lion, a wharf regular. Doubles as a deck obstacle. */
@@ -117,6 +117,31 @@ export const SURFER: readonly string[] = [
   '.kkkkkkkkkkk',
   'kyyyyyyyyyyk',
   '.kkkkkkkkkk.',
+];
+
+/** Surfer standing on the boardwalk with a longboard upright beside them. */
+export const SURFER_STAND: readonly string[] = [
+  '............kk..',
+  '...kkkkk...kyyk.',
+  '..khhhhhk..kyyk.',
+  '.khhhhhhhk.kyyk.',
+  '.khhsssssk.kyyk.',
+  '.khsksksk..kyyk.',
+  '..kssssk...kyyk.',
+  '..ksrrsk...kryk.',
+  '...kssk....kyyk.',
+  '..kkbbkk...kyyk.',
+  '.kbbbbbbk..kyyk.',
+  '.ksbbbbbssskyyk.',
+  '.ksbbbbbk..kyyk.',
+  '.ksbbbbbk..kyyk.',
+  '.kskkkkkk..kyyk.',
+  '..knnnnnk..kyyk.',
+  '..knnknnk..kyyk.',
+  '..ksk.ksk..kyyk.',
+  '..ksk.ksk..kyyk.',
+  '..ksk.ksk..kyyk.',
+  '.kkkk.kkkk..kk..',
 ];
 
 /** Surfer sitting on a board, waiting for a set. */

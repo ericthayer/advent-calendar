@@ -47,7 +47,7 @@ export class BwApp extends HTMLElement {
         { class: 'bw-controls__hint' },
         h('span', { class: 'bw-controls__fine' }, h('kbd', {}, '◀'), ' ', h('kbd', {}, '▶'), ' skate · ', h('kbd', {}, '▲'), ' jump · ', h('kbd', {}, 'Enter'), ' open booth · '),
         h('span', { class: 'bw-controls__coarse' }, 'Swipe to skate · '),
-        'tap the skater 1×, 2×, 3× for tricks and to jump obstacles',
+        'tap the skater 1×, 2×, 3× for tricks',
       ),
       h('button', { type: 'button', class: 'nes-btn', 'aria-label': 'Skate to next booth', onclick: () => this.#world.step(1) }, '▶'),
     );

@@ -275,3 +275,14 @@ bw-booth:not([open]) .bw-booth__roof {
   filter: saturate(0.7) brightness(0.92);
 }
 
+
+/* Soft shadow behind each shop that fades out, to separate it from the
+   rides and crowd behind. Lives in the booth's own stacking context. */
+bw-booth::before {
+  position: absolute;
+  inset: -48px -96px 0;
+  z-index: -1;
+  content: '';
+  background: radial-gradient(50% 100% at 50% 100%, rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.26) 55%, rgb(0 0 0 / 0.1) 80%, transparent);
+  pointer-events: none;
+}

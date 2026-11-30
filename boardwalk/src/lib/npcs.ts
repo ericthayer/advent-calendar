@@ -26,7 +26,7 @@ export interface NpcContext {
   spacing: number;
   boothW: number;
   scale: number;
-  /** A scripted glide is running: the skater auto-hops obstacles. */
+  /** The skater auto-hops obstacles (bw-world always sets this; false would make them bonk). */
   auto: boolean;
   airborne: boolean;
 }
@@ -42,7 +42,9 @@ const KINDS: readonly NpcKind[] = ['trash', 'gull', 'worker', 'stroller', 'seali
 const FILLERS: readonly NpcKind[] = ['trash', 'gull', 'worker', 'stroller'];
 const COUNT = 10;
 const LINES: Readonly<Record<NpcKind, string>> = { trash: 'CLANG!', gull: 'SQUAWK!', worker: 'HEY! WATCH IT!', stroller: 'WHOA!', sealion: 'ARF! ARF!' };
-const HALF: Readonly<Record<NpcKind, number>> = { trash: 18, gull: 16, worker: 20, stroller: 24, sealion: 22 };
+const HALF: Readonly<Record<NpcKind, number>> = { trash: 18, gull: 16, worker: 28, stroller: 24, sealion: 22 };
+/** People match the skater's pixel size (4); props and animals stay at 3. */
+const SCALE: Readonly<Record<NpcKind, number>> = { trash: 3, gull: 3, worker: 4, stroller: 3, sealion: 3 };
 const SPRITES: Readonly<Record<NpcKind, readonly (readonly string[])[]>> = {
   trash: [TRASH],
   gull: [GULL, GULL_FLY],
@@ -70,7 +72,7 @@ export class Npcs {
 
   constructor(hooks: NpcHooks) {
     this.#hooks = hooks;
-    const slots = shuffle(Array.from({ length: config.days - 1 }, (_, i) => i + 0.5)).slice(0, COUNT).sort((a, b) => a - b);
+    const slots = shuffle(Array.from({ length: config.days - 1 }, (_, i) => i + 0.5).filter((s) => s !== config.santaCruz.surferAt)).slice(0, COUNT).sort((a, b) => a - b);
     const kinds = shuffle([...KINDS, ...Array.from({ length: COUNT - KINDS.length }, () => FILLERS[Math.floor(Math.random() * FILLERS.length)] ?? 'trash')]);
     slots.forEach((slot, i) => this.#add(kinds[i] ?? 'trash', slot));
   }
@@ -106,7 +108,7 @@ export class Npcs {
   }
 
   #add(kind: NpcKind, slot: number): void {
-    const frames = SPRITES[kind].map((grid, i) => pixelSvg(grid, { scale: 3, className: i === 0 ? 'bw-npc__frame' : 'bw-npc__frame is-off' }));
+    const frames = SPRITES[kind].map((grid, i) => pixelSvg(grid, { scale: SCALE[kind], className: i === 0 ? 'bw-npc__frame' : 'bw-npc__frame is-off' }));
     const sprite = h('span', { class: 'bw-npc__sprite' }, ...frames);
     const bubble = h('span', { class: 'bw-npc__bubble' }, LINES[kind]);
     const el = h('span', { class: `bw-npc bw-npc--${kind}` }, bubble, sprite);

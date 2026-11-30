@@ -386,3 +386,25 @@ bw-app[data-sky='night'] {
     translate: -2px 3px;
   }
 }
+
+/* Background crowd in the gaps between shops (lib/crowd.ts). Sits under the
+   track in DOM order, so shops paint over the outer figures. */
+.bw-crowd {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bw-crowd__group {
+  position: absolute;
+  bottom: var(--deck-h);
+  left: calc(var(--start) + (var(--g) + 1) * var(--spacing) - 38px * var(--booth-scale, 1));
+  z-index: 1;
+  translate: -50% 0;
+  scale: var(--booth-scale, 1);
+  transform-origin: 50% 100%;
+
+  & svg {
+    display: block;
+  }
+}

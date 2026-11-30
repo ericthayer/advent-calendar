@@ -284,7 +284,8 @@
 .bw-logride {
   position: absolute;
   bottom: var(--deck-h);
-  left: calc(var(--start) + var(--d0) * var(--spacing) - 40px * var(--booth-scale, 1));
+  /* Station sits behind the Dec 1 shop; the climb starts in the gap after it */
+  left: calc(var(--start) + var(--d0) * var(--spacing) - 280px * var(--booth-scale, 1));
   z-index: 1;
   width: var(--logride-w);
   height: var(--logride-h);
@@ -682,4 +683,85 @@ bw-app[data-sky='dusk'] .bw-skyegg__word {
 
 bw-app[data-sky='night'] .bw-skyegg__word {
   color: var(--c-red);
+}
+
+/* --- Surfer hint (just past the Wave Jammer) ------------------------ */
+.bw-surfer {
+  position: absolute;
+  bottom: calc(var(--deck-h) * 0.32 + 4px);
+  left: calc(var(--start) + var(--o) * var(--spacing) + 105px * var(--booth-scale, 1));
+  z-index: 2;
+  translate: -50% 0;
+  scale: var(--booth-scale, 1);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.bw-surfer__sprite > svg {
+  display: block;
+}
+
+.bw-surfer__bubble {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  width: max-content;
+  max-width: 230px;
+  padding: 10px 12px;
+  color: var(--c-black);
+  text-align: center;
+  background: var(--c-white);
+  border: 4px solid var(--c-black);
+  box-shadow: 4px 4px 0 var(--c-black);
+  translate: -50% 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: auto;
+
+  /* Speech tail */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 12px;
+    height: 10px;
+    background: var(--c-black);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    translate: -50% 0;
+  }
+
+  & p {
+    margin: 0 0 6px;
+  }
+
+  & kbd {
+    padding: 1px 4px;
+    color: var(--c-white);
+    background: var(--c-black);
+    font: inherit;
+  }
+}
+
+.bw-surfer__line {
+  font: 400 10px/1.4 var(--font-display);
+}
+
+.bw-surfer__how {
+  font: 400 12px/1.4 var(--font-body);
+}
+
+.bw-surfer__go {
+  font-size: 14px;
+  color: var(--c-white);
+  background: var(--c-red);
+}
+
+.bw-surfer[talking] .bw-surfer__bubble {
+  visibility: visible;
+  opacity: 1;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: bw-pop 0.25s steps(4);
+  }
 }

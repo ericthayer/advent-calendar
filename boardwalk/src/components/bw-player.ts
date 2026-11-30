@@ -9,10 +9,11 @@ const STRIDE_MS = 150;
 /** Max gap between taps that still counts toward the same trick. */
 const TAP_WINDOW_MS = 280;
 
-export type Trick = 'ollie' | 'shove-it' | 'kickflip';
+/** Tap tricks, plus the 360 saved for reaching the client. */
+export type Trick = 'ollie' | 'shove-it' | 'kickflip' | 'three-sixty';
 
 const TRICKS: readonly Trick[] = ['ollie', 'shove-it', 'kickflip'];
-const TRICK_NAMES: Readonly<Record<Trick, string>> = { ollie: 'Ollie!', 'shove-it': 'Shove-it!', kickflip: 'Kickflip!' };
+const TRICK_NAMES: Readonly<Record<Trick, string>> = { ollie: 'Ollie!', 'shove-it': 'Shove-it!', kickflip: 'Kickflip!', 'three-sixty': '360!' };
 
 /**
  * The skater. Push/cruise frames while skating; a split rider + board rig
@@ -55,7 +56,6 @@ export class BwPlayer extends HTMLElement {
     button.addEventListener('click', () => this.tap());
 
     this.append(
-      h('span', { class: 'bw-player__tag', 'aria-hidden': 'true' }, config.player.tag),
       this.#callout,
       this.#body,
       h('span', { class: 'bw-player__shadow', 'aria-hidden': 'true' }),
@@ -190,6 +190,13 @@ export class BwPlayer extends HTMLElement {
           .to(rider, { scaleY: 1, duration: 0.12 }, 0.44)
           .to(rig, { y: 0, duration: 0.32, ease: 'bounce.out' }, 0.46)
           .set(deck, { rotationX: 0 });
+      case 'three-sixty':
+        /* Pop, spin the whole rig a full turn in the air, land */
+        return tl
+          .to(rig, { y: -56, duration: 0.26, ease: 'power2.out' })
+          .to(rig, { rotationY: 360, transformPerspective: 500, duration: 0.5, ease: 'power1.inOut' }, 0.04)
+          .to(rig, { y: 0, duration: 0.32, ease: 'bounce.out' }, 0.42)
+          .set(rig, { rotationY: 0 });
     }
   }
 

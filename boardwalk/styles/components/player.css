@@ -23,17 +23,6 @@ bw-player {
   }
 }
 
-.bw-player__tag {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  padding: 3px 4px;
-  font: 400 8px/1 var(--font-display);
-  white-space: nowrap;
-  color: var(--c-white);
-  background: var(--c-black);
-  translate: -50% -6px;
-}
 
 .bw-player__shadow {
   position: absolute;
@@ -50,9 +39,6 @@ bw-player {
 bw-player[tricking] {
   .bw-player__frame {
     display: none;
-  }
-  .bw-player__tag {
-    visibility: hidden;
   }
   .bw-player__rig {
     display: block;

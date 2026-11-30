@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { config } from '../config.js';
 import { DAYS } from '../data/days.js';
+import { crowd } from '../lib/crowd.js';
 import { h } from '../lib/dom.js';
 import { reducedMotion } from '../lib/motion.js';
 import { Npcs } from '../lib/npcs.js';
@@ -69,7 +70,7 @@ export class BwWorld extends HTMLElement {
     }
     const sc = this.#santaCruz;
     const glider = sc.glider();
-    this.#scroller = h('div', { class: 'bw-world__scroller' }, sc.logRide.el, sc.dipper.el, sc.waveJammer, sc.colonnade, sc.pirateShip, glider, this.#track, sc.client, this.#npcs.el);
+    this.#scroller = h('div', { class: 'bw-world__scroller' }, sc.logRide.el, sc.dipper.el, sc.waveJammer, sc.colonnade, sc.pirateShip, glider, crowd(), this.#track, sc.client, sc.surfer, this.#npcs.el);
     this.append(buildSky(), sc.sky.badge, h('div', { class: 'bw-world__sea', 'aria-hidden': 'true' }), this.#scenery, this.#scroller, sc.sky.hit, this.player, sc.surf);
 
     this.#scroller.addEventListener('scroll', () => this.#kick(), { passive: true });
@@ -222,9 +223,12 @@ export class BwWorld extends HTMLElement {
           spacing,
           boothW,
           scale,
-          auto: this.#tween?.isActive() ?? false,
+          /* Moving and jumping at once is hard on every input, so obstacles are always auto-hopped. */
+          auto: true,
           airborne: this.player.airborne,
         });
+        const surferX = start + config.santaCruz.surferAt * spacing + boothW / 2;
+        this.#santaCruz.surferNear(Math.abs(x + playerX - surferX) < spacing * 0.6);
       }
     }
     if (time - this.#lastMove < IDLE_MS) this.#kick();
@@ -239,9 +243,17 @@ export class BwWorld extends HTMLElement {
     if (near) this.#booths.get(near)?.setAttribute('near', '');
     this.#near = near;
     this.#santaCruz.atEnd(near === config.days);
+    /* Made it to the client: celebrate with a 360 */
+    if (near === config.days && this.#lastMove > 0) window.setTimeout(() => this.#celebrate(), 250);
   }
 
-  #onWheel(e: WheelEvent): void {
+  /** 360 at the client; waits out an auto-hop if one is mid-air (trick() returns the landing). */
+  #celebrate(): void {
+    const go = (): Promise<void> => this.player.trick('three-sixty');
+    void (this.player.airborne ? this.player.trick('ollie', false).then(go) : go());
+  }
+
+    #onWheel(e: WheelEvent): void {
     if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
     e.preventDefault();
     this.#tween?.kill();

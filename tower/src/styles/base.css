@@ -102,6 +102,7 @@ button {
 /* The page is read top to bottom but climbed bottom to top: the caption
    comes first in the document and sits at the foot of the print. */
 .page {
+  position: relative;
   display: flex;
   flex-direction: column-reverse;
 }
@@ -116,34 +117,47 @@ button {
   padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 8vw, 6rem);
 }
 
-/* Engraved corner flourishes framing the plate, just outside its box. One
-   drawing (--art-corner, lib/art.ts) mirrored for each corner. */
-.plate__corner {
-  --out: min(1.5rem, 4vw - 0.25rem);
+/* Engraved corner flourishes pinned to the four corners of the whole page:
+   two over the sky at the top, two under the plate at the bottom. One drawing
+   (--art-corner, lib/art.ts) mirrored for each corner. */
+.page__corner {
+  --inset: clamp(0.375rem, 1.5vw, 1rem);
   position: absolute;
-  top: 0.75rem;
-  left: calc(var(--out) * -1);
-  width: clamp(3rem, 9vw, 6.5rem);
+  z-index: 2;
+  top: var(--inset);
+  left: var(--inset);
+  width: clamp(3.5rem, 9vw, 6.5rem);
   aspect-ratio: 1;
   background: var(--art-corner) no-repeat 0 0 / contain;
   pointer-events: none;
 }
-.plate__corner--tr {
+.page__corner--tr {
   left: auto;
-  right: calc(var(--out) * -1);
+  right: var(--inset);
   scale: -1 1;
 }
-.plate__corner--bl {
+.page__corner--bl {
   top: auto;
-  bottom: 0.75rem;
+  bottom: var(--inset);
   scale: 1 -1;
 }
-.plate__corner--br {
+.page__corner--br {
   top: auto;
   left: auto;
-  bottom: 0.75rem;
-  right: calc(var(--out) * -1);
+  bottom: var(--inset);
+  right: var(--inset);
   scale: -1 -1;
+}
+
+/* On phones the page edge meets the text, so the corners step back: smaller,
+   and faded out along their arms so they never sit on top of the words. */
+@media (max-width: 640px) {
+  .page__corner {
+    width: 3rem;
+    opacity: 0.55;
+    -webkit-mask-image: radial-gradient(circle at 0 0, #000 35%, transparent 80%);
+    mask-image: radial-gradient(circle at 0 0, #000 35%, transparent 80%);
+  }
 }
 
 .plate__title {

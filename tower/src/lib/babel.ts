@@ -30,6 +30,34 @@ function textNodes(root: Element): Array<{ node: Text; text: string }> {
 
 let running = false;
 
+/**
+ * Keeps the layout still while the words are foreign. The other scripts are wider than the
+ * title's Bodoni, so the title and caption lines stay on one line each, scaled to their own width, and the
+ * plate keeps its height so nothing below it moves. Returns `fit`, run after each swap, and `release`.
+ */
+function steady(root: Element): { fit: () => void; release: () => void } {
+  const plate = root.querySelector<HTMLElement>('.plate');
+  const lines = [...root.querySelectorAll<HTMLElement>('.plate__title, .plate__caption > span')];
+  if (!plate) return { fit: () => {}, release: () => {} };
+  plate.style.height = `${plate.offsetHeight}px`;
+  lines.forEach((line) => {
+    line.style.whiteSpace = 'nowrap';
+    line.style.transformOrigin = '0 50%';
+  });
+  return {
+    fit: () =>
+      lines.forEach((line) => {
+        line.style.scale = '';
+        const over = line.scrollWidth / line.clientWidth;
+        if (over > 1) line.style.scale = `${1 / over} 1`;
+      }),
+    release: () => {
+      plate.style.height = '';
+      lines.forEach((line) => (line.style.whiteSpace = line.style.transformOrigin = line.style.scale = ''));
+    },
+  };
+}
+
 /** Scrambles the page's words, holds, and brings them back a letter at a time. */
 export function confound(root: Element, announce: (message: string) => void): void {
   if (running) return;
@@ -38,13 +66,16 @@ export function confound(root: Element, announce: (message: string) => void): vo
   const garbled = runs.map(({ text }) => scramble(text));
   announce('The builders no longer understand each other. Give it a moment.');
 
+  const layout = steady(root);
   const restore = () => {
     runs.forEach(({ node, text }) => (node.nodeValue = text));
+    layout.release();
     running = false;
   };
   if (reducedMotion()) {
     // No inversion here: a full-page luminance flip with no fade is too harsh.
     runs.forEach(({ node }, i) => (node.nodeValue = garbled[i]!));
+    layout.fit();
     setTimeout(restore, 2600);
     return;
   }
@@ -62,6 +93,7 @@ export function confound(root: Element, announce: (message: string) => void): vo
       const noise = [...garbled[i]!];
       node.nodeValue = letters.map((letter, j) => (order[i]![j]! < lost ? noise[j] : letter)).join('');
     });
+    layout.fit();
     if (t < out + hold + back) requestAnimationFrame(frame);
     else restore();
   };

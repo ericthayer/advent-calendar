@@ -97,6 +97,10 @@
 .inside .quiz-dot { position: absolute; top: 12px; right: 12px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
   background: rgb(255 255 255 / .16); backdrop-filter: blur(6px); font-size: .72rem; }
 .inside .quiz-dot.done { background: var(--amber); color: var(--dark); }
+/* Labels fade back in after the viewer's close morph lands (advent.js toggles .is-landing). */
+.inside .meta, .inside .day-tag, .inside .quiz-dot, .inside::after { transition: opacity .45s var(--glide), translate .45s var(--glide); }
+.door.is-landing .inside .meta, .door.is-landing .inside .day-tag, .door.is-landing .inside .quiz-dot, .door.is-landing .inside::after { opacity: 0; transition: none; }
+.door.is-landing .inside .meta { translate: 0 6px; }
 
 /* leaf: the closed door face, hinged on the left */
 .leaf { position: absolute; inset: 0; border-radius: inherit; background: var(--card); transform-origin: left center; transform-style: preserve-3d; backface-visibility: hidden;
@@ -223,16 +227,18 @@ dialog::backdrop { background: rgb(14 14 12 / .55); backdrop-filter: blur(6px); 
   transition: background .25s, scale .25s var(--spring); }
 .icon-btn:hover { background: rgb(255 255 255 / .2); }
 .icon-btn:active { scale: .92; }
-.viewport { position: relative; overflow: hidden; display: flex; align-items: center; touch-action: pan-y; }
+.viewport { position: relative; overflow: hidden; display: flex; align-items: stretch; min-height: 0; touch-action: pan-y; }
 .track { display: flex; gap: clamp(16px, 2.4vw, 36px); padding-inline: calc(50vw - var(--slide-w) / 2); will-change: transform; --slide-w: min(78vw, 1180px); }
-.slide { flex: none; width: var(--slide-w); display: grid; gap: 18px; opacity: .38; scale: .88; transform-origin: center; cursor: pointer; }
+/* The slide fills the viewport's height and centers its stack. The frame gives up height first
+   (safe center: if it still overflows, the overflow falls below, never under the top bar). */
+.slide { flex: none; width: var(--slide-w); min-height: 0; display: flex; flex-direction: column; justify-content: safe center; gap: 18px; padding-block: clamp(8px, 2.5dvh, 24px); opacity: .38; scale: .88; transform-origin: center; cursor: pointer; }
 .slide[aria-current="true"] { opacity: 1; scale: 1; cursor: default; }
-.slide .frame { position: relative; aspect-ratio: 16 / 9; max-height: 62dvh; width: 100%; border-radius: clamp(14px, 1.6vw, 26px); overflow: hidden; background: #111;
+.slide .frame { flex: 0 1 auto; min-height: 0; position: relative; aspect-ratio: 16 / 9; max-height: 62dvh; width: 100%; border-radius: clamp(14px, 1.6vw, 26px); overflow: hidden; background: #111;
   box-shadow: 0 40px 90px -40px rgb(0 0 0 / .9), inset 0 0 0 1px rgb(255 255 255 / .06); }
 .slide .frame svg, .slide .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .slide .frame .shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .14) 48%, transparent 62%); translate: -60% 0; pointer-events: none; }
 .slide[aria-current="true"]:hover .frame .shine { translate: 60% 0; transition: translate 1.1s var(--glide); }
-.slide .copy { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px 32px; align-items: start; opacity: 0; transition: opacity .4s; }
+.slide .copy { flex: none; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px 32px; align-items: start; opacity: 0; transition: opacity .4s; }
 .slide[aria-current="true"] .copy { opacity: 1; }
 .slide .copy h2 { font-size: var(--step-3); font-weight: 300; letter-spacing: -.04em; line-height: 1; }
 .slide .copy .k { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; display: block; }
@@ -256,14 +262,17 @@ dialog::backdrop { background: rgb(14 14 12 / .55); backdrop-filter: blur(6px); 
 .dots button[aria-current="true"]::after { width: 22px; background: #fff; }
 
 /* View transition: the art grows from its door into the theater */
+/* Each snapshot keeps its own aspect, centered on the group, so the art is never cropped or
+   stretched past square edges. advent.js eases both images' border-radius from the source's
+   corners to the target's, so open and close match. */
 ::view-transition-group(day-art) { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
-::view-transition-old(day-art), ::view-transition-new(day-art) { height: 100%; object-fit: cover; }
+::view-transition-old(day-art), ::view-transition-new(day-art) { width: auto; height: 100%; left: 50%; translate: -50% 0; object-fit: fill; overflow: clip; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
 
 .preview-pill { color: var(--blue); }
 @keyframes pop { 40% { scale: 1.12; } }
 @media (prefers-reduced-motion: reduce) {
-  .leaf, .door.is-open .leaf { transition: none; }
+  .leaf, .door.is-open .leaf, .inside .meta, .inside .day-tag, .inside .quiz-dot, .inside::after { transition: none; }
 }
 
 [hidden] { display: none !important; }

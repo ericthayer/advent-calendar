@@ -324,15 +324,28 @@
     $("#prev").disabled = idx === 0; $("#next").disabled = idx === list.length - 1;
   }
 
+  // Snapshots are square-cornered (the door's art is rounded by its .inside parent), so the
+  // corners are drawn on the snapshot images themselves, eased from source to target radius.
+  // Clipping the group instead crops the art as the aspect ratio changes.
+  const radiusOf = (el) => getComputedStyle(el.closest(".inside, .frame") || el).borderRadius;
   function withTransition(update, { from, to } = {}) {
     if (!document.startViewTransition || reduced) { update(); return Promise.resolve(); }
+    const r0 = from && radiusOf(from);
+    let r1;
     if (from) from.style.viewTransitionName = "day-art";
     const vt = document.startViewTransition(() => {
       if (from) from.style.viewTransitionName = "";
       update();
       const target = typeof to === "function" ? to() : to;
-      if (target) target.style.viewTransitionName = "day-art";
+      if (target) { target.style.viewTransitionName = "day-art"; r1 = radiusOf(target); }
     });
+    vt.ready.then(() => {
+      if (!r0 || !r1) return;
+      for (const part of ["old", "new"]) {
+        document.documentElement.animate({ borderRadius: [r0, r1] },
+          { duration: 600, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "both", pseudoElement: `::view-transition-${part}(day-art)` });
+      }
+    }).catch(() => {});
     return vt.finished.finally(() => $$("[style*='view-transition-name']").forEach((el) => (el.style.viewTransitionName = "")));
   }
 
@@ -351,9 +364,12 @@
     closing = true;
     const d = list[idx], door = doorEl(d);
     door.scrollIntoView({ block: "center" });
-    withTransition(() => th.close(), { from: frameOf(d), to: door.querySelector(".inside .art") })
+    // The flying art sits above the page, so the door's labels would pop in when it lands.
+    // Hide them in the snapshot and fade them in once the morph finishes.
+    const land = () => { th.close(); door.classList.add("is-landing"); };
+    withTransition(land, { from: frameOf(d), to: door.querySelector(".inside .art") })
       .then(() => door.querySelector("button").focus())
-      .finally(() => (closing = false));
+      .finally(() => { closing = false; requestAnimationFrame(() => door.classList.remove("is-landing")); });
   }
   // Every close, including one the browser forces on a repeated Escape, unlocks the page
   // scroll and puts focus back on the door that was showing.

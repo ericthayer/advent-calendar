@@ -1,5 +1,5 @@
 /**
- * Things that pass the tower in the distance: a flock of birds, two hot air
+ * Things that pass the tower in the distance: a flock of birds, four hot air
  * balloons and a flying saucer. Each waits beside one storey and crosses the sky
  * when that storey scrolls into view, going either way. Drawn in the same
  * ink-on-lit-paper line as the clouds; nothing here runs with reduced motion.
@@ -19,7 +19,7 @@ const PASSERSBY: Record<number, Passerby[]> = {
   // Balloons barely move: distant ones small and faint, nearby ones larger and slower still.
   6: [{ kind: 'balloon', style: 'top:-40%;--w:clamp(52px,6.5vw,84px)', seconds: 150, head: 0.12 }],
   9: [
-    { kind: 'balloon', style: 'top:-90%;--w:clamp(34px,4vw,50px)', seconds: 90, head: 0.05 },
+    { kind: 'balloon', style: 'top:-90%;--w:clamp(34px,4vw,50px)', seconds: 90, head: 0.05, leftward: true },
     { kind: 'balloon', style: 'top:-10%;--w:clamp(22px,2.6vw,32px);opacity:.75', seconds: 120, head: 0.3 },
   ],
   13: [{ kind: 'balloon', style: 'top:-70%;--w:clamp(60px,7.5vw,96px)', seconds: 170, head: 0.2, leftward: true }],
@@ -51,13 +51,15 @@ const ART: Record<Kind, string> = {
   birds: `<svg viewBox="0 0 142 44">${FLOCK.map(([x, y], i) => bird(x, y, ((i * 0.53) % 2.4).toFixed(2))).join('')}</svg>`,
   balloon:
     `<svg viewBox="0 0 60 86"><g fill="none" stroke="${INK}" stroke-linejoin="round" stroke-linecap="round">` +
-    // Envelope, gores and a band of hatching round its waist.
+    // Envelope, gores and a band of hatching round its waist. The light comes from the left, as on
+    // the tower, so the right-hand gores and the basket's right side take the tower's line shading.
     `<path d="M30 3C13 3 3 15 3 29c0 15 15 25 20 37h14c5-12 20-22 20-37C57 15 47 3 30 3z" fill="${LIT}" stroke-width="1.5"/>` +
+    `<path d="M30 3c8 6 11 18 11 29s-3 23-6 34h2c5-12 20-22 20-37C57 15 47 3 30 3z" fill="url(#tw-hatch)" stroke="none"/>` +
     `<path d="M30 3c-8 6-11 18-11 29s3 23 6 34M30 3c8 6 11 18 11 29s-3 23-6 34M30 3v63M11 13c-2 6-2 13 0 19M49 13c2 6 2 13 0 19" stroke-width="1"/>` +
     `<path d="M5 36h50M9 44h42" stroke-width="1"/>` +
     // Ropes and basket.
     `<path d="M23 66l2 10M37 66l-2 10" stroke-width="1"/>` +
-    `<path d="M24 76h12l-1.5 8h-9z" fill="${LIT}" stroke-width="1.3"/><path d="M27 76v8M30 76v8M33 76v8" stroke-width=".8"/>` +
+    `<path d="M24 76h12l-1.5 8h-9z" fill="${LIT}" stroke-width="1.3"/><path d="M33 76h3l-1.5 8H33z" fill="url(#tw-hatch-dense)" stroke="none"/><path d="M27 76v8M30 76v8M33 76v8" stroke-width=".8"/>` +
     `</g></svg>`,
   saucer:
     // A retro flying saucer, nose tipped up into its climb: glass dome over a banded disc with

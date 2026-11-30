@@ -98,7 +98,7 @@ export class BwShowcase extends HTMLElement {
           'button',
           {
             type: 'button',
-            class: 'nes-btn bw-showcase__bonus',
+            class: 'nes-btn bw-showcase__bonus quiz-only',
             'aria-label': `Bonus question, ${store.answeredCount} of ${config.days} answered`,
             onclick: () => emit(this, 'bw:bonus', { day: this.#day }),
           },

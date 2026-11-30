@@ -156,7 +156,7 @@
       <div class="inside">
         <div class="art">${art(p)}</div>
         <span class="day-tag">${dayLabel(d)}</span>
-        <span class="quiz-dot" aria-hidden="true"></span>
+        <span class="quiz-dot quiz-only" aria-hidden="true"></span>
         <div class="meta"><small>${p.kind}${p.when ? " · " + p.when : ""}</small><b>${p.title}</b></div>
       </div>
       <div class="leaf" aria-hidden="true">
@@ -185,7 +185,8 @@
     btn.setAttribute("aria-label",
       st === "open" ? `${longDay(d)}: ${p.title}. ${a ? "Question answered." : "Question not answered yet."} Open full screen.`
       : st === "ready" ? `${longDay(d)} is ready. Open the door.`
-      : `${longDay(d)}, locked. Answer a Laws of UX question to open it early.`);
+      : quizOn ? `${longDay(d)}, locked. Answer a Laws of UX question to open it early.`
+      : `${longDay(d)}, locked until its date. Open it early.`);
   }
   const paintDoors = () => { for (let d = 1; d <= C.days; d++) paintDoor(d); };
 
@@ -207,9 +208,19 @@
     const st = stateOf(d);
     if (st === "open") return openTheater(d);
     if (st === "ready") { await openDoor(d); return openTheater(d); }
-    const answered = await askQuiz(d, "skip");
+    const answered = quizOn ? await askQuiz(d, "skip") : true;
     if (answered) { doorEl(d).scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); await openDoor(d); openTheater(d); }
   }
+
+  // ---------- quiz on/off (per browser). Off: locked doors open early without a question ----------
+  let quizOn = B.store.get("quiz", true) !== false;
+  const quizToggle = $("#quiz-toggle");
+  function applyQuiz() {
+    document.documentElement.dataset.quiz = quizOn ? "on" : "off";
+    quizToggle.setAttribute("aria-checked", String(quizOn));
+  }
+  quizToggle.addEventListener("click", () => { quizOn = !quizOn; B.store.set("quiz", quizOn); applyQuiz(); paintDoors(); });
+  applyQuiz();
 
   // ---------- trivia dialog (quiz.js) ----------
   const qd = $("#quiz");
@@ -252,7 +263,7 @@
         <div><span class="k">${dayLabel(d)} · ${p.kind}${p.when ? " · " + p.when : ""}${p.client ? " · Client work" : ""}</span><h2>${p.title}</h2><p>${p.summary}</p>
           <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div></div>
         <div class="side">${visit}
-          <div class="inline-quiz${a ? " done" : ""}">${a
+          <div class="inline-quiz quiz-only${a ? " done" : ""}">${a
             ? `<p><b>${a.correct ? "You got" : "You answered"} ${q.law}.</b> <a href="${q.url}" target="_blank" rel="noopener" style="color:var(--amber)">Read more ↗</a></p>`
             : `<p>Today's law: <b>${q.law}</b>. Answer its question to count it toward your free year of Univia.</p><button class="btn btn-amber" type="button" data-ask="${d}">Answer the question</button>`}
           </div>

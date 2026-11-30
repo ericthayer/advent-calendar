@@ -3,7 +3,7 @@ import './styles/tower.css';
 import './styles/sheets.css';
 import './styles/showcase.css';
 
-import { announce, isComplete, store } from './app';
+import { announce, isComplete, quizPref, store } from './app';
 import { config } from './data/config';
 import { installArt } from './lib/art';
 import { now, parseDayHash } from './lib/clock';
@@ -26,6 +26,17 @@ const showcase = document.querySelector<WorkShowcase>('work-showcase')!;
 const ledger = document.querySelector<ClimbLedger>('climb-ledger')!;
 
 document.querySelector('[data-author]')!.textContent = `${config.author}, ${config.year}`;
+
+// --- Quiz on/off -----------------------------------------------------------
+
+const quizToggle = document.querySelector<HTMLButtonElement>('#quiz-toggle')!;
+function applyQuiz(on: boolean): void {
+  document.documentElement.dataset.quiz = on ? 'on' : 'off';
+  quizToggle.setAttribute('aria-checked', String(on));
+}
+quizToggle.addEventListener('click', () => quizPref.set(!quizPref.on));
+quizPref.subscribe(applyQuiz);
+applyQuiz(quizPref.on);
 
 // --- Reaching the top -----------------------------------------------------
 
@@ -75,9 +86,9 @@ function closeShowcase(): Promise<void> {
   return showcase.hide(door);
 }
 
-/** A sealed storey: ask its question, and open the door once it is answered. */
+/** A sealed storey: ask its question (unless the quiz is off), and open the door once it is answered. */
 async function unseal(day: number): Promise<boolean> {
-  if (!(await gate.ask(day))) return false;
+  if (quizPref.on && !(await gate.ask(day))) return false;
   store.openEarly(day);
   // Never wait on the animation for long: a throttled tab can stretch it.
   await Promise.race([tower.opened(day), wait(1200)]);

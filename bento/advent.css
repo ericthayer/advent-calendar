@@ -61,6 +61,17 @@
 .wall-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin: clamp(28px, 4vw, 56px) 4px 16px; }
 .wall-head h2 { font-size: var(--step-3); font-weight: 300; letter-spacing: -.04em; line-height: 1; }
 .legend-row { display: flex; gap: 14px; flex-wrap: wrap; font-size: var(--step--1); color: var(--ink-2); }
+/* Quiz switch: on/off is carried by the thumb position and the label state, not colour alone */
+.quiz-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 4px 14px 4px 6px; border-radius: 999px; background: var(--card-hi); color: var(--ink);
+  font-size: var(--step--1); font-weight: 500; }
+.quiz-toggle::after { content: "On"; font-family: var(--mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.quiz-toggle[aria-checked="false"]::after { content: "Off"; }
+.quiz-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.quiz-toggle-track { position: relative; width: 40px; height: 24px; border-radius: 999px; background: var(--ink); transition: background .25s; }
+.quiz-toggle-track::after { content: ""; position: absolute; top: 3px; left: 19px; width: 18px; height: 18px; border-radius: 50%; background: var(--card-hi); transition: left .3s var(--spring); }
+.quiz-toggle[aria-checked="false"] .quiz-toggle-track { background: var(--ink-3); }
+.quiz-toggle[aria-checked="false"] .quiz-toggle-track::after { left: 3px; }
+:root[data-quiz="off"] .quiz-only, :root[data-quiz="off"] [data-quiz-show="on"], :root:not([data-quiz="off"]) [data-quiz-show="off"] { display: none !important; }
 .legend-row i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
 .wall { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: minmax(clamp(150px, 15vw, 210px), auto); gap: var(--gap); grid-auto-flow: dense; }

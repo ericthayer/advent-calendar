@@ -18,7 +18,7 @@ export type Work = {
   date: string;
   description: string;
   tags: string[];
-  /** Live URLs. Empty when the project has none. */
+  /** Live URLs, then the public repo. Empty when the project has neither. */
   links: { href: string; text: string }[];
   /** Leave out to show generated stand-in artwork. */
   media?: Media;
@@ -46,11 +46,14 @@ export const works: Work[] = projects.days.slice(0, config.days).map((shared, in
     date: entry.when,
     description: entry.summary,
     tags: [...entry.tags],
-    links: entry.link
-      ? entry.extraLinks?.length
-        ? [entry.link, ...entry.extraLinks].map(({ href, label }) => ({ href, text: label }))
-        : [{ href: entry.link.href, text: `Visit ${entry.title}` }]
-      : [],
+    links: [
+      ...(entry.link
+        ? entry.extraLinks?.length
+          ? [entry.link, ...entry.extraLinks].map(({ href, label }) => ({ href, text: label }))
+          : [{ href: entry.link.href, text: `Visit ${entry.title}` }]
+        : []),
+      ...(entry.repo ? [{ href: entry.repo.href, text: entry.repo.label }] : []),
+    ],
     media: hero ? { type: 'image', src: hero.src, alt: hero.alt } : undefined,
     gallery: (entry.media?.gallery ?? []).slice(0, 3).map((image) => ({ type: 'image', src: image.src, alt: image.alt })),
     questionId: questions[index]!.id,

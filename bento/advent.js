@@ -270,8 +270,10 @@
   function slideHTML(d) {
     const p = proj[d], q = quiz[d], a = answers[d];
     const visitLink = (href, text) => `<a class="btn btn-ghost" href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}<span class="sr-only"> (opens in a new tab)</span> <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>`;
-    const visit = p.links ? `<div class="visits">${p.links.map((l) => visitLink(l.href, l.label)).join("")}</div>`
-      : p.href ? visitLink(p.href, `Visit ${new URL(p.href).hostname}`) : "";
+    const visits = p.links ? p.links.map((l) => visitLink(l.href, l.label))
+      : p.href ? [visitLink(p.href, `Visit ${new URL(p.href).hostname}`)] : [];
+    if (p.repo) visits.push(visitLink(p.repo.href, p.repo.label));
+    const visit = visits.length > 1 ? `<div class="visits">${visits.join("")}</div>` : visits.join("");
     return `<article class="slide" data-day="${d}" aria-roledescription="slide" aria-label="${esc(`${longDay(d)}: ${p.title}`)}">
       <div class="frame">${shot(p, p.imageAlt || `Screenshot of ${p.title}`)}<span class="shine"></span></div>
       <div class="copy">

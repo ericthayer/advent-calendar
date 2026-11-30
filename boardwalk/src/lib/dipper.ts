@@ -9,20 +9,25 @@ import { COASTER_CAR } from './sprites-santa-cruz.js';
  * bracing, a red top rail. Original art, no park assets.
  */
 
-const W = 300;
+/**
+ * 360 cells at 5px spans six booth pitches: the station and the run-out both
+ * sit behind shops (Dec 7 and Dec 13), so the train appears and disappears
+ * out of sight.
+ */
+const W = 360;
 const H = 118;
 /** [x, height] keypoints of the top rail, in grid cells from the ground. */
 const PROFILE: readonly (readonly [number, number])[] = [
   [0, 22],
-  [18, 22],
-  [70, 108],
-  [96, 14],
-  [134, 78],
-  [164, 16],
-  [200, 60],
-  [226, 18],
-  [256, 42],
-  [280, 20],
+  [34, 22],
+  [92, 108],
+  [120, 14],
+  [158, 82],
+  [190, 16],
+  [226, 64],
+  [256, 18],
+  [290, 48],
+  [318, 20],
   [W - 1, 20],
 ];
 /** Index into PROFILE of the lift hill crest, where the lap speeds up. */

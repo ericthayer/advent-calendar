@@ -4,7 +4,6 @@ import { emit, h, pad2 } from '../lib/dom.js';
 import { quizPref } from '../lib/quiz-pref.js';
 import { reducedMotion } from '../lib/motion.js';
 import { pixelSvg } from '../lib/pixel.js';
-import { ferrisWheel } from '../lib/scenery.js';
 import { ICONS, LOCK, STAR } from '../lib/sprites.js';
 import { daysUntil } from '../lib/time.js';
 
@@ -83,7 +82,6 @@ export class BwBooth extends HTMLElement {
     );
     this.#button.addEventListener('click', () => emit<ActivateDetail>(this, 'bw:activate', { day: e.day }));
 
-    if (e.landmark === 'ferris-wheel') this.append(ferrisWheel());
     this.append(this.#button);
   }
 

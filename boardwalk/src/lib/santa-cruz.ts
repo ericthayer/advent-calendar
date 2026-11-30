@@ -1,11 +1,15 @@
 import { config } from '../config.js';
 import { colonnade } from './colonnade.js';
 import { giantDipper, type Dipper } from './dipper.js';
+import { logRide, type LogRide } from './log-ride.js';
+import { pirateShip } from './pirate-ship.js';
+import { waveJammer } from './wave-jammer.js';
 import { emit, h } from './dom.js';
 import { listenForCodes, type EggDetail, type EggId } from './eggs.js';
 import { reducedMotion } from './motion.js';
 import { pixelSvg } from './pixel.js';
 import { skyGlider } from './scenery.js';
+import { skyBadge, type SkyBadge } from './sky-badge.js';
 import { CLIENT } from './sprites-santa-cruz.js';
 import { bigWave } from './wave.js';
 
@@ -14,16 +18,22 @@ const SHOUT_MS = 1800;
 const LAP_MS = 22_000;
 
 /**
- * Hometown set pieces placed in the world: the Giant Dipper style coaster,
- * the caveman on the Sky Glider, the big wave, and the client waiting at the
+ * Hometown set pieces placed in the world: the log flume, the Giant Dipper
+ * style coaster, the Wave Jammer, the pirate ship, the cavemen on the Sky
+ * Glider, the big wave, the sun / moon badge, and the client waiting at the
  * end of the boardwalk. Owns the easter egg effects and emits `bw:egg`.
  */
 export class SantaCruz {
   readonly dipper: Dipper;
+  readonly logRide: LogRide = logRide();
+  readonly waveJammer: HTMLElement = waveJammer();
+  readonly pirateShip: HTMLElement = pirateShip();
   readonly client: HTMLElement;
   /** Casino-style colonnade behind the client at the end of the boardwalk. */
   readonly colonnade: HTMLElement = colonnade();
   readonly surf: HTMLElement = bigWave();
+  /** Sun / moon tap target and the badge it pops. */
+  readonly sky: SkyBadge = skyBadge(() => this.play('sky'));
   #host: HTMLElement;
   #glider: HTMLElement | null = null;
   #stop: () => void = () => undefined;
@@ -32,8 +42,11 @@ export class SantaCruz {
 
   constructor(host: HTMLElement) {
     this.#host = host;
-    this.dipper = giantDipper(4, () => this.play('dipper'));
+    this.dipper = giantDipper(5, () => this.play('dipper'));
     this.dipper.el.style.setProperty('--d0', String(config.santaCruz.dipperAt));
+    this.logRide.el.style.setProperty('--d0', String(config.santaCruz.logRideAt));
+    this.waveJammer.style.setProperty('--d0', String(config.santaCruz.waveJammerAt));
+    this.pirateShip.style.setProperty('--d0', String(config.santaCruz.pirateAt));
     this.client = h(
       'span',
       { class: 'bw-client', 'aria-hidden': 'true' },
@@ -44,8 +57,8 @@ export class SantaCruz {
     this.client.style.setProperty('--o', String(config.days - 1 + config.santaCruz.clientOffset));
   }
 
-  glider(towers: readonly number[]): HTMLElement | null {
-    this.#glider = skyGlider(towers, () => this.play('caveman'));
+  glider(): HTMLElement | null {
+    this.#glider = skyGlider(config.santaCruz.gliderTowers, () => this.play('caveman'));
     return this.#glider;
   }
 
@@ -54,7 +67,9 @@ export class SantaCruz {
     this.#stop = listenForCodes((id) => this.play(id));
     clearInterval(this.#laps);
     this.#laps = window.setInterval(() => {
-      if (!document.hidden) void this.dipper.ride(false);
+      if (document.hidden) return;
+      void this.dipper.ride(false);
+      window.setTimeout(() => void this.logRide.ride(), LAP_MS / 2);
     }, LAP_MS);
   }
 
@@ -71,15 +86,17 @@ export class SantaCruz {
   play(id: EggId): void {
     if (id === 'caveman') this.#shout();
     else if (id === 'dipper') void this.dipper.ride();
+    else if (id === 'sky') this.sky.toggle();
     else this.#ride();
     emit<EggDetail>(this.#host, 'bw:egg', { id });
   }
 
   #shout(): void {
-    const chair = this.#glider?.querySelector<HTMLElement>('.bw-glider__chair--caveman');
-    if (!chair) return;
-    chair.toggleAttribute('shout', true);
-    window.setTimeout(() => chair.toggleAttribute('shout', false), SHOUT_MS);
+    const chairs = this.#glider?.querySelectorAll<HTMLElement>('.bw-glider__chair--caveman') ?? [];
+    chairs.forEach((chair) => {
+      chair.toggleAttribute('shout', true);
+      window.setTimeout(() => chair.toggleAttribute('shout', false), SHOUT_MS);
+    });
   }
 
   #ride(): void {

@@ -48,8 +48,20 @@ export function animateSky(tower: HTMLElement): void {
 }
 
 /** Feedback after an answer: the verdict settles in; a miss gets a small shake. */
-export function answerFeedback(result: HTMLElement, chosen: HTMLElement, correct: boolean): void {
-  if (reducedMotion()) return;
+export function answerFeedback(result: HTMLElement, chosen: HTMLElement, correct: boolean, leaving: HTMLElement[] = []): void {
+  if (reducedMotion()) {
+    leaving.forEach((row) => (row.hidden = true));
+    return;
+  }
+  // The answers that no longer matter fold away, leaving the pick and the right one.
+  gsap.to(leaving, {
+    height: 0,
+    opacity: 0,
+    marginTop: (_, row: HTMLElement) => -parseFloat(getComputedStyle(row.parentElement!).rowGap || '0'),
+    duration: 0.32,
+    ease: 'power2.inOut',
+    onComplete: () => leaving.forEach((row) => (row.hidden = true)),
+  });
   gsap.from(result, { y: 14, opacity: 0, duration: 0.45, ease: 'power2.out', clearProps: 'all' });
   if (correct) gsap.fromTo(chosen, { scale: 1 }, { scale: 1.03, duration: 0.18, yoyo: true, repeat: 1, clearProps: 'transform' });
   else gsap.fromTo(chosen, { x: 0 }, { x: 6, duration: 0.07, yoyo: true, repeat: 5, clearProps: 'transform' });

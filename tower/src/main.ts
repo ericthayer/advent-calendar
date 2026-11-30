@@ -1,6 +1,7 @@
 import './styles/base.css';
 import './styles/tower.css';
 import './styles/sheets.css';
+import './styles/gate.css';
 import './styles/showcase.css';
 import './styles/reel.css';
 import './styles/sunrise.css';

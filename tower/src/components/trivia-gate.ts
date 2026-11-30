@@ -16,9 +16,11 @@ function displayOrder(id: string): number[] {
   return order;
 }
 
+const KEYS = 'ABCD';
+
 /**
- * The question on a storey's door. Any answer counts; the dialog then says
- * whether it was right and why.
+ * The question on a storey's door. Any answer counts. Once one is given, only
+ * the pick and the right answer stay, with one line on why.
  */
 export class TriviaGate extends HTMLElement {
   #dialog!: HTMLDialogElement;
@@ -27,8 +29,32 @@ export class TriviaGate extends HTMLElement {
     this.innerHTML = `<dialog class="sheet gate" aria-labelledby="gate-title"><div class="sheet__body"></div></dialog>`;
     this.#dialog = this.querySelector('dialog')!;
     this.#dialog.addEventListener('click', (event) => {
-      if (event.target === this.#dialog) this.#dialog.close();
+      const target = event.target as Element;
+      if (target === this.#dialog) return this.#dialog.close();
+      // The ? button shows the help; a click anywhere else puts it away.
+      if (target.closest('.gate__help')) this.#setHelp(!this.#helpOpen());
+      else if (!target.closest('.gate__why')) this.#setHelp(false);
     });
+    // Escape puts the help away first, and closes the dialog second.
+    this.#dialog.addEventListener('cancel', (event) => {
+      if (!this.#helpOpen()) return;
+      event.preventDefault();
+      this.#setHelp(false);
+      this.#help()?.focus();
+    });
+  }
+
+  #help(): HTMLElement | null {
+    return this.#dialog.querySelector<HTMLElement>('.gate__help');
+  }
+
+  #helpOpen(): boolean {
+    return this.#help()?.getAttribute('aria-expanded') === 'true';
+  }
+
+  #setHelp(open: boolean): void {
+    this.#help()?.setAttribute('aria-expanded', String(open));
+    this.#dialog.querySelector<HTMLElement>('.gate__why')?.toggleAttribute('hidden', !open);
   }
 
   /** Asks storey `day`'s question. Resolves true if it is answered when the dialog closes. */
@@ -45,38 +71,40 @@ export class TriviaGate extends HTMLElement {
       const right = given === question.correct;
 
       const options = displayOrder(question.id)
-        .map((index) => {
-          const notes = [answered && index === given ? 'Your answer' : '', answered && index === question.correct ? 'Right answer' : '']
-            .filter(Boolean)
-            .join(', ');
-          return `<li>
+        .map((index, place) => {
+          const chosen = answered && index === given;
+          const correct = answered && index === question.correct;
+          const note = correct ? (chosen ? 'Your answer · Correct' : 'Correct answer') : chosen ? 'Your answer' : '';
+          // Once answered, only the pick and the right answer stay.
+          return `<li ${answered && !note ? (fresh ? 'data-leaving' : 'hidden') : ''}>
             <button type="button" class="gate__option" data-choice="${index}"
-              ${answered ? 'aria-disabled="true"' : ''}
-              ${answered && index === given ? 'data-chosen' : ''}
-              ${answered && index === question.correct ? 'data-correct' : ''}>
-              <span>${escapeHtml(question.options[index]!)}</span>
-              ${notes ? `<em class="gate__note">${notes}</em>` : ''}
+              ${answered ? 'aria-disabled="true"' : ''} ${chosen ? 'data-chosen' : ''} ${correct ? 'data-correct' : ''}>
+              <span class="gate__key" aria-hidden="true">${correct ? '✓' : chosen ? '✕' : KEYS[place]}</span>
+              <span class="gate__text">${escapeHtml(question.options[index]!)}${note ? ` <em class="gate__note">${note}</em>` : ''}</span>
             </button>
           </li>`;
         })
         .join('');
 
-      const kicker = sealed
-        ? `Day ${day} is sealed until ${unlockDateLabel(day)}. Answer to open it now.`
-        : `The question on day ${day}’s door`;
+      const why = sealed
+        ? `This door opens on its own on ${unlockDateLabel(day)}. Answer to open it now. Any answer counts: it doesn’t have to be right.`
+        : `Any answer counts: it doesn’t have to be right.`;
 
       body.innerHTML = `
-        <form method="dialog" class="sheet__close"><button aria-label="Close">Close</button></form>
-        <p class="gate__kicker">${kicker}</p>
+        <div class="gate__tools">
+          ${answered ? '' : `<button type="button" class="gate__help" aria-expanded="false" aria-controls="gate-why" aria-label="About this question"><span aria-hidden="true">?</span></button>`}
+          <form method="dialog" class="sheet__close"><button aria-label="Close">Close</button></form>
+          ${answered ? '' : `<p class="gate__why" id="gate-why" hidden>${why}</p>`}
+        </div>
+        <p class="gate__kicker">Day ${day}${sealed ? ` · Opens ${unlockDateLabel(day)}` : ''}</p>
         <h2 class="gate__prompt" id="gate-title">${escapeHtml(question.prompt)}</h2>
-        ${answered ? '' : `<p class="gate__hint">Pick any answer. It doesn’t have to be right.</p>`}
         <ol class="gate__options">${options}</ol>
         ${
           answered
             ? `<div class="gate__result" tabindex="-1">
-                <p class="gate__verdict">${right ? 'Right.' : 'Not this time.'} <span>${escapeHtml(question.law)}</span></p>
-                <p>${escapeHtml(question.explanation)}</p>
-                <p><a href="${question.url}" target="_blank" rel="noopener">Read about ${escapeHtml(question.law)} on Laws of UX</a></p>
+                <p class="gate__verdict">${right ? 'Right.' : 'Not this time.'}
+                  <a href="${question.url}" target="_blank" rel="noopener">${escapeHtml(question.law)}<span aria-hidden="true"> ↗</span><span class="visually-hidden"> on Laws of UX, opens in a new tab</span></a></p>
+                <p class="gate__because">${escapeHtml(question.explanation)}</p>
                 <form method="dialog"><button class="button button--primary" value="continue">${sealed ? `Open day ${day}` : 'Back to the work'}</button></form>
               </div>`
             : ''
@@ -85,7 +113,7 @@ export class TriviaGate extends HTMLElement {
       if (answered && fresh) {
         const result = body.querySelector<HTMLElement>('.gate__result')!;
         result.focus();
-        answerFeedback(result, body.querySelector<HTMLElement>('[data-chosen]')!, right);
+        answerFeedback(result, body.querySelector<HTMLElement>('[data-chosen]')!, right, [...body.querySelectorAll<HTMLElement>('[data-leaving]')]);
       }
     };
 
@@ -97,6 +125,8 @@ export class TriviaGate extends HTMLElement {
 
     render(false);
     dialog.showModal();
+    // Start on the answers, not on the ? button.
+    body.querySelector<HTMLElement>('.gate__option:not([aria-disabled])')?.focus();
 
     return new Promise((resolve) => {
       dialog.addEventListener('close', () => resolve(store.answerFor(question.id) !== undefined), { once: true });

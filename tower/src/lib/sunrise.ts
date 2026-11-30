@@ -1,6 +1,6 @@
 /**
- * The day 24 reward. The camera climbs to the summit, a coloured sun rises
- * behind it, rays of colour sweep over the page, and the camera pans back
+ * The day 24 reward. The camera climbs to the summit, the cloud parts, the
+ * sun behind it rises and takes on colour, rays of colour sweep over the page, and the camera pans back
  * down the tower while people come out on every storey.
  *
  * The stylesheet owns the end state (babel-tower[data-sunlit]); this only
@@ -16,7 +16,7 @@ export type Sunrise = { done: Promise<void>; skip: () => void };
 /** Puts the tower in, or out of, its sunlit end state with nothing in between. */
 export function setSunlit(tower: HTMLElement, lit: boolean): void {
   tower.toggleAttribute('data-sunlit', lit);
-  gsap.set(tower.querySelectorAll('.summit__sun, .sun__rays, .sun__face, .sun__spikes > g, .person'), { clearProps: 'transform,opacity' });
+  gsap.set(tower.querySelectorAll('.summit__sun, .sun__rays, .sun__spike, .person, .summit .cloud'), { clearProps: 'transform,opacity,filter' });
   tower.querySelector<HTMLElement>('.tower-rays')?.style.removeProperty('--reveal');
 }
 
@@ -27,7 +27,7 @@ export function playSunrise(tower: HTMLElement): Sunrise {
   const sun = tower.querySelector<HTMLElement>('.summit__sun')!;
   if (reducedMotion()) {
     setSunlit(tower, true);
-    sun.scrollIntoView({ block: 'start', behavior: 'instant' });
+    window.scrollTo({ top: Math.max(0, tower.getBoundingClientRect().top + window.scrollY - 16), behavior: 'instant' });
     return { done: wait(0), skip: () => undefined };
   }
 
@@ -50,9 +50,12 @@ export function playSunrise(tower: HTMLElement): Sunrise {
   const summitY = Math.max(0, tower.getBoundingClientRect().top + window.scrollY - 16);
   const sunBox = sun.getBoundingClientRect();
   sweep.style.setProperty('--ray-y', `${(sunBox.top + window.scrollY + sunBox.height / 2 - summitY).toFixed(0)}px`);
-  gsap.set(sun, { yPercent: 60, scale: 0.72, opacity: 0 });
-  gsap.set(tower.querySelector('.sun__face'), { opacity: 0 });
-  gsap.set(tower.querySelectorAll('.sun__spikes > g'), { scale: 0.35, svgOrigin: '0 0' });
+  const cover = tower.querySelectorAll<HTMLElement>('.summit .cloud');
+  gsap.killTweensOf(cover);
+  gsap.set(cover, { x: 0, xPercent: 0, opacity: 1 });
+  // Back to how it waited before day 24: small, uncoloured, behind the cloud.
+  gsap.set(sun, { scale: 0.4, transformOrigin: '50% 100%', filter: 'grayscale(1)' });
+  gsap.set(tower.querySelectorAll('.sun__spike'), { scale: 0.35, svgOrigin: '0 0' });
   gsap.set(people, { scaleY: 0, opacity: 0, transformOrigin: '50% 100%' });
   towerRays.style.setProperty('--reveal', '0px');
 
@@ -77,19 +80,19 @@ export function playSunrise(tower: HTMLElement): Sunrise {
   const climb = Math.min(2.6, 0.4 + distanceUp / 1600);
   const rise = climb - 0.1;
   // The sun shines a moment at full strength before the camera goes back down.
-  const descend = rise + 3.8;
-  const face = tower.querySelector('.sun__face');
+  const descend = rise + 4.2;
   const timeline = gsap
     .timeline({ onComplete: () => end() })
     // Up to the summit.
     .to(window, { scrollTo: { y: summitY, autoKill: false }, duration: climb, ease: 'power2.inOut' }, 0)
-    // The sun comes up, its spikes opening out as it turns.
-    .to(sun, { yPercent: 0, scale: 1, opacity: 1, duration: 2, ease: 'power3.out' }, rise)
-    .to(face, { opacity: 1, duration: 1.1, ease: 'power1.out' }, rise + 0.35)
-    .to(tower.querySelectorAll('.sun__spikes > g'), { scale: 1, svgOrigin: '0 0', duration: 1.4, ease: 'back.out(1.8)', stagger: 0.04 }, rise + 0.35)
-    .fromTo(tower.querySelector('.sun__rays'), { rotate: -50, svgOrigin: '0 0' }, { rotate: 0, svgOrigin: '0 0', duration: 2.8, ease: 'power2.out' }, rise + 0.35)
+    // The cloud parts, and the sun behind it rises, its colour coming in and its spikes opening out.
+    .to(cover, { xPercent: (i) => (i % 2 ? 130 : -130), opacity: 0, duration: 2.2, ease: 'power2.inOut', stagger: 0.08 }, rise - 0.3)
+    .to(sun, { scale: 1, duration: 2.2, ease: 'power3.out' }, rise + 0.3)
+    .to(sun, { filter: 'grayscale(0)', duration: 1.6, ease: 'power1.inOut' }, rise + 0.5)
+    .to(tower.querySelectorAll('.sun__spike'), { scale: 1, svgOrigin: '0 0', duration: 1.4, ease: 'back.out(1.8)', stagger: 0.04 }, rise + 0.7)
+    .fromTo(tower.querySelector('.sun__rays'), { rotate: -50, svgOrigin: '0 0' }, { rotate: 0, svgOrigin: '0 0', duration: 2.8, ease: 'power2.out' }, rise + 0.5)
     // Colour floods out from it, over everything.
-    .fromTo(sweep, { opacity: 0, '--ray-turn': '-30deg' }, { opacity: 0.62, '--ray-turn': '0deg', duration: 1.6, ease: 'power2.out' }, rise + 0.9)
+    .fromTo(sweep, { opacity: 0, '--ray-turn': '-30deg' }, { opacity: 0.62, '--ray-turn': '0deg', duration: 1.6, ease: 'power2.out' }, rise + 1.4)
     // And back down the tower, where everyone has come out to look.
     .to(sweep, { '--ray-y': '-30%', '--ray-turn': '24deg', duration: pan, ease: 'none' }, descend)
     .to(window, { scrollTo: { y: 'max', autoKill: false }, duration: pan, ease: 'power1.inOut', onUpdate: revealTo }, descend)

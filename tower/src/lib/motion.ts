@@ -47,28 +47,6 @@ export function animateSky(tower: HTMLElement): void {
   });
 }
 
-/** The cloud over the summit parts, uncovering the star. Resolves when it has. */
-export function revealSummit(summit: HTMLElement): Promise<void> {
-  const clouds = summit.querySelectorAll<HTMLElement>('.cloud');
-  const star = summit.querySelector<HTMLElement>('.star');
-  if (reducedMotion()) return Promise.resolve();
-  gsap.killTweensOf(clouds);
-  return new Promise((resolve) => {
-    gsap
-      .timeline({ onComplete: resolve })
-      .to(clouds, { xPercent: (i) => (i % 2 ? 130 : -130), opacity: 0, duration: 2.2, ease: 'power2.inOut', stagger: 0.08 })
-      .fromTo(star, { scale: 0.6, rotate: -40 }, { scale: 1, rotate: 0, duration: 1.8, ease: 'elastic.out(1, 0.6)' }, 0.5);
-  });
-}
-
-/** A slow turn for the lit star. */
-export function spinStar(star: Element): void {
-  const media = gsap.matchMedia();
-  media.add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.to(star, { rotate: 360, duration: 90, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
-  });
-}
-
 /** Feedback after an answer: the verdict settles in; a miss gets a small shake. */
 export function answerFeedback(result: HTMLElement, chosen: HTMLElement, correct: boolean): void {
   if (reducedMotion()) return;

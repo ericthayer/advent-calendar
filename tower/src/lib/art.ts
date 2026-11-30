@@ -71,18 +71,3 @@ const tiles: Record<string, string> = {
 export function installArt(root: HTMLElement = document.documentElement): void {
   for (const [name, value] of Object.entries(tiles)) root.style.setProperty(`--art-${name}`, value);
 }
-
-/** The faceted star at the summit. */
-export function starSvg(): string {
-  const points = 16;
-  const facets: string[] = [];
-  for (let i = 0; i < points; i++) {
-    const at = (index: number) => {
-      const angle = (index / points) * Math.PI * 2 - Math.PI / 2;
-      const radius = index % 4 === 0 ? 96 : index % 2 === 0 ? 62 : 30;
-      return `${(100 + Math.cos(angle) * radius).toFixed(1)} ${(100 + Math.sin(angle) * radius).toFixed(1)}`;
-    };
-    facets.push(`<path class="star__facet star__facet--${i % 2 ? 'dark' : 'lit'}" d="M100 100L${at(i)}L${at(i + 1)}z"/>`);
-  }
-  return `<svg class="star" viewBox="0 0 200 200" aria-hidden="true">${facets.join('')}</svg>`;
-}

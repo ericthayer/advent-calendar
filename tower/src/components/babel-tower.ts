@@ -1,9 +1,8 @@
-import { announce, escapeHtml, isComplete, store, unlockDateLabel } from '../app';
+import { announce, escapeHtml, store, unlockDateLabel } from '../app';
 import { config } from '../data/config';
 import { workFor } from '../data/works';
-import { starSvg } from '../lib/art';
 import { isUnlocked, nextUnlock, now } from '../lib/clock';
-import { animateSky, gsap, openDoor, reducedMotion, revealSummit, spinStar, wait } from '../lib/motion';
+import { animateSky, openDoor } from '../lib/motion';
 import { peopleFor, peopleSprite, personHtml } from '../lib/people';
 import { placeholderArt } from '../lib/placeholder';
 import { sunSvg } from '../lib/sun';
@@ -21,8 +20,6 @@ const MAX_TIMEOUT = 2 ** 31 - 1;
 export class BabelTower extends HTMLElement {
   #statuses = new Map<number, Status>();
   #timer = 0;
-  #earned = false;
-  #summitDue = false;
   #opening = new Map<number, Promise<void>>();
   #reached = false;
   #sunrise: Sunrise | null = null;
@@ -99,35 +96,7 @@ export class BabelTower extends HTMLElement {
       else if (animate) this.dispatchEvent(new CustomEvent('sun-reached', { bubbles: true }));
     }
 
-    const earned = isComplete();
-    if (earned !== this.#earned) {
-      this.#earned = earned;
-      // Earned just now: hold the reveal until celebrate() brings it into view.
-      if (earned && animate) this.#summitDue = true;
-      else this.#setSummit(earned);
-    }
     this.#schedule();
-  }
-
-  #setSummit(earned: boolean): HTMLElement {
-    const summit = this.querySelector<HTMLElement>('.summit')!;
-    summit.toggleAttribute('data-earned', earned);
-    gsap.set(summit.querySelectorAll('.cloud'), { clearProps: 'all' });
-    if (earned) spinStar(summit.querySelector('.star')!);
-    return summit;
-  }
-
-  /** Climbs to the summit and parts the cloud. Resolves when the star is lit. */
-  async celebrate(): Promise<void> {
-    if (!this.#summitDue) return;
-    this.#summitDue = false;
-    const summit = this.querySelector<HTMLElement>('.summit')!;
-    summit.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'instant' : 'smooth' });
-    await wait(reducedMotion() ? 0 : 900);
-    // Capped, so a throttled tab cannot hold the prize back.
-    await Promise.race([revealSummit(summit), wait(4000)]);
-    this.#setSummit(true);
-    await wait(reducedMotion() ? 300 : 1400);
   }
 
   /** True once storey 24 is open, by the clock or by answering its question. */
@@ -196,8 +165,8 @@ export class BabelTower extends HTMLElement {
       <div class="ground" aria-hidden="true"></div>
       <ol class="tower" aria-label="The tower, day 1 at the bottom">${storeys}</ol>
       <div class="summit">
+        <div class="summit__plinth" aria-hidden="true"></div>
         <div class="summit__sun" aria-hidden="true">${sunSvg()}</div>
-        <div class="summit__plinth" aria-hidden="true">${starSvg()}</div>
         ${cover}
         <button class="button sunrise-replay" type="button" hidden>Watch the sun rise again</button>
       </div>

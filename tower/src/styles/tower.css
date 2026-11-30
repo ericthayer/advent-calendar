@@ -294,35 +294,3 @@ babel-tower {
   border-bottom: 0;
   background: var(--paper) var(--art-hatch-dense);
 }
-
-.star {
-  width: 100%;
-  overflow: visible;
-}
-
-.star__facet {
-  stroke: var(--ink);
-  stroke-width: 1.2;
-  stroke-linejoin: round;
-  transition: fill 1.2s;
-}
-
-.star__facet--lit {
-  fill: var(--paper-lit);
-}
-
-.star__facet--dark {
-  fill: var(--ink-soft);
-}
-
-.summit[data-earned] .star__facet--lit {
-  fill: var(--lamp);
-}
-
-.summit[data-earned] .star__facet--dark {
-  fill: var(--ink);
-}
-
-.summit[data-earned] .cloud {
-  display: none;
-}

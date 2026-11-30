@@ -1,6 +1,6 @@
 /* Day 24: the sun, the colour it brings, and the people who come out.
-   Everything here waits for babel-tower[data-sunlit]; before day 24 the
-   tower is the same black-and-white print as ever. */
+   Until then the sun waits behind the summit cloud, small and uncoloured,
+   and the tower is the same black-and-white print as ever. */
 
 @property --ray-turn {
   syntax: '<angle>';
@@ -9,34 +9,38 @@
 }
 
 :root {
-  /* How far the sky over the summit opens to make room for the sun above the cloud. */
-  --sun-lift: clamp(170px, 40vw, 400px);
-  --sun-size: clamp(280px, 58vw, 540px);
-  /* Clear sky left above the sun; on phones it has to sit under the progress counter. */
-  --sun-gap: 0px;
+  --summit-height: max(60vh, 380px);
+  /* Risen, the sun fills the sky over the summit, with room above for the replay button. */
+  --sun-size: min(clamp(280px, 58vw, 540px), var(--summit-height) - var(--sun-headroom));
+  --sun-headroom: 6.5rem;
+  /* It stands on the plinth at the top of the tower. */
+  --sun-foot: 30px;
   --spectrum:
-    #ffd84a 0 3deg, transparent 0 9deg, #ff8a1f 0 12deg, transparent 0 18deg, #f2453d 0 21deg, transparent 0 27deg,
-    #e2378f 0 30deg, transparent 0 36deg, #8a4dff 0 39deg, transparent 0 45deg, #2f7bff 0 48deg, transparent 0 54deg,
-    #12b5a0 0 57deg, transparent 0 63deg, #7cc443 0 66deg, transparent 0 72deg;
+    #ffd84a 0 3deg, transparent 0 9deg, #ffb347 0 12deg, transparent 0 18deg, #ff8f5a 0 21deg, transparent 0 27deg,
+    #ff6f61 0 30deg, transparent 0 36deg, #f0527e 0 39deg, transparent 0 45deg, #ff9eb5 0 48deg, transparent 0 54deg,
+    #ffc9a3 0 57deg, transparent 0 63deg, #d9a6e6 0 66deg, transparent 0 72deg;
 }
 
+/* On phones the replay button also has to clear the progress counter above it. */
 @media (max-width: 640px) {
   :root {
-    --sun-gap: 3.5rem;
+    --sun-headroom: 9.75rem;
   }
 }
 
-/* --- The sun behind the summit ------------------------------------------- */
+/* --- The sun at the summit ----------------------------------------------- */
 
 .summit__sun {
   position: absolute;
-  top: calc(-1 * var(--sun-lift));
+  bottom: var(--sun-foot);
   left: 50%;
-  z-index: -1;
-  display: none;
   width: var(--sun-size);
   /* Centred with a margin: script animates this element's transform. */
   margin-left: calc(var(--sun-size) / -2);
+  /* Before day 24: an engraving with no colour yet, mostly behind the cloud. */
+  transform: scale(0.4);
+  transform-origin: 50% 100%;
+  filter: grayscale(1);
   pointer-events: none;
 }
 
@@ -47,12 +51,13 @@
 }
 
 babel-tower[data-sunlit] .summit__sun {
-  display: block;
+  transform: none;
+  filter: none;
 }
 
-/* The sky over the summit opens up to make room for it above the cloud. */
-babel-tower[data-sunlit] .summit {
-  margin-top: calc(var(--sun-lift) + var(--sun-gap));
+/* Risen, the cloud has gone. While the sunrise plays, script parts it. */
+babel-tower[data-sunlit]:not([data-sunrise]) .summit .cloud {
+  display: none;
 }
 
 /* Once it is up, the sun keeps turning, very slowly. */
@@ -71,7 +76,7 @@ babel-tower[data-sunlit] .summit {
 
 .sunrise-replay {
   position: absolute;
-  top: calc(var(--sun-size) - var(--sun-lift) - 1rem);
+  bottom: calc(var(--sun-foot) + var(--sun-size) + 0.5rem);
   left: 50%;
   z-index: 3;
   translate: -50% 0;
@@ -82,7 +87,7 @@ babel-tower[data-sunlit] .summit {
 /* --- Rays of colour down the tower --------------------------------------- */
 
 .tower-rays {
-  --sun-y: calc(var(--sun-gap) + var(--sun-size) / 2);
+  --sun-y: calc(var(--summit-height) - var(--sun-foot) - var(--sun-size) / 2);
 
   position: absolute;
   inset: 0;
@@ -94,7 +99,7 @@ babel-tower[data-sunlit] .summit {
   pointer-events: none;
   /* --reveal is set while the sunrise plays: colour reaches down as far as the camera has. */
   --reveal: 100%;
-  --rays-fade: linear-gradient(transparent calc(var(--sun-y) * 1.4), #000 calc(var(--sun-y) * 2.2), #000 88%, transparent);
+  --rays-fade: linear-gradient(transparent var(--summit-height), #000 calc(var(--summit-height) + 40vh), #000 88%, transparent);
   --rays-reach: linear-gradient(#000 calc(var(--reveal) - 240px), transparent var(--reveal));
   -webkit-mask-image: var(--rays-fade), var(--rays-reach);
   -webkit-mask-composite: source-in;
@@ -104,6 +109,11 @@ babel-tower[data-sunlit] .summit {
 
 babel-tower[data-sunlit] .tower-rays {
   display: block;
+}
+
+/* .button sets a display, which would otherwise beat the hidden attribute. */
+.sunrise-replay[hidden] {
+  display: none;
 }
 
 babel-tower[data-sunrise] .sunrise-replay {

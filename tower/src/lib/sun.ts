@@ -4,8 +4,12 @@
  * lithograph, so it needs no image file and stays sharp at any size.
  */
 
-/** The colours the sun brings to the tower. Also used for the rays and people. */
-export const SPECTRUM = ['#ffd84a', '#ff8a1f', '#f2453d', '#e2378f', '#8a4dff', '#2f7bff', '#12b5a0', '#7cc443'] as const;
+/**
+ * The colours the sun brings to the tower: a sunrise sherbet of lemon,
+ * apricot, tangerine, coral, raspberry, pink, peach and a last trace of
+ * dawn lilac. Also used for the people. The rays repeat them in sunrise.css.
+ */
+export const SPECTRUM = ['#ffd84a', '#ffb347', '#ff8f5a', '#ff6f61', '#f0527e', '#ff9eb5', '#ffc9a3', '#d9a6e6'] as const;
 
 const INK = '#000';
 const RAYS = 16;
@@ -16,13 +20,14 @@ const f = (n: number) => n.toFixed(1);
 function spike(angle: number, colour: string): string {
   const base = 15;
   const [r0, r1] = [96, 292];
-  return `<g transform="rotate(${f(angle)})">
+  // The inner group is the one script scales, so the rotation here is never overwritten.
+  return `<g transform="rotate(${f(angle)})"><g class="sun__spike">
     <path d="M${r0} ${-base}L${r1} 0L${r0} 0z" fill="${colour}"/>
     <path d="M${r0} 0L${r1} 0L${r0} ${base}z" fill="${colour}"/>
     <path d="M${r0} 0L${r1} 0L${r0} ${base}z" fill="url(#sun-hatch)"/>
     <path d="M${r0} ${-base}L${r1} 0L${r0} ${base}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
     <path d="M${r0 + 6} 0H${r1 - 30}" stroke="${INK}" stroke-width=".9"/>
-  </g>`;
+  </g></g>`;
 }
 
 /** A flame that waves out from the face, narrows, and curls at its tip. */
@@ -60,7 +65,7 @@ function flame(angle: number, colour: string, flip: boolean): string {
 function face(): string {
   const eye = (x: number) => `
     <path d="M${x - 17} -14q17-15 34 0q-17 12-34 0z" fill="#fff8de" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>
-    <circle cx="${x}" cy="-14.5" r="6.4" fill="#2f7bff" stroke="${INK}" stroke-width="1.2"/>
+    <circle cx="${x}" cy="-14.5" r="6.4" fill="#a8532e" stroke="${INK}" stroke-width="1.2"/>
     <circle cx="${x}" cy="-14.5" r="2.8" fill="${INK}"/>
     <circle cx="${x + 1.9}" cy="-16.4" r="1.3" fill="#fff"/>
     <path d="M${x - 19} -16q19-19 38 0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
@@ -75,9 +80,9 @@ function face(): string {
     ${eye(-38)}${eye(38)}
     <path d="M-4 -24c-3 16-8 26-11 33q8 9 18 3" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M10 8q5 2 4 6" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>
-    <circle cx="-58" cy="20" r="15" fill="#e2378f" opacity=".32"/>
-    <circle cx="58" cy="20" r="15" fill="#e2378f" opacity=".32"/>
-    <path d="M-24 38q12-6 24-1q12-5 24 1q-12 14-24 13q-12 1-24-13z" fill="#f2453d" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="-58" cy="20" r="15" fill="#f0527e" opacity=".34"/>
+    <circle cx="58" cy="20" r="15" fill="#f0527e" opacity=".34"/>
+    <path d="M-24 38q12-6 24-1q12-5 24 1q-12 14-24 13q-12 1-24-13z" fill="#ff6f61" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>
     <path d="M-24 38q24 7 48 0" fill="none" stroke="${INK}" stroke-width="1.3"/>
     <path d="M-30 37q-4 0-6 4M30 37q4 0 6 4" fill="none" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>
     <path d="M-22 76q22 12 44 0" fill="none" stroke="${INK}" stroke-width="1" stroke-linecap="round"/>`;
@@ -89,7 +94,7 @@ export function sunSvg(): string {
   for (let i = 0; i < RAYS; i++) {
     const angle = (i / RAYS) * 360 - 90;
     spikes.push(spike(angle, SPECTRUM[i % SPECTRUM.length]!));
-    flames.push(flame(angle + 180 / RAYS, i % 2 ? '#ffb22e' : '#ffd84a', i % 2 === 0));
+    flames.push(flame(angle + 180 / RAYS, i % 2 ? '#ffb347' : '#ffe27a', i % 2 === 0));
   }
   return `<svg class="sun" viewBox="-310 -310 620 620" aria-hidden="true">
     <defs>
@@ -102,7 +107,7 @@ export function sunSvg(): string {
       <radialGradient id="sun-glow" cx="42%" cy="38%" r="70%">
         <stop offset="0" stop-color="#fff3b0"/>
         <stop offset=".55" stop-color="#ffd84a"/>
-        <stop offset="1" stop-color="#ff9a2e"/>
+        <stop offset="1" stop-color="#ffa45c"/>
       </radialGradient>
       <radialGradient id="sun-rim-fade" cx="42%" cy="38%" r="62%">
         <stop offset=".62" stop-color="#000"/>

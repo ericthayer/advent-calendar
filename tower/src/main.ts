@@ -43,8 +43,7 @@ async function celebrateIfDue(): Promise<boolean> {
   if (!celebrationDue) return false;
   celebrationDue = false;
   await closeShowcase();
-  announce(`You answered all ${config.days} questions. The summit is clear.`);
-  await tower.celebrate();
+  announce(`You answered all ${config.days} questions. The prize is yours.`);
   await sunriseIfDue();
   ledger.open();
   return true;

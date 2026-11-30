@@ -78,7 +78,7 @@ export class ClimbLedger extends HTMLElement {
       ? `mailto:${config.claimEmail}?subject=${encodeURIComponent('I climbed the tower')}&body=${encodeURIComponent(
           `I answered all ${config.days} questions on the advent tower (${right} right). Please send me ${config.prizeName}.`,
         )}`
-      : config.prizeUrl;
+      : config.claimUrl;
 
     const prize = complete
       ? `<div class="ledger__prize" data-earned>

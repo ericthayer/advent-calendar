@@ -8,6 +8,8 @@ export const config = {
   author: 'Eric Thayer',
   prizeName: 'a free year of Univia',
   prizeUrl: 'https://univia.help',
+  /** Univia's claim page; the code is prefilled and checked there (one claim per account, capped). */
+  claimUrl: 'https://univia.help/advent?code=BABEL-ASCENT-24',
   /**
    * Where prize claims are emailed. Leave empty to send people to prizeUrl
    * instead.

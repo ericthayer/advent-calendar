@@ -21,7 +21,7 @@ window.ADVENT = {
       name: "Univia",
       what: "a free year of a paid Univia account",
       blurb: "Accessibility monitoring that keeps watching after launch.",
-      claimUrl: "https://univia.help",
+      claimUrl: "https://univia.help/advent?code=BABEL-ASCENT-24",
     },
   },
 

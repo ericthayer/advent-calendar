@@ -37,8 +37,8 @@ export const config = {
   reward: {
     product: 'Univia',
     url: 'https://univia.help',
-    /** TODO before launch: point at a server endpoint that issues single-use codes. */
-    claimUrl: 'https://univia.help/',
+    /** Univia's claim page; the code is prefilled and checked there (one claim per account, capped). */
+    claimUrl: 'https://univia.help/advent?code=BABEL-ASCENT-24',
     offer: 'one year of a paid Univia plan, free',
   },
   storageKey: 'bw26:v1',

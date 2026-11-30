@@ -147,6 +147,7 @@
     const won = n >= C.days, claim = $("#claim"), card = $("#reward");
     claim.setAttribute("aria-disabled", String(!won));
     claim.tabIndex = won ? 0 : -1;
+    claim.href = won ? C.reward.claimUrl : "https://univia.help";
     $("#claim-label").textContent = won ? `Claim your free year of ${C.reward.name}` : `${C.days - n} to go`;
     $("#next-q").hidden = won;
     if (won && !card.classList.contains("is-won")) {

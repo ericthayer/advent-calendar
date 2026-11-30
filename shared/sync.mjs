@@ -6,14 +6,20 @@
 //   node ../shared/sync.mjs src/data/projects.generated.js    ES module
 //   node ../shared/sync.mjs projects.generated.global.js      classic script: window.SHARED_PROJECTS
 //   ... --shots=public/shots                                   also copy shared/shots/ (from capture.mjs) there
+//   ... --audio=public/audio                                   also copy shared/audio/ (recorded summaries) there
+//
+// An audio summary needs no JSON edit: drop shared/audio/day-07.mp3 (or .m4a, .ogg, .webm)
+// and day 7 gets a Listen button. Setting `audio.src` in projects.json by hand also works.
 //
 // .ts targets are typed with the interfaces below, so a bad field fails the app's type check.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const target = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
-const shotsTo = process.argv.slice(2).find((arg) => arg.startsWith('--shots='))?.slice('--shots='.length);
+const flag = (name) => process.argv.slice(2).find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
+const shotsTo = flag('shots');
+const audioTo = flag('audio');
 if (!target) {
   console.error('usage: node shared/sync.mjs <output.ts|output.js|output.global.js>');
   process.exit(1);
@@ -34,6 +40,15 @@ data.days.forEach((entry, index) => {
 });
 
 delete data.$schema;
+
+// Recorded summaries: shared/audio/day-NN.<ext> fills in `audio` for that day.
+const audioDir = resolve(dirname(source), 'audio');
+const AUDIO_TYPES = ['mp3', 'm4a', 'ogg', 'webm'];
+for (const entry of data.days) {
+  if (entry.audio?.src) continue;
+  const name = AUDIO_TYPES.map((ext) => `day-${String(entry.day).padStart(2, '0')}.${ext}`).find((file) => existsSync(join(audioDir, file)));
+  if (name) entry.audio = { ...(entry.audio ?? {}), src: `audio/${name}` };
+}
 
 const TYPES = `export interface ProjectImage {
   src: string;
@@ -60,6 +75,8 @@ export interface Project {
   extraLinks?: { href: string; label: string }[];
   /** Public source repository. Shown after the live links. */
   repo?: { href: string; label: string };
+  /** Recorded summary, filled in from shared/audio/day-NN.mp3 at sync time. */
+  audio?: { src: string };
   story: StoryPart[];
   media: { hero?: ProjectImage; gallery?: ProjectImage[] } | null;
   accent: string;
@@ -102,12 +119,13 @@ mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, banner + body);
 console.log(`synced ${data.days.length} projects → ${target}`);
 
-if (shotsTo) {
-  const shotsFrom = resolve(dirname(source), 'shots');
-  const dest = resolve(process.cwd(), shotsTo);
+for (const [folder, to] of [['shots', shotsTo], ['audio', audioTo]]) {
+  if (!to) continue;
+  const from = resolve(dirname(source), folder);
+  const dest = resolve(process.cwd(), to);
   rmSync(dest, { recursive: true, force: true });
-  if (existsSync(shotsFrom)) {
-    cpSync(shotsFrom, dest, { recursive: true });
-    console.log(`copied shared/shots → ${shotsTo}`);
+  if (existsSync(from)) {
+    cpSync(from, dest, { recursive: true, filter: (file) => !file.endsWith('README.md') });
+    console.log(`copied shared/${folder} → ${to}`);
   }
 }

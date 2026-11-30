@@ -22,8 +22,8 @@ function serviceWorker(): Plugin {
       const built = Object.keys(bundle).filter((file) => !file.endsWith('.map') && file !== 'index.html');
       const copied = walk('public')
         .map((file) => relative('public', file))
-        // No dotfiles, and no video: films are fetched when watched, not at install.
-        .filter((file) => !file.split(/[\\/]/).some((part) => part.startsWith('.')) && !/\.(mp4|webm|mov)$/i.test(file));
+        // No dotfiles, video or audio: they are fetched when played, not at install.
+        .filter((file) => !file.split(/[\\/]/).some((part) => part.startsWith('.')) && !/\.(mp4|webm|mov|mp3|m4a|ogg|md)$/i.test(file));
       const precache = ['./', ...built, ...copied];
       const template = readFileSync('sw-template.js', 'utf8');
       const version = createHash('sha256')

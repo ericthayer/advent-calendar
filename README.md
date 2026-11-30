@@ -52,7 +52,7 @@ Before `dev` or `build`, each app runs `npm run sync`. That copies the JSON into
 ] } } }
 ```
 
-**Screenshots of the live sites.** `shared/capture.mjs` opens each day's `link` in a headless browser, saves a 1600×900 WebP to `shared/shots/day-NN.webp`, and points that day's `media.hero` at it. Each app's `sync` copies `shared/shots/` into its own static files (git-ignored), so one set of images serves all three. Tower uses it as the hero and door image, Boardwalk as slide 1, and Atlas in the viewer (an `apps.bento.media` override still wins there, as on day 5). A `media.hero` you set by hand, with any path outside `shots/`, is never overwritten.
+**Screenshots of the live sites.** `shared/capture.mjs` opens each day's `link` in a headless browser, saves up to three 1600×900 WebPs to `shared/shots/` (the top of the page, then a screen or two further down, or the site's own nav pages and app views when the page doesn't scroll), and points that day's `media.hero` and `media.gallery` at them. Each app's `sync` copies `shared/shots/` into its own static files (git-ignored), so one set of images serves all three. Tower shows them in its three-picture detail slideshow (the first is also the door image), Boardwalk on its three slides, and Atlas shows the first in the viewer (an `apps.bento.media` override still wins there, as on day 5). A day with any image you set by hand, with a path outside `shots/`, is never overwritten.
 
 ```bash
 cd shared && npm install && npx playwright install chromium   # once
@@ -62,6 +62,8 @@ npm run capture -- --check     # list what it would capture
 ```
 
 Re-run it after a project's site changes, then commit `shared/shots/` and `projects.json`. Days with no live link keep their generated art.
+
+**Recorded summaries.** Drop a short recording at `shared/audio/day-NN.mp3` (`.m4a`, `.ogg` and `.webm` also work) and that day's detail view gets a **Listen to summary** toggle next to its links, on all three calendars. No JSON edit is needed: `sync.mjs` sets the day's `audio.src` and copies `shared/audio/` into each app. Keep it 30–90 seconds, mono, 64–96 kbps (about 0.5–1 MB a minute). Recordings stream on demand and are not precached for offline use.
 
 ### Why a JSON file and not Netlify DB
 

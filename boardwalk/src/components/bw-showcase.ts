@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { config } from '../config.js';
 import { DAYS, type DayEntry, type Slide } from '../data/days.js';
 import { Carousel } from '../lib/carousel.js';
+import { listenButton, stopListening } from '../lib/listen.js';
 import { emit, h, pad2 } from '../lib/dom.js';
 import { reducedMotion, viewTransition } from '../lib/motion.js';
 import { store } from '../lib/store.js';
@@ -69,6 +70,7 @@ export class BwShowcase extends HTMLElement {
   }
 
   async close(): Promise<void> {
+    stopListening();
     if (!this.#dialog.open) return;
     const stage = this.#stage;
     const source = this.#source;
@@ -163,6 +165,7 @@ export class BwShowcase extends HTMLElement {
       ...[...(e.link ? [e.link, ...(e.extraLinks ?? [])] : []), ...(e.repo ? [e.repo] : [])].map((link, i) =>
         h('a', { class: i === 0 ? 'nes-btn nes-btn--primary' : 'nes-btn', href: link.href, target: '_blank', rel: 'noopener' }, link.label, h('span', { class: 'visually-hidden' }, ' (opens in a new tab)'), ' ↗'),
       ),
+      e.audio ? listenButton(e.audio, 'nes-btn') : null,
       h('p', { class: 'bw-showcase__hint' }, '◀ ▶ browse · ESC back to the boardwalk'),
     );
 

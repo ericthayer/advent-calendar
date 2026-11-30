@@ -45,7 +45,7 @@ bw-app        orchestrator: intro, arrival, Denver-midnight unlocks, booth flow,
 ├─ bw-world   horizontal scroller, parallax scenery, keyboard nav, glide
 │  ├─ bw-booth ×24   door states, shutter animation, accessible labels
 │  ├─ Sky Glider     chairlift over ride booths (landmark: 'sky-glider' in days.ts), caveman rider
-│  ├─ Santa Cruz     wooden coaster, big wave, client past booth 24, egg codes (lib/santa-cruz.ts)
+│  ├─ Santa Cruz     wooden coaster + marquee, big wave, colonnade and client past booth 24, egg codes (lib/santa-cruz.ts)
 │  ├─ NPCs           random trash, gulls, workers, strollers, one sea lion (lib/npcs.ts)
 │  └─ bw-player      sprite frames + trick rig (tap 1×/2×/3×: ollie, shove-it, kickflip)
 ├─ bw-trivia  <dialog>: gate mode (locked) or bonus mode (open)

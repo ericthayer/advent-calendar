@@ -1,4 +1,5 @@
 import { config } from '../config.js';
+import { colonnade } from './colonnade.js';
 import { giantDipper, type Dipper } from './dipper.js';
 import { emit, h } from './dom.js';
 import { listenForCodes, type EggDetail, type EggId } from './eggs.js';
@@ -20,6 +21,8 @@ const LAP_MS = 22_000;
 export class SantaCruz {
   readonly dipper: Dipper;
   readonly client: HTMLElement;
+  /** Casino-style colonnade behind the client at the end of the boardwalk. */
+  readonly colonnade: HTMLElement = colonnade();
   readonly surf: HTMLElement = bigWave();
   #host: HTMLElement;
   #glider: HTMLElement | null = null;
@@ -39,6 +42,7 @@ export class SantaCruz {
       h('span', { class: 'bw-client__tag' }, 'CLIENT'),
     );
     this.client.style.setProperty('--o', String(config.days - 1 + config.santaCruz.clientOffset));
+    this.colonnade.style.setProperty('--o', String(config.days - 1));
   }
 
   glider(towers: readonly number[]): HTMLElement | null {

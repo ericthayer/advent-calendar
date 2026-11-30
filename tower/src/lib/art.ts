@@ -21,8 +21,12 @@ const tiles: Record<string, string> = {
   cloud: tile(
     220,
     90,
-    `<path d="M26 66a22 22 0 0 1 8-42 30 30 0 0 1 56-10 26 26 0 0 1 46 8 22 22 0 0 1 44 14 16 16 0 0 1 4 30z" fill="${LIT}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>` +
-      `<path d="M40 74h120M62 81h84M88 87h40M52 58h30M104 52h44M150 60h26" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>`,
+    // The left lobe's arc peaks about 2.5 units above the tile, so the whole drawing is
+    // set 4% smaller and stood on the same baseline: nothing is cut off, nothing else moves.
+    `<g transform="translate(4.4 3.6) scale(.96)">` +
+      `<path d="M26 66a22 22 0 0 1 8-42 30 30 0 0 1 56-10 26 26 0 0 1 46 8 22 22 0 0 1 44 14 16 16 0 0 1 4 30z" fill="${LIT}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>` +
+      `<path d="M40 74h120M62 81h84M88 87h40M52 58h30M104 52h44M150 60h26" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>` +
+      `</g>`,
   ),
 };
 

@@ -19,9 +19,9 @@ export const config = {
   },
   /** Hometown nods to the Santa Cruz Beach Boardwalk. Positions are booth indices (0-based). */
   santaCruz: {
-    /** Log flume, just after Dec 1. */
+    /** Log flume / cave train, just after Dec 1; it splashes down behind Dec 5. */
     logRideAt: 1,
-    /** The wooden coaster spans four booths starting at this index (Dec 8). */
+    /** The wooden coaster climbs from this booth (Dec 8); its station hides behind Dec 7 and it runs out behind Dec 13. */
     dipperAt: 7,
     /** Wave Jammer spinner, in the gap after this booth (Dec 13). */
     waveJammerAt: 12,

@@ -5,7 +5,8 @@
 .bw-dipper {
   position: absolute;
   bottom: var(--deck-h);
-  left: calc(var(--start) + var(--d0) * var(--spacing));
+  /* Station behind the shop before --d0, run-out behind the shop five pitches on */
+  left: calc(var(--start) + var(--d0) * var(--spacing) - 188px * var(--booth-scale, 1));
   width: var(--dipper-w);
   height: var(--dipper-h);
   /* Above the track list (so the sign is clickable), below the booths. */
@@ -69,7 +70,7 @@
 
 .bw-dipper__sign {
   position: absolute;
-  bottom: 330px;
+  bottom: 436px;
   left: var(--crest-x);
   padding: 5px 7px;
   font: 400 9px/1 var(--font-display);
@@ -305,22 +306,99 @@
   offset-rotate: auto;
 }
 
+/* Splash at the bottom of the big drop, behind the Dec 5 shop: a spray
+   column and drops that arc up over its awning. */
 .bw-logride__splash {
   position: absolute;
-  bottom: 24px;
+  bottom: 28px;
   left: var(--pool-x);
-  width: 72px;
-  height: 56px;
-  background:
-    linear-gradient(var(--c-white) 0 0) 8px 24px / 8px 8px no-repeat,
-    linear-gradient(var(--c-white) 0 0) 28px 4px / 8px 12px no-repeat,
-    linear-gradient(var(--c-white) 0 0) 48px 16px / 8px 8px no-repeat,
-    linear-gradient(var(--sea-foam) 0 0) 16px 40px / 40px 12px no-repeat;
+  width: 0;
+  height: 0;
   visibility: hidden;
 
   &[splashing] {
     visibility: visible;
   }
+}
+
+.bw-logride__spray {
+  position: absolute;
+  bottom: 0;
+  left: -28px;
+  width: 56px;
+  height: 340px;
+  background:
+    linear-gradient(90deg, transparent 0 8px, var(--c-white) 8px 48px, transparent 48px) bottom / 100% 100% no-repeat;
+  transform-origin: bottom;
+  scale: 1 0;
+}
+
+.bw-logride__drop {
+  position: absolute;
+  bottom: 0;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  background: var(--c-white);
+  box-shadow: inset -4px -4px 0 var(--sea-foam);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bw-logride__splash[splashing] {
+    .bw-logride__spray {
+      animation: bw-spray 1.2s steps(6) both;
+    }
+
+    .bw-logride__drop {
+      animation: bw-drop 1.3s cubic-bezier(.2, .7, .4, 1) var(--t) both;
+    }
+  }
+}
+
+@keyframes bw-spray {
+  0% {
+    scale: 1 0;
+  }
+  35% {
+    scale: 1 1;
+  }
+  100% {
+    scale: 1 0;
+    opacity: 0;
+  }
+}
+
+@keyframes bw-drop {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  55% {
+    opacity: 1;
+    translate: calc(var(--dx) * 0.7) var(--dy);
+  }
+  100% {
+    opacity: 0;
+    translate: var(--dx) calc(var(--dy) * 0.45);
+  }
+}
+
+/* Red ride lettering on the rock, just over the Dec 2 and Dec 3 awnings */
+.bw-logride__cave {
+  position: absolute;
+  bottom: 326px;
+  left: calc(var(--rock-x) - 60px);
+  z-index: 1;
+  font: 400 12px/1 var(--font-display);
+  white-space: nowrap;
+  color: var(--c-red);
+  text-shadow:
+    2px 0 0 var(--c-white),
+    -2px 0 0 var(--c-white),
+    0 2px 0 var(--c-white),
+    0 -2px 0 var(--c-white),
+    3px 3px 0 var(--c-black);
 }
 
 .bw-logride__sign,
@@ -335,8 +413,8 @@
 }
 
 .bw-logride__sign {
-  bottom: 322px;
-  left: 330px;
+  bottom: 452px;
+  left: var(--drop-x);
   background: var(--c-wood-dark);
 }
 
@@ -497,5 +575,110 @@
   }
   to {
     rotate: 34deg;
+  }
+}
+
+/* --- Sun / moon easter egg: hometown badge -------------------------- */
+.bw-skyegg__hit {
+  position: absolute;
+  top: calc(9% - 8px);
+  right: calc(12% - 8px);
+  z-index: 3;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+bw-app[data-sky='dusk'] .bw-skyegg__hit {
+  top: calc(34% - 8px);
+}
+
+.bw-skyegg {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  z-index: 3;
+  width: 228px;
+  height: 228px;
+  translate: -50% 0;
+  pointer-events: none;
+  visibility: hidden;
+
+  &[showing] {
+    visibility: visible;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: bw-badge 3.6s steps(1, end) both;
+    }
+  }
+
+  & svg {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+}
+
+/* Day disc by default; dusk and night swap in their own */
+.bw-skyegg .bw-skyegg__disc--day,
+bw-app[data-sky='dusk'] .bw-skyegg .bw-skyegg__disc--dusk,
+bw-app[data-sky='night'] .bw-skyegg .bw-skyegg__disc--night {
+  display: block;
+}
+
+bw-app[data-sky='dusk'] .bw-skyegg .bw-skyegg__disc--day,
+bw-app[data-sky='night'] .bw-skyegg .bw-skyegg__disc--day {
+  display: none;
+}
+
+/* Slanted two-line lettering with a hard 3D drop, in the site's pixel font */
+.bw-skyegg__word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: start;
+  gap: 8px;
+  transform: rotate(-14deg) skewX(-14deg);
+  font: 400 34px/1 var(--font-display);
+  color: var(--c-yellow);
+  filter: drop-shadow(2px 2px 0 var(--c-black)) drop-shadow(2px 2px 0 var(--c-black)) drop-shadow(2px 2px 0 var(--c-black));
+
+  & span:last-child {
+    margin-left: 34px;
+  }
+}
+
+bw-app[data-sky='dusk'] .bw-skyegg__word {
+  color: transparent;
+  background: linear-gradient(180deg, #F878F8, #F8B800 55%, #B8F818);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+bw-app[data-sky='night'] .bw-skyegg__word {
+  color: var(--c-red);
+}
+
+@keyframes bw-badge {
+  0% {
+    scale: 0.4;
+  }
+  8% {
+    scale: 0.8;
+  }
+  16%,
+  88% {
+    scale: 1;
+  }
+  94% {
+    scale: 0.6;
+  }
+  100% {
+    scale: 0.2;
   }
 }

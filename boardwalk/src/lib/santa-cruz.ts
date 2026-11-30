@@ -9,6 +9,7 @@ import { listenForCodes, type EggDetail, type EggId } from './eggs.js';
 import { reducedMotion } from './motion.js';
 import { pixelSvg } from './pixel.js';
 import { skyGlider } from './scenery.js';
+import { skyBadge, type SkyBadge } from './sky-badge.js';
 import { CLIENT } from './sprites-santa-cruz.js';
 import { bigWave } from './wave.js';
 
@@ -18,8 +19,8 @@ const LAP_MS = 22_000;
 
 /**
  * Hometown set pieces placed in the world: the log flume, the Giant Dipper
- * style coaster, the Wave Jammer,
- * the caveman on the Sky Glider, the big wave, and the client waiting at the
+ * style coaster, the Wave Jammer, the pirate ship, the cavemen on the Sky
+ * Glider, the big wave, the sun / moon badge, and the client waiting at the
  * end of the boardwalk. Owns the easter egg effects and emits `bw:egg`.
  */
 export class SantaCruz {
@@ -31,6 +32,8 @@ export class SantaCruz {
   /** Casino-style colonnade behind the client at the end of the boardwalk. */
   readonly colonnade: HTMLElement = colonnade();
   readonly surf: HTMLElement = bigWave();
+  /** Sun / moon tap target and the badge it pops. */
+  readonly sky: SkyBadge = skyBadge(() => this.play('sky'));
   #host: HTMLElement;
   #glider: HTMLElement | null = null;
   #stop: () => void = () => undefined;
@@ -39,7 +42,7 @@ export class SantaCruz {
 
   constructor(host: HTMLElement) {
     this.#host = host;
-    this.dipper = giantDipper(4, () => this.play('dipper'));
+    this.dipper = giantDipper(5, () => this.play('dipper'));
     this.dipper.el.style.setProperty('--d0', String(config.santaCruz.dipperAt));
     this.logRide.el.style.setProperty('--d0', String(config.santaCruz.logRideAt));
     this.waveJammer.style.setProperty('--d0', String(config.santaCruz.waveJammerAt));
@@ -83,6 +86,7 @@ export class SantaCruz {
   play(id: EggId): void {
     if (id === 'caveman') this.#shout();
     else if (id === 'dipper') void this.dipper.ride();
+    else if (id === 'sky') this.sky.show();
     else this.#ride();
     emit<EggDetail>(this.#host, 'bw:egg', { id });
   }

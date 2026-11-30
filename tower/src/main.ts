@@ -9,6 +9,7 @@ import './styles/sunrise.css';
 import { announce, isComplete, quizPref, store } from './app';
 import { config } from './data/config';
 import { installArt } from './lib/art';
+import { listenForBabel } from './lib/babel';
 import { now, parseDayHash } from './lib/clock';
 import { wait } from './lib/motion';
 
@@ -29,6 +30,9 @@ const showcase = document.querySelector<WorkShowcase>('work-showcase')!;
 const ledger = document.querySelector<ClimbLedger>('climb-ledger')!;
 
 document.querySelector('[data-author]')!.textContent = `${config.author}, ${config.year}`;
+
+// Easter egg: type BABEL, or tap the title five times.
+listenForBabel(document.querySelector('main')!, document.querySelector('.plate__title')!, announce);
 
 // --- Quiz on/off -----------------------------------------------------------
 

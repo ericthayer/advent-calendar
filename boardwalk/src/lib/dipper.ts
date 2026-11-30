@@ -11,7 +11,7 @@ import { COASTER_CAR } from './sprites-santa-cruz.js';
 
 /**
  * 360 cells at 5px spans six booth pitches: the station and the run-out both
- * sit behind shops (Dec 7 and Dec 13), so the train appears and disappears
+ * sit behind shops (Dec 8 and Dec 14), so the train appears and disappears
  * out of sight.
  */
 const W = 360;

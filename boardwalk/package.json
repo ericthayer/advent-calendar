@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Boardwalk 26 \u2014 an 8-bit advent calendar of a year in design and development.",
   "scripts": {
-    "sync": "node ../shared/sync.mjs src/data/projects.generated.ts",
+    "sync": "node ../shared/sync.mjs src/data/projects.generated.ts --shots=public/shots",
     "prebuild": "npm run sync",
     "pretypecheck": "npm run sync",
     "build": "node scripts/build.mjs",

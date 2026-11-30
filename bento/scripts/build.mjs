@@ -6,12 +6,14 @@ import { join } from 'node:path';
 const root = new URL('..', import.meta.url).pathname;
 const dist = join(root, 'dist');
 
-execSync('node ../shared/sync.mjs projects.generated.global.js', { cwd: root, stdio: 'inherit' });
+execSync('node ../shared/sync.mjs projects.generated.global.js --shots=shots', { cwd: root, stdio: 'inherit' });
 
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
 for (const file of readdirSync(root)) {
   if (/\.(html|css|js)$/.test(file)) cpSync(join(root, file), join(dist, file));
 }
-if (existsSync(join(root, 'img'))) cpSync(join(root, 'img'), join(dist, 'img'), { recursive: true });
+for (const dir of ['img', 'shots']) {
+  if (existsSync(join(root, dir))) cpSync(join(root, dir), join(dist, dir), { recursive: true });
+}
 console.log('Built bento → dist/');

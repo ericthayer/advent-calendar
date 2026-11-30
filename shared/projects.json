@@ -52,7 +52,12 @@
           "body": "Weekly scans, email alerts for new issues, and a fix tracker that ends in a printable remediation record."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-01.webp",
+          "alt": "Univia: the univia.help home page"
+        }
+      },
       "accent": "#F83800",
       "glyph": "UV",
       "boardwalk": {
@@ -259,7 +264,12 @@
           "body": "Every effect falls back to a complete static page."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-05.webp",
+          "alt": "Lit Fiber: the integrity-infrastructure.netlify.app home page"
+        }
+      },
       "accent": "#F878F8",
       "glyph": "LF",
       "boardwalk": {
@@ -371,7 +381,12 @@
           "body": "Only the eight JavaScript components the pages use."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-07.webp",
+          "alt": "Yofolio on Bootstrap 6: the yofolio.design home page"
+        }
+      },
       "accent": "#6844FC",
       "glyph": "B6",
       "boardwalk": {
@@ -711,7 +726,12 @@
           "body": "Motion and water set the direction; performance and WCAG 2.2 AA come first."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-14.webp",
+          "alt": "Slack Water: the app-slack-water.netlify.app home page"
+        }
+      },
       "accent": "#3CBCFC",
       "glyph": "SW",
       "boardwalk": {
@@ -761,7 +781,12 @@
           "body": "Versions are cut with release-please."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-15.webp",
+          "alt": "Top Heavy Tees: the top-heavy-tees.netlify.app home page"
+        }
+      },
       "accent": "#F878F8",
       "glyph": "THT",
       "boardwalk": {
@@ -814,7 +839,12 @@
           "body": "Green unit, end-to-end and axe suites."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-16.webp",
+          "alt": "Career Timeline: the work.ethayer.design home page"
+        }
+      },
       "accent": "#F83800",
       "glyph": "CT",
       "boardwalk": {
@@ -867,7 +897,12 @@
           "body": "Results go out through each phone’s own mail app."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-17.webp",
+          "alt": "Frame Keeper: the frame-keeper.netlify.app home page"
+        }
+      },
       "accent": "#F8B800",
       "glyph": "FK",
       "boardwalk": {
@@ -916,7 +951,12 @@
           "body": "Backed by 28 passing Playwright checks."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-18.webp",
+          "alt": "flowdex: the flowdex.works home page"
+        }
+      },
       "accent": "#6844FC",
       "glyph": "FDX",
       "boardwalk": {
@@ -1067,7 +1107,12 @@
           "body": "Schematic Paper and Signal Room."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-21.webp",
+          "alt": "Token Map: the token-map.netlify.app home page"
+        }
+      },
       "accent": "#F8B800",
       "glyph": "TM",
       "boardwalk": {
@@ -1206,7 +1251,12 @@
           "body": "Coming in 2027. Until then, answer every Laws of UX question to win a year of Univia."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-24.webp",
+          "alt": "ethayer.design: the ethayer.design home page"
+        }
+      },
       "accent": "#F83800",
       "glyph": "ET",
       "boardwalk": {

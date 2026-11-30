@@ -2,3 +2,4 @@ node_modules/
 dist/
 .netlify/
 src/data/projects.generated.*
+public/shots/

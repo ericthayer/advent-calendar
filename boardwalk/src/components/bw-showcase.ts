@@ -179,7 +179,8 @@ export class BwShowcase extends HTMLElement {
         'div',
         { class: 'bw-slide__card' },
         s.image ? h('img', { class: 'bw-slide__img', src: s.image.src, alt: s.image.alt, loading: 'lazy', decoding: 'async' }) : null,
-        h('span', { class: 'bw-slide__glyph', 'aria-hidden': 'true' }, e.glyph),
+        // The glyph stands in for missing art; over a screenshot it hides the page.
+        s.image ? null : h('span', { class: 'bw-slide__glyph', 'aria-hidden': 'true' }, e.glyph),
         h('span', { class: 'bw-slide__count', 'aria-hidden': 'true' }, `${pad2(i + 1)}/${pad2(n)}`),
         h('div', { class: 'bw-slide__copy' }, h('h3', { class: 'bw-slide__heading' }, s.heading), h('p', { class: 'bw-slide__body' }, s.body)),
         h('span', { class: 'bw-slide__glare', 'aria-hidden': 'true' }),

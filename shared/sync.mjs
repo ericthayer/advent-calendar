@@ -56,6 +56,8 @@ export interface Project {
   link: { href: string; label: string } | null;
   /** More live URLs for projects with several deployed pieces. Shown after link. */
   extraLinks?: { href: string; label: string }[];
+  /** Public source repository. Shown after the live links. */
+  repo?: { href: string; label: string };
   story: StoryPart[];
   media: { hero?: ProjectImage; gallery?: ProjectImage[] } | null;
   accent: string;

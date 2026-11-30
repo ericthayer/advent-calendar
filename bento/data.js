@@ -4,7 +4,7 @@
 // Project copy is a DRAFT written from what Claude Code saw of your fall 2026 work.
 // Review it before publishing. Notes:
 // - "atlas.client: true" marks client work (Integrity Infrastructure). Confirm you may show it.
-// - "link" is set only where the page is public. Most repos and artifacts are private.
+// - "link" is set only where the page is public. "repo" is set only where the GitHub repo is public.
 // - "media.hero" is a real screenshot. Bento keeps the generated art on the door thumbnail and
 //   shows the screenshot in the fullscreen view. Bento-only images go in apps.bento.media
 //   (files in bento/img/), so the Tower and Boardwalk keep their own art.
@@ -38,6 +38,7 @@ window.ADVENT = {
       ...(p.link ? { href: p.link.href } : {}),
       // Several live pieces: show each by its label, since they can share a hostname.
       ...(p.link && p.extraLinks && p.extraLinks.length ? { links: [p.link, ...p.extraLinks] } : {}),
+      ...(p.repo ? { repo: p.repo } : {}),
       ...(p.media && p.media.hero ? { image: p.media.hero.src, imageAlt: p.media.hero.alt } : {}),
     };
   }),

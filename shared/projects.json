@@ -19,50 +19,56 @@
   "days": [
     {
       "day": 1,
-      "slug": "integrity-design-system",
-      "title": "Integrity design system",
-      "tagline": "One brand core, four site concepts, one tokens file.",
-      "summary": "One brand core and four site concepts for Integrity Infrastructure, built as themes over a shared set of 32+ components. One tokens file builds the pages, the design system and the WordPress Oxygen handoff.",
-      "role": "Design system design + build",
-      "when": "September 2026",
+      "slug": "univia",
+      "title": "Univia",
+      "tagline": "Web accessibility checks for small businesses.",
+      "summary": "A web accessibility app for small businesses: Lighthouse audits on desktop and mobile, a reader for ADA demand letters, and weekly monitoring with a fix tracker and a printable remediation record.",
+      "role": "Product design + build",
+      "when": "November 2026",
       "tags": [
-        "Design tokens",
-        "Theming",
-        "WordPress + Oxygen"
+        "Accessibility",
+        "WCAG 2.2",
+        "React + MUI"
       ],
-      "link": null,
+      "link": {
+        "href": "https://univia.help/",
+        "label": "Visit univia.help"
+      },
+      "repo": {
+        "href": "https://github.com/ericthayer/univia",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "Open for business",
-          "body": "One brand core and four site concepts for Integrity Infrastructure, built as themes over a shared set of 32+ components."
+          "body": "Univia makes WCAG easier to get right, so more people can use the web on equal terms."
         },
         {
           "heading": "On the shelves",
-          "body": "One tokens file builds the pages, the design system and the WordPress Oxygen handoff."
+          "body": "Lighthouse site audits on desktop and mobile, and an analyzer for ADA demand letters."
         },
         {
           "heading": "Delivery",
-          "body": "Each concept is a theme over the same components, so changing direction means changing tokens."
+          "body": "Weekly scans, email alerts for new issues, and a fix tracker that ends in a printable remediation record."
         }
       ],
       "media": null,
       "accent": "#F83800",
-      "glyph": "IDS",
+      "glyph": "UV",
       "boardwalk": {
         "kind": "shop",
-        "venue": "Token Hardware"
+        "venue": "Curb Cut Supply"
       },
       "atlas": {
-        "kind": "Design system",
-        "when": "Sep",
+        "kind": "Web app",
+        "when": "Nov",
         "motif": "grid",
         "palette": [
-          "#171717",
-          "#e87722",
-          "#efd347",
-          "#fcfbdc"
-        ],
-        "client": true
+          "#0a0a0a",
+          "#fcfcfc",
+          "#8a8a8a",
+          "#252525"
+        ]
       }
     },
     {
@@ -78,6 +84,10 @@
         "Art direction"
       ],
       "link": null,
+      "repo": {
+        "href": "https://github.com/ericthayer/integrity-infrastructure",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "Lights down",
@@ -125,6 +135,10 @@
         "Information design"
       ],
       "link": null,
+      "repo": {
+        "href": "https://github.com/ericthayer/integrity-infrastructure",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "Aim",
@@ -172,6 +186,10 @@
         "Editorial"
       ],
       "link": null,
+      "repo": {
+        "href": "https://github.com/ericthayer/integrity-infrastructure",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "Player select",
@@ -222,6 +240,10 @@
       "link": {
         "href": "https://integrity-infrastructure.netlify.app/",
         "label": "Visit integrity-infrastructure.netlify.app"
+      },
+      "repo": {
+        "href": "https://github.com/ericthayer/integrity-infrastructure",
+        "label": "Source on GitHub"
       },
       "story": [
         {
@@ -280,6 +302,10 @@
         "Presentation"
       ],
       "link": null,
+      "repo": {
+        "href": "https://github.com/ericthayer/integrity-infrastructure",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "The menu",
@@ -326,6 +352,10 @@
       "link": {
         "href": "https://yofolio.design/",
         "label": "Visit yofolio.design"
+      },
+      "repo": {
+        "href": "https://github.com/ericthayer/portfolio-starter-kit",
+        "label": "Source on GitHub"
       },
       "story": [
         {
@@ -663,6 +693,10 @@
           "label": "Visit the brand guide"
         }
       ],
+      "repo": {
+        "href": "https://github.com/ericthayer/slack-water",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "The target",
@@ -762,6 +796,10 @@
         "href": "https://work.ethayer.design/",
         "label": "Visit work.ethayer.design"
       },
+      "repo": {
+        "href": "https://github.com/ericthayer/ethayer-design-timeline",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "The window",
@@ -810,6 +848,10 @@
       "link": {
         "href": "https://frame-keeper.netlify.app/",
         "label": "Visit frame-keeper.netlify.app"
+      },
+      "repo": {
+        "href": "https://github.com/ericthayer/frame-keeper",
+        "label": "Source on GitHub"
       },
       "story": [
         {
@@ -906,6 +948,10 @@
         "TypeScript"
       ],
       "link": null,
+      "repo": {
+        "href": "https://github.com/ericthayer/rundown-studio",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "Player one",
@@ -952,6 +998,10 @@
         "Design tokens"
       ],
       "link": null,
+      "repo": {
+        "href": "https://github.com/ericthayer/tharness",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "On tap",
@@ -1003,6 +1053,10 @@
           "label": "Visit Signal Room"
         }
       ],
+      "repo": {
+        "href": "https://github.com/ericthayer/token-map",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "The map",

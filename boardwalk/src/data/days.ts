@@ -33,13 +33,15 @@ export interface DayEntry {
   glyph: string;
   link?: { href: string; label: string };
   extraLinks?: { href: string; label: string }[];
+  /** Public source repository, shown after the live links. */
+  repo?: { href: string; label: string };
   slides: readonly Slide[];
 }
 
 /*
  * The 24 projects come from shared/projects.json (synced into
  * projects.generated.ts by `npm run sync`, which runs before every build).
- * Edit that file, not this one. Days 1–6 are Integrity client work; confirm
+ * Edit that file, not this one. Days 2–6 are Integrity client work; confirm
  * names and details are cleared for a public site.
  */
 export const DAYS: readonly DayEntry[] = projects.days.map((shared) => {
@@ -57,6 +59,7 @@ export const DAYS: readonly DayEntry[] = projects.days.map((shared) => {
     glyph: entry.glyph,
     ...(entry.link ? { link: entry.link } : {}),
     ...(entry.link && entry.extraLinks?.length ? { extraLinks: entry.extraLinks } : {}),
+    ...(entry.repo ? { repo: entry.repo } : {}),
     slides: entry.story.map((part) => ({
       heading: part.heading,
       body: part.body,

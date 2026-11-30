@@ -7,7 +7,6 @@
  * animates toward it, so skipping or reduced motion just stops here.
  */
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
-import { meltIcarus, resetIcarus } from './icarus';
 import { gsap, reducedMotion, wait } from './motion';
 
 gsap.registerPlugin(ScrollToPlugin);
@@ -19,7 +18,6 @@ export function setSunlit(tower: HTMLElement, lit: boolean): void {
   tower.toggleAttribute('data-sunlit', lit);
   gsap.set(tower.querySelectorAll('.summit__sun, .sun__rays, .sun__face, .sun__spike, .person, .summit .cloud'), { clearProps: 'transform,opacity,filter' });
   tower.querySelector<HTMLElement>('.tower-rays')?.style.removeProperty('--reveal');
-  resetIcarus(tower);
 }
 
 /** Keys that move focus or read the page; anything else means "let me drive". */
@@ -97,8 +95,6 @@ export function playSunrise(tower: HTMLElement): Sunrise {
     .to(face, { opacity: 1, duration: 1.2, ease: 'power1.out' }, rise + 0.9)
     .to(tower.querySelectorAll('.sun__spike'), { scale: 1, svgOrigin: '0 0', duration: 1.4, ease: 'back.out(1.8)', stagger: 0.04 }, rise + 0.7)
     .fromTo(tower.querySelector('.sun__rays'), { rotate: -50, svgOrigin: '0 0' }, { rotate: 0, svgOrigin: '0 0', duration: 2.8, ease: 'power2.out' }, rise + 0.5)
-    // If Icarus is up there, the heat finds his wings.
-    .add(meltIcarus(tower), rise + 1.6)
     // Colour floods out from it, over everything.
     .fromTo(sweep, { opacity: 0, '--ray-turn': '-30deg' }, { opacity: 0.62, '--ray-turn': '0deg', duration: 1.6, ease: 'power2.out' }, rise + 1.4)
     // And back down the tower, where everyone has come out to look.

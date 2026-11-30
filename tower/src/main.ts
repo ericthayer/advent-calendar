@@ -5,7 +5,6 @@ import './styles/gate.css';
 import './styles/showcase.css';
 import './styles/reel.css';
 import './styles/sunrise.css';
-import './styles/icarus.css';
 
 import { announce, isComplete, quizPref, store } from './app';
 import { config } from './data/config';

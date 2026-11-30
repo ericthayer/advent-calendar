@@ -5,6 +5,7 @@
  * then both settle back.
  */
 import { reducedMotion } from './motion';
+import { flipNegative } from './palette';
 
 const CODE = 'babel';
 const TAPS = 5;
@@ -29,18 +30,6 @@ function textNodes(root: Element): Array<{ node: Text; text: string }> {
 
 let running = false;
 
-/** Morphs the page into its negative while the words are lost, then back to its own palette. */
-function invert(out: number, hold: number, back: number): void {
-  const page = document.documentElement;
-  page.style.setProperty('--babel-fade', `${out}ms`);
-  page.classList.add('is-babel');
-  window.setTimeout(() => {
-    page.style.setProperty('--babel-fade', `${back}ms`);
-    page.classList.remove('is-babel');
-  }, out + hold);
-  window.setTimeout(() => page.style.removeProperty('--babel-fade'), out + hold + back);
-}
-
 /** Scrambles the page's words, holds, and brings them back a letter at a time. */
 export function confound(root: Element, announce: (message: string) => void): void {
   if (running) return;
@@ -62,7 +51,7 @@ export function confound(root: Element, announce: (message: string) => void): vo
 
   // Out over 0.7s, hold for 2.2s, back over 1.4s: each letter flips once on the way out and once on the way back.
   const [out, hold, back] = [700, 2200, 1400];
-  invert(out, hold, back);
+  void flipNegative(out, hold, back);
   const order = runs.map(({ text }) => [...text].map(() => Math.random()));
   const start = performance.now();
   const frame = (now: number) => {

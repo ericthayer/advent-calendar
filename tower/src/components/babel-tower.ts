@@ -79,6 +79,12 @@ export class BabelTower extends HTMLElement {
       flight.setProperty('--flight-width', `${(2 * stairs.half).toFixed(1)}px`);
       flight.setProperty('--flight-bottom', `${stairs.base.toFixed(1)}px`);
       flight.setProperty('--flight-height', `${(6 * stairs.rise).toFixed(1)}px`);
+      // The whole doorway, foot to crown, is the button that changes the colors.
+      const doorway = storey.querySelector<HTMLElement>('.storey__stairs')!.style;
+      doorway.setProperty('--stairs-left', `${(stairs.centre - stairs.half).toFixed(1)}px`);
+      doorway.setProperty('--stairs-width', `${(2 * stairs.half).toFixed(1)}px`);
+      doorway.setProperty('--stairs-bottom', `${stairs.base.toFixed(1)}px`);
+      doorway.setProperty('--stairs-height', `${(stairs.spring + stairs.half).toFixed(1)}px`);
     });
   }
 
@@ -166,6 +172,7 @@ export class BabelTower extends HTMLElement {
         <li class="storey" data-status="sealed" style="--i:${(index / (config.days - 1)).toFixed(4)}">
           <svg class="storey__art" aria-hidden="true" focusable="false"></svg>
           <span class="storey__flight" aria-hidden="true">${people.filter((p) => p.step !== undefined).map(personHtml).join('')}</span>
+          <button class="storey__stairs" type="button" data-day="${day}" aria-pressed="false"></button>
           <span class="storey__people" aria-hidden="true">${people.filter((p) => p.step === undefined).map(personHtml).join('')}</span>
           <button class="door" type="button" data-day="${day}">
             <span class="door__inside"><img class="door__art" src="${escapeHtml(art)}" alt="" decoding="async" /></span>

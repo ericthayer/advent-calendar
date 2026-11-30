@@ -10,6 +10,7 @@ import { announce, isComplete, quizPref, store } from './app';
 import { config } from './data/config';
 import { installArt } from './lib/art';
 import { listenForBabel } from './lib/babel';
+import { listenForPalettes } from './lib/palette';
 import { now, parseDayHash } from './lib/clock';
 import { wait } from './lib/motion';
 
@@ -33,6 +34,8 @@ document.querySelector('[data-author]')!.textContent = `${config.author}, ${conf
 
 // Easter egg: type BABEL, or tap the title five times.
 listenForBabel(document.querySelector('main')!, document.querySelector('.plate__title')!, announce);
+// Each storey's stairs switch the page to that storey's colors.
+listenForPalettes(tower, announce);
 
 // --- Quiz on/off -----------------------------------------------------------
 

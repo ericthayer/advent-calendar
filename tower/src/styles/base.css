@@ -348,11 +348,3 @@ button {
     scroll-behavior: auto !important;
   }
 }
-
-/* BABEL easter egg (lib/babel.ts): the page fades to its negative and back. */
-html {
-  transition: filter var(--babel-fade, 0ms) ease-in-out;
-}
-html.is-babel {
-  filter: invert(1);
-}

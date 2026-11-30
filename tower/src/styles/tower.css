@@ -103,6 +103,25 @@ babel-tower {
   transform: scaleX(-1);
 }
 
+/* The stair doorway is also a button: each storey's stairs switch the page
+   to that storey's color palette (lib/palette.ts). Invisible until focused. */
+.storey__stairs {
+  position: absolute;
+  bottom: var(--stairs-bottom, 5%);
+  left: var(--stairs-left, 68%);
+  width: max(24px, var(--stairs-width, 14%));
+  height: max(24px, var(--stairs-height, 60%));
+  padding: 0;
+  border: 0;
+  border-radius: 999px 999px 0 0;
+  background: none;
+  cursor: pointer;
+}
+.storey__stairs:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
 /* --- Doors ---------------------------------------------------------------- */
 
 .door {

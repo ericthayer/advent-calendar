@@ -605,10 +605,7 @@
         "Brand",
         "Identity"
       ],
-      "link": {
-        "href": "https://app-slack-water.netlify.app/",
-        "label": "Visit the Slack Water brand guide"
-      },
+      "link": null,
       "story": [
         {
           "heading": "High tide",
@@ -656,6 +653,12 @@
         "href": "https://app-slack-water.netlify.app/app/",
         "label": "Visit the Slack Water app"
       },
+      "extraLinks": [
+        {
+          "href": "https://app-slack-water.netlify.app/",
+          "label": "Visit the brand guide"
+        }
+      ],
       "story": [
         {
           "heading": "The target",

@@ -1,0 +1,62 @@
+/* Passersby (lib/passersby.ts): birds, balloons and a rocket crossing the sky
+   behind the tower. GSAP owns each one's transform; the wing beat and the
+   balloon's sway run on inner elements so they never fight it. */
+
+.passerby {
+  position: absolute;
+  left: 0;
+  z-index: -1;
+  width: var(--w, 120px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.passerby svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.passerby__wing {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: passerby-flap 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes passerby-flap {
+  to {
+    transform: scaleY(-0.55);
+  }
+}
+
+.passerby--balloon svg {
+  animation: passerby-sway 7s ease-in-out infinite alternate;
+}
+
+@keyframes passerby-sway {
+  from {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(6px) rotate(2deg);
+  }
+}
+
+.passerby__flame {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: passerby-flicker 0.18s steps(2) infinite alternate;
+}
+
+@keyframes passerby-flicker {
+  to {
+    transform: scaleY(0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passerby {
+    display: none;
+  }
+}

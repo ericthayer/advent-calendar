@@ -38,11 +38,14 @@ export function animateSky(tower: HTMLElement): void {
       const drift = 18 + (index % 4) * 10;
       gsap.to(cloud, { x: index % 2 ? drift : -drift, duration: 9 + (index % 5) * 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
       if (cloud.closest('.summit')) return;
-      gsap.to(cloud, {
-        yPercent: (index % 3) * 60 + 60,
-        ease: 'none',
-        scrollTrigger: { trigger: cloud, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-      });
+      // On scroll each sky cloud also slides in from its own edge as it reaches mid-screen and back out
+      // as it leaves. xPercent, not x: x belongs to the drift above.
+      const out = (cloud.style.left ? -1 : 1) * (30 + (index % 3) * 10);
+      gsap
+        .timeline({ scrollTrigger: { trigger: cloud, start: 'top bottom', end: 'bottom top', scrub: 0.6 } })
+        .to(cloud, { yPercent: (index % 3) * 60 + 60, ease: 'none', duration: 1 }, 0)
+        .fromTo(cloud, { xPercent: out }, { xPercent: 0, ease: 'sine.out', duration: 0.5 }, 0)
+        .to(cloud, { xPercent: out, ease: 'sine.in', duration: 0.5 }, 0.5);
     });
   });
 }

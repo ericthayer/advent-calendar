@@ -4,6 +4,7 @@ import { workFor } from '../data/works';
 import { isUnlocked, nextUnlock, now } from '../lib/clock';
 import { floorSvg } from '../lib/floor';
 import { animateSky, openDoor } from '../lib/motion';
+import { animatePassersby, passersbyHtml } from '../lib/passersby';
 import { peopleFor, peopleSprite, personHtml } from '../lib/people';
 import { placeholderArt } from '../lib/placeholder';
 import { sunSvg } from '../lib/sun';
@@ -30,6 +31,7 @@ export class BabelTower extends HTMLElement {
     this.innerHTML = this.#template();
     this.#refresh(false);
     animateSky(this);
+    animatePassersby(this);
     // The storeys are drawn at their real size, so they are redrawn when it changes.
     new ResizeObserver(() => this.#draw()).observe(this.querySelector('.tower')!);
     this.#draw();
@@ -173,6 +175,7 @@ export class BabelTower extends HTMLElement {
           <svg class="storey__art" aria-hidden="true" focusable="false"></svg>
           <span class="storey__flight" aria-hidden="true">${people.filter((p) => p.step !== undefined).map(personHtml).join('')}</span>
           <button class="storey__stairs" type="button" data-day="${day}" aria-pressed="false"></button>
+          ${passersbyHtml(day)}
           <span class="storey__people" aria-hidden="true">${people.filter((p) => p.step === undefined).map(personHtml).join('')}</span>
           <button class="door" type="button" data-day="${day}">
             <span class="door__inside"><img class="door__art" src="${escapeHtml(art)}" alt="" decoding="async" /></span>

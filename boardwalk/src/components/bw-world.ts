@@ -4,7 +4,8 @@ import { DAYS } from '../data/days.js';
 import { h } from '../lib/dom.js';
 import { reducedMotion } from '../lib/motion.js';
 import { Npcs } from '../lib/npcs.js';
-import { buildScenery, buildSky, skyGlider, type Layer } from '../lib/scenery.js';
+import { SantaCruz } from '../lib/santa-cruz.js';
+import { buildScenery, buildSky, type Layer } from '../lib/scenery.js';
 import { store } from '../lib/store.js';
 import { unlockedThrough } from '../lib/time.js';
 import './bw-booth.js';
@@ -42,6 +43,7 @@ export class BwWorld extends HTMLElement {
   #tween: gsap.core.Tween | null = null;
   #quietFocus = false;
   #ro = new ResizeObserver(() => this.#layout());
+  #santaCruz = new SantaCruz(this);
   #npcs = new Npcs({
     hop: () => void this.player.trick('ollie', false),
     bonk: () => void this.player.bonk(),
@@ -65,9 +67,10 @@ export class BwWorld extends HTMLElement {
       this.#booths.set(entry.day, booth);
       this.#track.append(h('li', { class: 'bw-world__slot' }, booth));
     }
-    const glider = skyGlider(DAYS.filter((d) => d.landmark === 'sky-glider').map((d) => d.day - 1));
-    this.#scroller = h('div', { class: 'bw-world__scroller' }, glider, this.#track, this.#npcs.el);
-    this.append(buildSky(), h('div', { class: 'bw-world__sea', 'aria-hidden': 'true' }), this.#scenery, this.#scroller, this.player);
+    const sc = this.#santaCruz;
+    const glider = sc.glider(DAYS.filter((d) => d.landmark === 'sky-glider').map((d) => d.day - 1));
+    this.#scroller = h('div', { class: 'bw-world__scroller' }, sc.dipper.el, sc.colonnade, glider, this.#track, sc.client, this.#npcs.el);
+    this.append(buildSky(), h('div', { class: 'bw-world__sea', 'aria-hidden': 'true' }), this.#scenery, this.#scroller, this.player, sc.surf);
 
     this.#scroller.addEventListener('scroll', () => this.#kick(), { passive: true });
     this.#scroller.addEventListener('wheel', (e) => this.#onWheel(e), { passive: false });
@@ -78,10 +81,12 @@ export class BwWorld extends HTMLElement {
     document.addEventListener('keydown', this.#onJumpKey);
     this.#track.addEventListener('focusin', (e) => this.#onFocus(e));
     this.#ro.observe(this);
+    sc.listen();
   }
 
   disconnectedCallback(): void {
     this.#ro.disconnect();
+    this.#santaCruz.stop();
     document.removeEventListener('keydown', this.#onJumpKey);
   }
 
@@ -183,6 +188,7 @@ export class BwWorld extends HTMLElement {
     this.style.setProperty('--spacing', `${spacing}px`);
     this.style.setProperty('--start', `${start}px`);
     this.#track.style.width = `${trackW}px`;
+    this.style.setProperty('--track-w', `${trackW}px`);
 
     const layers: Layer[] = buildScenery(trackW, width);
     this.#scenery.replaceChildren(...layers.map((l) => l.el));
@@ -232,6 +238,7 @@ export class BwWorld extends HTMLElement {
     if (this.#near) this.#booths.get(this.#near)?.removeAttribute('near');
     if (near) this.#booths.get(near)?.setAttribute('near', '');
     this.#near = near;
+    this.#santaCruz.atEnd(near === config.days);
   }
 
   #onWheel(e: WheelEvent): void {

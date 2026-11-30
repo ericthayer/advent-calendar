@@ -4,8 +4,9 @@ import { h } from './dom.js';
 import { reducedMotion } from './motion.js';
 import { pixelSvg } from './pixel.js';
 import { GULL, GULL_FLY, STROLLER, TRASH, WORKER } from './sprites.js';
+import { SEA_LION, SEA_LION_BARK } from './sprites-santa-cruz.js';
 
-export type NpcKind = 'trash' | 'gull' | 'worker' | 'stroller';
+export type NpcKind = 'trash' | 'gull' | 'worker' | 'stroller' | 'sealion';
 
 interface Npc {
   kind: NpcKind;
@@ -36,15 +37,18 @@ export interface NpcHooks {
   cleared(): void;
 }
 
-const KINDS: readonly NpcKind[] = ['trash', 'gull', 'worker', 'stroller'];
+const KINDS: readonly NpcKind[] = ['trash', 'gull', 'worker', 'stroller', 'sealion'];
+/** Kinds that can fill the extra slots; the sea lion appears once per visit. */
+const FILLERS: readonly NpcKind[] = ['trash', 'gull', 'worker', 'stroller'];
 const COUNT = 10;
-const LINES: Readonly<Record<NpcKind, string>> = { trash: 'CLANG!', gull: 'SQUAWK!', worker: 'HEY! WATCH IT!', stroller: 'WHOA!' };
-const HALF: Readonly<Record<NpcKind, number>> = { trash: 18, gull: 16, worker: 20, stroller: 24 };
+const LINES: Readonly<Record<NpcKind, string>> = { trash: 'CLANG!', gull: 'SQUAWK!', worker: 'HEY! WATCH IT!', stroller: 'WHOA!', sealion: 'ARF! ARF!' };
+const HALF: Readonly<Record<NpcKind, number>> = { trash: 18, gull: 16, worker: 20, stroller: 24, sealion: 22 };
 const SPRITES: Readonly<Record<NpcKind, readonly (readonly string[])[]>> = {
   trash: [TRASH],
   gull: [GULL, GULL_FLY],
   worker: [WORKER],
   stroller: [STROLLER],
+  sealion: [SEA_LION, SEA_LION_BARK],
 };
 
 function shuffle<T>(list: T[]): T[] {
@@ -67,7 +71,7 @@ export class Npcs {
   constructor(hooks: NpcHooks) {
     this.#hooks = hooks;
     const slots = shuffle(Array.from({ length: config.days - 1 }, (_, i) => i + 0.5)).slice(0, COUNT).sort((a, b) => a - b);
-    const kinds = shuffle([...KINDS, ...Array.from({ length: COUNT - KINDS.length }, () => KINDS[Math.floor(Math.random() * KINDS.length)] ?? 'trash')]);
+    const kinds = shuffle([...KINDS, ...Array.from({ length: COUNT - KINDS.length }, () => FILLERS[Math.floor(Math.random() * FILLERS.length)] ?? 'trash')]);
     slots.forEach((slot, i) => this.#add(kinds[i] ?? 'trash', slot));
   }
 
@@ -134,6 +138,7 @@ export class Npcs {
   #react(npc: Npc, push: number): void {
     npc.hit = true;
     this.#say(npc);
+    if (npc.kind === 'sealion') this.#frame(npc, 1);
     if (reducedMotion()) return;
     npc.roll?.kill();
     const s = npc.sprite;
@@ -165,9 +170,12 @@ export class Npcs {
     npc.inside = false;
     gsap.killTweensOf(npc.sprite);
     gsap.set(npc.sprite, { clearProps: 'transform,opacity' });
-    const [stand, fly] = npc.sprite.querySelectorAll('svg');
-    stand?.classList.remove('is-off');
-    fly?.classList.add('is-off');
+    this.#frame(npc, 0);
     this.#idle(npc);
+  }
+
+  /** Shows one frame of a multi-frame NPC (gull flight, sea lion bark). */
+  #frame(npc: Npc, index: number): void {
+    npc.sprite.querySelectorAll('svg').forEach((svg, i) => svg.classList.toggle('is-off', i !== index));
   }
 }

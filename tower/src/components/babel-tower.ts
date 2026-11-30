@@ -8,6 +8,7 @@ import { peopleFor, peopleSprite, personHtml } from '../lib/people';
 import { placeholderArt } from '../lib/placeholder';
 import { sunSvg } from '../lib/sun';
 import { stairway, storeyArt, storeyDefs } from '../lib/storey';
+import { ICARUS_DAY, icarusHtml, watchForTakeOff } from '../lib/icarus';
 import { playSunrise, setSunlit, type Sunrise } from '../lib/sunrise';
 import type { Status } from '../lib/store';
 
@@ -19,6 +20,9 @@ const MAX_TIMEOUT = 2 ** 31 - 1;
  * The tower: twenty-four storeys, first at the bottom. Keeps every door in
  * step with the clock and the visitor's progress.
  */
+/** ?icarus shows the day 11 easter egg whatever the date, and replays his take-off, for checking it. */
+const ICARUS_FORCED = new URLSearchParams(location.search).has('icarus');
+
 export class BabelTower extends HTMLElement {
   #statuses = new Map<number, Status>();
   #timer = 0;
@@ -30,6 +34,7 @@ export class BabelTower extends HTMLElement {
     this.innerHTML = this.#template();
     this.#refresh(false);
     animateSky(this);
+    watchForTakeOff(this, ICARUS_FORCED);
     // The storeys are drawn at their real size, so they are redrawn when it changes.
     new ResizeObserver(() => this.#draw()).observe(this.querySelector('.tower')!);
     this.#draw();
@@ -125,6 +130,9 @@ export class BabelTower extends HTMLElement {
       }
     }
 
+    // The easter egg: Icarus is up once his storey is open.
+    this.toggleAttribute('data-icarus', ICARUS_FORCED || this.#statuses.get(ICARUS_DAY) !== 'sealed');
+
     const reached = this.sunReached();
     if (reached !== this.#reached) {
       this.#reached = reached;
@@ -202,6 +210,7 @@ export class BabelTower extends HTMLElement {
       <div class="summit">
         <div class="summit__plinth" aria-hidden="true"></div>
         <div class="summit__sun" aria-hidden="true">${sunSvg()}</div>
+        ${icarusHtml()}
         ${cover}
         <button class="button sunrise-replay" type="button" hidden>Watch the sun shine again</button>
       </div>

@@ -1,0 +1,74 @@
+/* Icarus: an easter egg. Hidden until day 11 is open, then circling just
+   short of the summit until the day 24 sun melts his wings. lib/icarus.ts
+   animates the take-off and the fall; this owns where he rests. */
+
+.icarus {
+  position: absolute;
+  z-index: 2;
+  top: 12%;
+  left: 60%;
+  width: clamp(96px, 13vw, 150px);
+  display: none;
+  pointer-events: none;
+}
+
+babel-tower[data-icarus] .icarus {
+  display: block;
+}
+
+/* Once the sun is up he is gone, except while the sunrise is playing his fall. */
+babel-tower[data-sunlit]:not([data-sunrise]) .icarus {
+  display: none;
+}
+
+.icarus__art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.icarus__drip {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .icarus__hover {
+    animation: icarus-hover 7s ease-in-out infinite;
+  }
+
+  .icarus__wing {
+    transform-box: view-box;
+    transform-origin: 44% 43%;
+    animation: icarus-flap 0.9s ease-in-out infinite alternate;
+  }
+
+  .icarus--falling :is(.icarus__hover, .icarus__wing) {
+    animation: none;
+  }
+}
+
+/* A slow loop under the summit: reaching up, falling short. */
+@keyframes icarus-hover {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-4deg);
+  }
+  30% {
+    transform: translate(-38%, -22%) rotate(3deg);
+  }
+  55% {
+    transform: translate(-70%, 8%) rotate(6deg);
+  }
+  80% {
+    transform: translate(-25%, 16%) rotate(-2deg);
+  }
+}
+
+@keyframes icarus-flap {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}

@@ -595,44 +595,48 @@
     },
     {
       "day": 13,
-      "slug": "tide-tables-brand-kit",
-      "title": "Tide Tables brand kit",
-      "tagline": "A brand-kit board for a tide-tables app.",
-      "summary": "A brand-kit board for a tide-tables app, shipped with its README as the repository’s first pull request.",
-      "role": "Brand design",
+      "slug": "white-label-brand-kit",
+      "title": "White-label brand kit",
+      "tagline": "Client interview to tokens, boards and developer handoff.",
+      "summary": "A white-label presentation template that opens with a one-topic-at-a-time client interview. The approved spec drives tokens, a design system, brand boards and Home concepts, then hands off specs and sample components for React, Vue, Angular or vanilla TS.",
+      "role": "System design",
       "when": "October 2026",
       "tags": [
-        "Brand",
-        "Identity"
+        "Design systems",
+        "Tokens",
+        "Brand"
       ],
       "link": null,
       "story": [
         {
-          "heading": "High tide",
-          "body": "A brand-kit board for a tide-tables app."
+          "heading": "The reading",
+          "body": "A white-label presentation template that opens with a one-topic-at-a-time client interview."
         },
         {
-          "heading": "Launch",
-          "body": "It shipped with its README as the repository’s first pull request."
+          "heading": "The build",
+          "body": "The approved spec drives tokens, a design system, brand boards and Home concepts, gated by a passing verify."
+        },
+        {
+          "heading": "The handoff",
+          "body": "Pick React, Vue, Angular or vanilla TS and get specs, component maps and sample components."
         }
       ],
       "media": null,
-      "accent": "#008888",
-      "glyph": "TT",
+      "accent": "#F8B800",
+      "glyph": "BK",
       "boardwalk": {
-        "kind": "ride",
-        "venue": "Tide Line",
-        "landmark": "sky-glider"
+        "kind": "tent",
+        "venue": "Brand Kit Tent"
       },
       "atlas": {
         "kind": "Brand kit",
         "when": "Oct",
-        "motif": "waves",
+        "motif": "type",
         "palette": [
-          "#0b2a3a",
-          "#6fd3e0",
           "#f3efe4",
-          "#1d5b73"
+          "#e4572e",
+          "#1b1b1b",
+          "#d8d1c2"
         ]
       }
     },

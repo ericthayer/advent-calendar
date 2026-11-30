@@ -17,6 +17,10 @@ npm run icons        # regenerate PWA icons from the sprite (needs Python + Pill
 **Time travel (localhost only):** `http://localhost:4173/?now=2026-12-10T09:00:00-07:00`
 Clear progress with `localStorage.removeItem('bw26:v1')`.
 
+**Intro:** the title screen plays once per browser session. Add `?intro` to the URL to see it again.
+
+**Easter eggs (Santa Cruz nods):** tap the caveman on the Sky Glider or type `OOGA`; tap the GIANT DIPPER sign or type `1924`; type `SURF` for a wave. Found eggs are saved with progress.
+
 ## Edit content
 
 | What | Where |
@@ -25,18 +29,24 @@ Clear progress with `localStorage.removeItem('bw26:v1')`.
 | Trivia questions | `src/data/trivia.ts` |
 | Dates, time zone, reward URL, player colors | `src/config.ts` |
 | Sprites (player, icons, scenery) | `src/lib/sprites.ts` |
+| Santa Cruz sprites (caveman, client, sea lion, lighthouse, surfer) | `src/lib/sprites-santa-cruz.ts` |
+| Intro story lines | `src/components/bw-intro.ts` (`STORY`) |
+| Easter egg codes and toasts | `src/lib/eggs.ts` |
+| Coaster position, client line | `src/config.ts` (`santaCruz`) |
 
 To add screenshots, give a `story` part in `shared/projects.json` an `image: { "src": "./media/x.webp", "alt": "…" }`. Files in `public/` are copied over and precached.
 
 ## Architecture
 
 ```
-bw-app        orchestrator: arrival, Denver-midnight unlocks, booth flow, prize
+bw-app        orchestrator: intro, arrival, Denver-midnight unlocks, booth flow, prize
+├─ bw-intro   <dialog>: title screen, typed story, iris into the game (once per session)
 ├─ bw-hud     status bar, countdown, install prompt, toast + live region
 ├─ bw-world   horizontal scroller, parallax scenery, keyboard nav, glide
 │  ├─ bw-booth ×24   door states, shutter animation, accessible labels
-│  ├─ Sky Glider     chairlift over ride booths (landmark: 'sky-glider' in days.ts)
-│  ├─ NPCs           random trash, gulls, workers, strollers (lib/npcs.ts)
+│  ├─ Sky Glider     chairlift over ride booths (landmark: 'sky-glider' in days.ts), caveman rider
+│  ├─ Santa Cruz     wooden coaster, big wave, colonnade and client past booth 24, egg codes (lib/santa-cruz.ts)
+│  ├─ NPCs           random trash, gulls, workers, strollers, one sea lion (lib/npcs.ts)
 │  └─ bw-player      sprite frames + trick rig (tap 1×/2×/3×: ollie, shove-it, kickflip)
 ├─ bw-trivia  <dialog>: gate mode (locked) or bonus mode (open)
 ├─ bw-showcase <dialog>: fullscreen carousel, view-transition morph from the booth screen
@@ -45,7 +55,7 @@ bw-app        orchestrator: arrival, Denver-midnight unlocks, booth flow, prize
 
 - Components use light DOM with tag-scoped CSS in `styles/components/*`, so View Transitions can pair the booth screen with the showcase stage.
 - `lib/carousel.ts` follows the scroll-snap carousel pattern: native scrolling, settles on `scrollend`, polite status, finite navigation, focus redirected when an end button disables.
-- Reduced motion disables the morph, glide, tilt, wheel spin and waves. End states are always applied.
+- Reduced motion disables the morph, glide, tilt, wheel spin and waves, shows the intro story at once with no iris, parks the coaster train on its lift hill, and holds the big wave still. End states are always applied.
 
 ## Before launch
 

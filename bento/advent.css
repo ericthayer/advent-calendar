@@ -255,6 +255,39 @@ dialog::backdrop { background: rgb(14 14 12 / .55); backdrop-filter: blur(6px); 
   .track { --slide-w: 86vw; }
   .slide .copy { grid-template-columns: 1fr; }
 }
+/* Narrow slides: the screenshot gets the room. Media takes a taller 4:3 frame pinned to the top of
+   the shot; the summary clamps to two lines (tags behind "More"); links collapse to one row of short
+   labels; the quiz becomes a single row. The copy scrolls before the frame shrinks. Wide slides are untouched. */
+.slide { container: slide / inline-size; }
+.slide .lbl-short, .slide .more { display: none; }
+.slide .btn .ext { margin-inline-start: 8px; } /* keeps the arrow's original spacing now the label is wrapped */
+@container slide (max-width: 560px) {
+  .slide { gap: 14px; }
+  .slide .frame { flex: 0 6 auto; aspect-ratio: 4 / 3; min-height: min(30dvh, 56cqi); max-height: 46dvh; }
+  .slide .frame img { object-position: center top; }
+  .slide .copy { flex: 0 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; }
+  /* Title row carries the More toggle; only this block scrolls, so links and quiz stay in view. */
+  .slide .copy > :first-child { min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: end; }
+  .slide .copy > :first-child > .k, .slide .detail { grid-column: 1 / -1; }
+  .slide .copy h2 { font-size: var(--step-2); }
+  .slide .copy .k { margin-bottom: 6px; }
+  .slide .copy p { font-size: var(--step--1); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin-top: 4px; }
+  .slide .tags { display: none; }
+  .slide .detail:has(+ .more[aria-expanded="true"]) p { display: block; -webkit-line-clamp: unset; line-clamp: none; }
+  .slide .detail:has(+ .more[aria-expanded="true"]) .tags { display: flex; margin-top: 8px; }
+  .slide .more { grid-column: 2; grid-row: 2; display: inline-flex; align-items: center; min-height: 32px; padding: 0 2px; color: var(--amber); font: inherit; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; background: none; border: 0; cursor: pointer; }
+  .slide .more:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  .slide .side { justify-items: stretch; }
+  .slide .visits { flex-wrap: nowrap; gap: 6px; }
+  .slide .visits .btn, .slide .side > .btn { flex: 1 1 0; justify-content: center; gap: 6px; padding: 0 10px; font-size: .85rem; white-space: nowrap; }
+  .slide .lbl-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .slide .lbl-short { display: inline; }
+  .slide .btn .ext { margin-inline-start: 0; }
+  .inline-quiz { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 4px 4px 4px 16px; border-radius: 999px; }
+  .inline-quiz .quiz-pitch { display: none; }
+  .inline-quiz .btn { padding: 0 16px; }
+  .inline-quiz.done { grid-template-columns: 1fr; border-radius: 18px; padding: 10px 14px; }
+}
 .stage-foot { display: flex; justify-content: center; align-items: center; gap: 14px; padding-inline: 16px; }
 .dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 70vw; }
 .dots button { width: 24px; height: 24px; display: grid; place-items: center; }

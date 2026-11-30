@@ -269,7 +269,9 @@
   let list = [], idx = 0;
   function slideHTML(d) {
     const p = proj[d], q = quiz[d], a = answers[d];
-    const visitLink = (href, text) => `<a class="btn btn-ghost" href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}<span class="sr-only"> (opens in a new tab)</span> <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>`;
+    // Narrow slides show a one-word label; the full label stays in the accessible name.
+    const shortLabel = (text) => /^visit\b/i.test(text) ? "Visit" : /github/i.test(text) ? "GitHub" : text;
+    const visitLink = (href, text) => `<a class="btn btn-ghost" href="${esc(href)}" target="_blank" rel="noopener"><span><span class="lbl-full">${esc(text)}</span><span class="lbl-short" aria-hidden="true">${esc(shortLabel(text))}</span><span class="sr-only"> (opens in a new tab)</span></span><svg class="ext" width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>`;
     const visits = p.links ? p.links.map((l) => visitLink(l.href, l.label))
       : p.href ? [visitLink(p.href, `Visit ${new URL(p.href).hostname}`)] : [];
     if (p.repo) visits.push(visitLink(p.repo.href, p.repo.label));
@@ -278,12 +280,14 @@
     return `<article class="slide" data-day="${d}" aria-roledescription="slide" aria-label="${esc(`${longDay(d)}: ${p.title}`)}">
       <div class="frame">${shot(p, p.imageAlt || `Screenshot of ${p.title}`)}<span class="shine"></span></div>
       <div class="copy">
-        <div><span class="k">${dayLabel(d)} · ${p.kind}${p.when ? " · " + p.when : ""}${p.client ? " · Client work" : ""}</span><h2>${p.title}</h2><p>${p.summary}</p>
+        <div><span class="k">${dayLabel(d)} · ${p.kind}${p.when ? " · " + p.when : ""}${p.client ? " · Client work" : ""}</span><h2>${p.title}</h2>
+          <div class="detail" id="detail-${d}"><p>${p.summary}</p>
           <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div></div>
+          <button class="more" type="button" aria-expanded="false" aria-controls="detail-${d}">More<span class="sr-only"> about ${esc(p.title)}</span></button></div>
         <div class="side">${visit}
           <div class="inline-quiz quiz-only${a ? " done" : ""}">${a
             ? `<p><b>${a.correct ? "You got" : "You answered"} ${q.law}.</b> <a href="${q.url}" target="_blank" rel="noopener" style="color:var(--amber)">Read more ↗</a></p>`
-            : `<p>Today's law: <b>${q.law}</b>. Answer its question to count it toward your free year of Univia.</p><button class="btn btn-amber" type="button" data-ask="${d}">Answer the question</button>`}
+            : `<p>Today's law: <b>${q.law}</b><span class="quiz-pitch">. Answer its question to count it toward your free year of Univia.</span></p><button class="btn btn-amber" type="button" data-ask="${d}"><span>Answer<span class="quiz-pitch"> the question</span></span></button>`}
           </div>
         </div>
       </div>
@@ -392,6 +396,13 @@
   track.addEventListener("click", (e) => {
     const ask = e.target.closest("[data-ask]");
     if (ask) return askQuiz(+ask.dataset.ask, "inline");
+    const more = e.target.closest(".slide[aria-current=\"true\"] .more");
+    if (more) {
+      const open = more.getAttribute("aria-expanded") !== "true";
+      more.setAttribute("aria-expanded", String(open));
+      more.firstChild.textContent = open ? "Less" : "More";
+      return;
+    }
     const listen = e.target.closest("[data-listen]");
     if (listen) return AtlasListen.toggle(listen);
     const s = e.target.closest(".slide");

@@ -22,7 +22,7 @@ window.AtlasListen = (() => {
 
   return {
     /** Markup for a Listen toggle; `esc` escapes attribute text. */
-    html: (src, esc) => `<button class="btn btn-ghost" type="button" data-listen="${esc(src)}" aria-pressed="false">Listen to summary ${icon(false)}</button>`,
+    html: (src, esc) => `<button class="btn btn-ghost" type="button" data-listen="${esc(src)}" aria-pressed="false"><span><span class="lbl-full">Listen to summary</span><span class="lbl-short" aria-hidden="true">Listen</span></span> ${icon(false)}</button>`,
     toggle(button) {
       const url = abs(button.dataset.listen);
       if (player.src === url && !player.paused) return player.pause();

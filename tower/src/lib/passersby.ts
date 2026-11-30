@@ -10,17 +10,21 @@ const INK = '#000';
 const LIT = '#f1f1ea';
 
 type Kind = 'birds' | 'balloon' | 'rocket';
-type Passerby = { kind: Kind; style: string; seconds: number };
+/** `head`: how far across (0 to 1) it already is when it appears, so the slow ones are seen at once. */
+type Passerby = { kind: Kind; style: string; seconds: number; head?: number };
 
-/** Which storey each one waits beside, where, and how long its crossing takes. */
+/** Which storey each one waits beside, where, and how long its whole crossing takes. */
 const PASSERSBY: Record<number, Passerby[]> = {
-  4: [{ kind: 'birds', style: 'top:-60%;--w:clamp(150px,18vw,230px)', seconds: 11 }],
+  4: [{ kind: 'birds', style: 'top:-60%;--w:clamp(150px,18vw,230px)', seconds: 20 }],
+  // Balloons barely move: distant ones small and faint, nearby ones larger and slower still.
+  6: [{ kind: 'balloon', style: 'top:-40%;--w:clamp(52px,6.5vw,84px)', seconds: 150, head: 0.12 }],
   9: [
-    { kind: 'balloon', style: 'top:-90%;--w:clamp(34px,4vw,50px)', seconds: 34 },
-    { kind: 'balloon', style: 'top:-10%;--w:clamp(22px,2.6vw,32px);opacity:.75', seconds: 46 },
+    { kind: 'balloon', style: 'top:-90%;--w:clamp(34px,4vw,50px)', seconds: 90, head: 0.05 },
+    { kind: 'balloon', style: 'top:-10%;--w:clamp(22px,2.6vw,32px);opacity:.75', seconds: 120, head: 0.3 },
   ],
-  15: [{ kind: 'birds', style: 'top:-40%;--w:clamp(110px,13vw,170px);opacity:.8', seconds: 13 }],
-  21: [{ kind: 'rocket', style: 'top:10%;--w:clamp(40px,5vw,64px)', seconds: 3.6 }],
+  13: [{ kind: 'balloon', style: 'top:-70%;--w:clamp(60px,7.5vw,96px)', seconds: 170, head: 0.2 }],
+  15: [{ kind: 'birds', style: 'top:-40%;--w:clamp(110px,13vw,170px);opacity:.8', seconds: 24 }],
+  21: [{ kind: 'rocket', style: 'top:10%;--w:clamp(40px,5vw,64px)', seconds: 6 }],
 };
 
 /** A gull as two curved strokes; the wing beat is a CSS animation on the inner path. */
@@ -58,7 +62,7 @@ const ART: Record<Kind, string> = {
 /** The markup for whatever waits beside storey `day`, or nothing. */
 export function passersbyHtml(day: number): string {
   return (PASSERSBY[day] ?? [])
-    .map(({ kind, style, seconds }) => `<span class="passerby passerby--${kind}" style="${style}" data-seconds="${seconds}" aria-hidden="true">${ART[kind]}</span>`)
+    .map(({ kind, style, seconds, head = 0 }) => `<span class="passerby passerby--${kind}" style="${style}" data-seconds="${seconds}" data-head="${head}" aria-hidden="true">${ART[kind]}</span>`)
     .join('');
 }
 
@@ -73,7 +77,7 @@ function span(el: HTMLElement): [number, number] {
 export function animatePassersby(tower: HTMLElement): void {
   if (reducedMotion()) return;
   const REST = 12_000;
-  tower.querySelectorAll<HTMLElement>('.passerby').forEach((el, index) => {
+  tower.querySelectorAll<HTMLElement>('.passerby').forEach((el) => {
     const seconds = Number(el.dataset.seconds);
     let busy = false;
     let last = -Infinity;
@@ -88,8 +92,8 @@ export function animatePassersby(tower: HTMLElement): void {
         gsap.fromTo(el, { x: from, y: 0 }, { x: to, y: -window.innerHeight, duration: seconds, ease: 'power2.in', onComplete: done });
         return;
       }
-      // Birds and balloons cross left to right; the second balloon starts part way so the two never line up.
-      const head = el.classList.contains('passerby--balloon') && index % 2 ? 0.25 : 0;
+      // Birds and balloons cross left to right, balloons from part way across.
+      const head = Number(el.dataset.head) || 0;
       gsap.fromTo(el, { x: from + (to - from) * head }, { x: to, duration: seconds * (1 - head), ease: 'none', onComplete: done });
     };
     gsap.set(el, { autoAlpha: 0 });

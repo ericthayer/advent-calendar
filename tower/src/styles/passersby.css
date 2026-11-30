@@ -21,7 +21,7 @@
 .passerby__wing {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: passerby-flap 0.9s ease-in-out infinite alternate;
+  animation: passerby-flap 1.3s ease-in-out infinite alternate;
 }
 
 @keyframes passerby-flap {
@@ -31,7 +31,7 @@
 }
 
 .passerby--balloon svg {
-  animation: passerby-sway 7s ease-in-out infinite alternate;
+  animation: passerby-sway 11s ease-in-out infinite alternate;
 }
 
 @keyframes passerby-sway {

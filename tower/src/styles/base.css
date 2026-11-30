@@ -116,6 +116,36 @@ button {
   padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 8vw, 6rem);
 }
 
+/* Engraved corner flourishes framing the plate, just outside its box. One
+   drawing (--art-corner, lib/art.ts) mirrored for each corner. */
+.plate__corner {
+  --out: min(1.5rem, 4vw - 0.25rem);
+  position: absolute;
+  top: 0.75rem;
+  left: calc(var(--out) * -1);
+  width: clamp(3rem, 9vw, 6.5rem);
+  aspect-ratio: 1;
+  background: var(--art-corner) no-repeat 0 0 / contain;
+  pointer-events: none;
+}
+.plate__corner--tr {
+  left: auto;
+  right: calc(var(--out) * -1);
+  scale: -1 1;
+}
+.plate__corner--bl {
+  top: auto;
+  bottom: 0.75rem;
+  scale: 1 -1;
+}
+.plate__corner--br {
+  top: auto;
+  left: auto;
+  bottom: 0.75rem;
+  right: calc(var(--out) * -1);
+  scale: -1 -1;
+}
+
 .plate__title {
   font: 600 clamp(4rem, 17vw, 11.5rem) / 0.82 var(--display);
   letter-spacing: -0.035em;

@@ -325,7 +325,8 @@
   }
 
   // Snapshots are square-cornered (the door's art is rounded by its .inside parent), so the
-  // corners are drawn by clipping the transition group and animating its radius instead.
+  // corners are drawn on the snapshot images themselves, eased from source to target radius.
+  // Clipping the group instead crops the art as the aspect ratio changes.
   const radiusOf = (el) => getComputedStyle(el.closest(".inside, .frame") || el).borderRadius;
   function withTransition(update, { from, to } = {}) {
     if (!document.startViewTransition || reduced) { update(); return Promise.resolve(); }
@@ -340,8 +341,10 @@
     });
     vt.ready.then(() => {
       if (!r0 || !r1) return;
-      document.documentElement.animate({ borderRadius: [r0, r1] },
-        { duration: 600, easing: "cubic-bezier(.22, 1, .36, 1)", pseudoElement: "::view-transition-group(day-art)" });
+      for (const part of ["old", "new"]) {
+        document.documentElement.animate({ borderRadius: [r0, r1] },
+          { duration: 600, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "both", pseudoElement: `::view-transition-${part}(day-art)` });
+      }
     }).catch(() => {});
     return vt.finished.finally(() => $$("[style*='view-transition-name']").forEach((el) => (el.style.viewTransitionName = "")));
   }

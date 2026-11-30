@@ -258,10 +258,11 @@ dialog::backdrop { background: rgb(14 14 12 / .55); backdrop-filter: blur(6px); 
 .dots button[aria-current="true"]::after { width: 22px; background: #fff; }
 
 /* View transition: the art grows from its door into the theater */
-/* The group clips both snapshots to one rounded shape; advent.js animates its border-radius
-   from the source's corners to the target's, so open and close morph the same way. */
-::view-transition-group(day-art) { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); overflow: hidden; }
-::view-transition-old(day-art), ::view-transition-new(day-art) { width: 100%; height: 100%; object-fit: cover; }
+/* Each snapshot keeps its own aspect, centered on the group, so the art is never cropped or
+   stretched past square edges. advent.js eases both images' border-radius from the source's
+   corners to the target's, so open and close match. */
+::view-transition-group(day-art) { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+::view-transition-old(day-art), ::view-transition-new(day-art) { width: auto; height: 100%; left: 50%; translate: -50% 0; object-fit: fill; overflow: clip; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
 
 .preview-pill { color: var(--blue); }

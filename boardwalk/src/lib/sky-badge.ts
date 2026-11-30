@@ -3,8 +3,9 @@ import { grid } from './grid.js';
 import { pixelSvg } from './pixel.js';
 
 /**
- * Sun / moon easter egg: tapping the sun (or the moon at night) pops a
- * hometown "SANTA CRUZ" badge in the sky. It's an original pixel homage in
+ * Sun / moon easter egg: tapping the sun (or the moon at night) morphs it
+ * into a hometown "SANTA CRUZ" badge in the same spot; tapping again morphs
+ * it back. It's an original pixel homage in
  * the site's display font, not the skate company's logo. One colourway per
  * sky phase, picked in CSS from bw-app[data-sky]:
  *   day   red disc, yellow lettering
@@ -12,7 +13,6 @@ import { pixelSvg } from './pixel.js';
  *   night navy disc with a pale crescent, red lettering
  */
 const R = 28;
-const SHOW_MS = 3600;
 type Variant = 'day' | 'dusk' | 'night';
 
 function disc(variant: Variant): string[] {
@@ -45,9 +45,9 @@ function disc(variant: Variant): string[] {
 export interface SkyBadge {
   /** Invisible tap target laid over the sun and moon. */
   hit: HTMLButtonElement;
-  /** The badge itself, shown for a few seconds by `show()`. */
+  /** The badge itself, swapped in for the sun / moon by `toggle()`. */
   badge: HTMLElement;
-  show(): void;
+  toggle(): void;
 }
 
 export function skyBadge(onTap: () => void): SkyBadge {
@@ -62,13 +62,8 @@ export function skyBadge(onTap: () => void): SkyBadge {
     ...discs,
     h('span', { class: 'bw-skyegg__word' }, h('span', {}, 'SANTA'), h('span', {}, 'CRUZ')),
   );
-  let timer = 0;
-  const show = (): void => {
-    window.clearTimeout(timer);
-    badge.toggleAttribute('showing', false);
-    void badge.offsetWidth;
-    badge.toggleAttribute('showing', true);
-    timer = window.setTimeout(() => badge.toggleAttribute('showing', false), SHOW_MS);
+  const toggle = (): void => {
+    badge.toggleAttribute('showing');
   };
-  return { hit, badge, show };
+  return { hit, badge, toggle };
 }

@@ -138,12 +138,10 @@ export function logRide(cell = 4): LogRide {
     pixelSvg(art(), { scale: cell, className: 'bw-logride__art' }),
     boat,
     splash,
-    h('span', { class: 'bw-logride__cave' }, 'CAVE TRAIN ADVENTURE'),
     h('span', { class: 'bw-logride__sign' }, 'LOGGER’S REVENGE'),
   );
   el.style.setProperty('--logride-w', `${W * cell}px`);
   el.style.setProperty('--logride-h', `${H * cell}px`);
-  el.style.setProperty('--rock-x', `${ROCK_X * cell}px`);
   el.style.setProperty('--drop-x', `${DROP_START * cell}px`);
 
   let running: Promise<void> | null = null;

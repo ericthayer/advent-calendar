@@ -86,7 +86,7 @@ export class SantaCruz {
   play(id: EggId): void {
     if (id === 'caveman') this.#shout();
     else if (id === 'dipper') void this.dipper.ride();
-    else if (id === 'sky') this.sky.show();
+    else if (id === 'sky') this.sky.toggle();
     else this.#ride();
     emit<EggDetail>(this.#host, 'bw:egg', { id });
   }

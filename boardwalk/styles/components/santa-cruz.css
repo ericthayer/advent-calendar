@@ -384,23 +384,6 @@
   }
 }
 
-/* Red ride lettering on the rock, just over the Dec 2 and Dec 3 awnings */
-.bw-logride__cave {
-  position: absolute;
-  bottom: 326px;
-  left: calc(var(--rock-x) - 60px);
-  z-index: 1;
-  font: 400 12px/1 var(--font-display);
-  white-space: nowrap;
-  color: var(--c-red);
-  text-shadow:
-    2px 0 0 var(--c-white),
-    -2px 0 0 var(--c-white),
-    0 2px 0 var(--c-white),
-    0 -2px 0 var(--c-white),
-    3px 3px 0 var(--c-black);
-}
-
 .bw-logride__sign,
 .bw-jammer__sign {
   position: absolute;
@@ -578,12 +561,13 @@
   }
 }
 
-/* --- Sun / moon easter egg: hometown badge -------------------------- */
+/* --- Sun / moon easter egg: the sun (or moon) morphs into a hometown
+   badge in place, and back again on the next tap. ------------------- */
 .bw-skyegg__hit {
   position: absolute;
   top: calc(9% - 8px);
   right: calc(12% - 8px);
-  z-index: 3;
+  z-index: 4;
   width: 76px;
   height: 76px;
   padding: 0;
@@ -593,33 +577,69 @@
   box-shadow: none;
 }
 
-bw-app[data-sky='dusk'] .bw-skyegg__hit {
-  top: calc(34% - 8px);
-}
-
+/* Centred on the sun / moon: 60px sprite, 136px badge */
 .bw-skyegg {
   position: absolute;
-  top: 12%;
-  left: 50%;
+  top: calc(9% - 38px);
+  right: calc(12% - 38px);
   z-index: 3;
-  width: 228px;
-  height: 228px;
-  translate: -50% 0;
+  width: 136px;
+  height: 136px;
   pointer-events: none;
   visibility: hidden;
+  opacity: 0;
+  scale: 0.44;
+  rotate: -90deg;
+  transition:
+    scale 0.48s steps(6, end),
+    rotate 0.48s steps(6, end),
+    opacity 0.48s steps(3, end),
+    visibility 0s linear 0.48s;
 
   &[showing] {
     visibility: visible;
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: bw-badge 3.6s steps(1, end) both;
-    }
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+    transition-delay: 0s;
   }
 
   & svg {
     position: absolute;
     inset: 0;
     display: none;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+bw-app[data-sky='dusk'] {
+  .bw-skyegg__hit {
+    top: calc(34% - 8px);
+  }
+
+  .bw-skyegg {
+    top: calc(34% - 38px);
+  }
+}
+
+.bw-sky__sun,
+.bw-sky__moon {
+  transition:
+    scale 0.48s steps(6, end),
+    opacity 0.48s steps(3, end);
+}
+
+bw-world:has(.bw-skyegg[showing]) :is(.bw-sky__sun, .bw-sky__moon) {
+  opacity: 0;
+  scale: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bw-skyegg,
+  .bw-sky__sun,
+  .bw-sky__moon {
+    transition: none;
   }
 }
 
@@ -642,14 +662,14 @@ bw-app[data-sky='night'] .bw-skyegg .bw-skyegg__disc--day {
   display: grid;
   place-content: center;
   justify-items: start;
-  gap: 8px;
+  gap: 5px;
   transform: rotate(-14deg) skewX(-14deg);
-  font: 400 34px/1 var(--font-display);
+  font: 400 20px/1 var(--font-display);
   color: var(--c-yellow);
-  filter: drop-shadow(2px 2px 0 var(--c-black)) drop-shadow(2px 2px 0 var(--c-black)) drop-shadow(2px 2px 0 var(--c-black));
+  filter: drop-shadow(1px 1px 0 var(--c-black)) drop-shadow(1px 1px 0 var(--c-black)) drop-shadow(1px 1px 0 var(--c-black));
 
   & span:last-child {
-    margin-left: 34px;
+    margin-left: 20px;
   }
 }
 
@@ -662,23 +682,4 @@ bw-app[data-sky='dusk'] .bw-skyegg__word {
 
 bw-app[data-sky='night'] .bw-skyegg__word {
   color: var(--c-red);
-}
-
-@keyframes bw-badge {
-  0% {
-    scale: 0.4;
-  }
-  8% {
-    scale: 0.8;
-  }
-  16%,
-  88% {
-    scale: 1;
-  }
-  94% {
-    scale: 0.6;
-  }
-  100% {
-    scale: 0.2;
-  }
 }

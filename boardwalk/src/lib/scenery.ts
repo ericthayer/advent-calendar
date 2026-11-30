@@ -3,6 +3,7 @@ import { mulberry32 } from './motion.js';
 import { pixelSvg } from './pixel.js';
 import { CLOUD, GLIDER_CHAIR, MOON, PALM, SUN } from './sprites.js';
 import { CAVEMAN_CHAIR, LIGHTHOUSE, SURFER_WAIT } from './sprites-santa-cruz.js';
+import { capitola, wharf } from './wharf.js';
 
 export interface Layer {
   el: HTMLElement;
@@ -33,11 +34,13 @@ export function buildScenery(worldWidth: number, viewport: number): Layer[] {
   }
 
   const sea = layer('sea', 0.3, span(0.3));
-  for (let x = 260; x < span(0.3); x += 820 + rand() * 520) {
-    const pier = h('span', { class: 'bw-scenery__pier' });
-    sea.el.append(place(pier, { '--x': `${Math.round(x)}px`, '--w': `${Math.round(200 + rand() * 200)}px` }));
-  }
-  for (let x = 640; x < span(0.3); x += 1100 + rand() * 700) {
+  /* Only at the end of the boardwalk: the wharf bleeding off the right, and
+     Capitola across the bay on the left. endX is the sea layer's left edge
+     in view once the world is scrolled all the way. */
+  const endX = Math.max(0, worldWidth - viewport) * 0.3;
+  sea.el.append(capitola(endX + viewport * 0.04, viewport * 0.36));
+  sea.el.append(wharf(endX + viewport * 0.44, viewport * 0.56 + 48));
+  for (let x = 640; x < endX + viewport * 0.36; x += 1100 + rand() * 700) {
     const boat = h('span', { class: 'bw-scenery__boat' });
     sea.el.append(place(boat, { '--x': `${Math.round(x)}px` }));
   }

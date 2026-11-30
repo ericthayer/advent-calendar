@@ -116,15 +116,28 @@ bw-app[data-sky='night'] {
   }
 }
 
-.bw-scenery__pier {
+/* Santa Cruz wharf (end of the boardwalk only): deck sits on the horizon,
+   pilings in the water, bleeding off the right edge. */
+.bw-scenery__wharf {
   position: absolute;
-  top: calc(var(--horizon) - 14px);
+  top: calc(var(--horizon) - var(--wharf-h) + var(--wharf-water) + 6px);
   left: var(--x);
-  width: var(--w);
-  height: 44px;
-  background:
-    linear-gradient(var(--c-wood-dark) 0 8px, transparent 8px) 0 0 / 100% 100% no-repeat,
-    repeating-linear-gradient(90deg, var(--c-wood-dark) 0 6px, transparent 6px 40px) 0 8px / 100% 36px no-repeat;
+
+  & svg {
+    display: block;
+  }
+}
+
+/* Capitola, faint across the bay */
+.bw-scenery__capitola {
+  position: absolute;
+  top: calc(var(--horizon) - 16px);
+  left: var(--x);
+  opacity: 0.55;
+
+  & svg {
+    display: block;
+  }
 }
 
 .bw-scenery__boat {

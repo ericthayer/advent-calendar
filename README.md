@@ -38,6 +38,7 @@ Before `dev` or `build`, each app runs `npm run sync`. That copies the JSON into
 | `atlas.*` | | | kind, short date, door art, client label |
 | `media.hero` | hero image | | door and viewer image |
 | `media.gallery[]` | detail slideshow, 3 slides | | |
+| `repo` | button after the live links | button after the live links | button after the live links |
 
 `apps.tower`, `apps.boardwalk` and `apps.bento` can override any field for one app. Image paths are relative to each app's own static folder, so images go in an override.
 
@@ -50,6 +51,17 @@ Before `dev` or `build`, each app runs `npm run sync`. That copies the JSON into
   { "src": "work/05-3.jpg", "alt": "The static fallback page" }
 ] } } }
 ```
+
+**Screenshots of the live sites.** `shared/capture.mjs` opens each day's `link` in a headless browser, saves a 1600×900 WebP to `shared/shots/day-NN.webp`, and points that day's `media.hero` at it. Each app's `sync` copies `shared/shots/` into its own static files (git-ignored), so one set of images serves all three. Tower uses it as the hero and door image, Boardwalk as slide 1, and Atlas in the viewer (an `apps.bento.media` override still wins there, as on day 5). A `media.hero` you set by hand, with any path outside `shots/`, is never overwritten.
+
+```bash
+cd shared && npm install && npx playwright install chromium   # once
+npm run capture                # every day with a link
+npm run capture -- 1 14        # just these days
+npm run capture -- --check     # list what it would capture
+```
+
+Re-run it after a project's site changes, then commit `shared/shots/` and `projects.json`. Days with no live link keep their generated art.
 
 ### Why a JSON file and not Netlify DB
 

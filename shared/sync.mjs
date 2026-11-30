@@ -5,13 +5,15 @@
 //   node ../shared/sync.mjs src/data/projects.generated.ts    typed ES module
 //   node ../shared/sync.mjs src/data/projects.generated.js    ES module
 //   node ../shared/sync.mjs projects.generated.global.js      classic script: window.SHARED_PROJECTS
+//   ... --shots=public/shots                                   also copy shared/shots/ (from capture.mjs) there
 //
 // .ts targets are typed with the interfaces below, so a bad field fails the app's type check.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const target = process.argv[2];
+const target = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
+const shotsTo = process.argv.slice(2).find((arg) => arg.startsWith('--shots='))?.slice('--shots='.length);
 if (!target) {
   console.error('usage: node shared/sync.mjs <output.ts|output.js|output.global.js>');
   process.exit(1);
@@ -99,3 +101,13 @@ const out = resolve(process.cwd(), target);
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, banner + body);
 console.log(`synced ${data.days.length} projects → ${target}`);
+
+if (shotsTo) {
+  const shotsFrom = resolve(dirname(source), 'shots');
+  const dest = resolve(process.cwd(), shotsTo);
+  rmSync(dest, { recursive: true, force: true });
+  if (existsSync(shotsFrom)) {
+    cpSync(shotsFrom, dest, { recursive: true });
+    console.log(`copied shared/shots → ${shotsTo}`);
+  }
+}

@@ -60,10 +60,10 @@ export const DAYS: readonly DayEntry[] = projects.days.map((shared) => {
     ...(entry.link ? { link: entry.link } : {}),
     ...(entry.link && entry.extraLinks?.length ? { extraLinks: entry.extraLinks } : {}),
     ...(entry.repo ? { repo: entry.repo } : {}),
-    slides: entry.story.map((part) => ({
-      heading: part.heading,
-      body: part.body,
-      ...(part.image ? { image: part.image } : {}),
-    })),
+    slides: entry.story.map((part, i) => {
+      // Slide 1 falls back to the project's hero (a screenshot from shared/capture.mjs).
+      const image = part.image ?? (i === 0 ? entry.media?.hero : undefined);
+      return { heading: part.heading, body: part.body, ...(image ? { image } : {}) };
+    }),
   };
 });

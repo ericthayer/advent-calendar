@@ -1,0 +1,12 @@
+{
+  "name": "advent-shared",
+  "private": true,
+  "type": "module",
+  "description": "Shared project data for the three calendars, plus the screenshot tool.",
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

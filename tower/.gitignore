@@ -3,3 +3,4 @@ dist
 .DS_Store
 .netlify
 src/data/projects.generated.*
+public/shots/

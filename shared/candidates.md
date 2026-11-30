@@ -29,7 +29,7 @@ Every project any of the calendars has listed, and where it ended up. Rebuilt on
 | 10 | Claude Studio | Dashboard | Oct | | |
 | 11 | Bento skills | Claude skills | Oct | | |
 | 12 | Yofolio Ledger | Dashboard | Oct | | |
-| 13 | Tide Tables brand kit | Brand kit | Oct | | |
+| 13 | White-label brand kit | Brand kit | Oct | | |
 | 14 | Slack Water | Progressive web app | Oct | | |
 | 15 | Top Heavy Tees | E-commerce | Oct | | |
 | 16 | Career Timeline | Web app | Oct | | |
@@ -63,7 +63,7 @@ Every project any of the calendars has listed, and where it ended up. Rebuilt on
 | agents-config | Left out. Superseded by tharness. |
 | Project check-in | Left out |
 | Client brochure site | Left out. Client not named or cleared. |
-| White-label brand kit | Left out. The Integrity and Tide Tables boards cover brand kits. |
+| White-label brand kit | Day 13 since #4, replacing Tide Tables brand kit |
 | Design-token audit | Left out. Covered by tharness and Token Map. |
 | Spec-to-component | Left out |
 | Email template builder | Left out |
@@ -87,11 +87,12 @@ Copy changes to `summary`, which the Tower and Bento show on its own, with no ne
 | 9 | The same data as gapless color blocks… | The Claude Atlas data, redrawn as gapless color blocks… |
 | 10 | A product-style take: … | A product-style take on the Claude Atlas data: … |
 
+Day 13 swap (#4): Tide Tables brand kit was effectively the same project as day 14, Slack Water, and both used teal `waves` art side by side on the Bento wall. Day 13 is now the White-label brand kit, with copy from its first Boardwalk booth and `type` door art in cream and coral. Tide Tables is no longer listed.
+
 Apostrophes in copy are now all curly (’). The Atlas summaries used straight ones and the Boardwalk slides curly ones.
 
 ## Open questions
 
 - **Client clearance.** Days 1–6 are Integrity Infrastructure work. Confirm the client is happy to be named before 1 December.
-- **Days 13 and 14** both use the `waves` door art with near-identical teal palettes, side by side on the Bento wall. Changing day 13 to `mosaic` would match day 6, the other brand kit.
 - **Boardwalk booth colours** (`accent`) are an 8-bit set picked for variety along the walk and don't follow the Atlas palette. Bento is the only app that shows the palette.
 - **`projects.schema.json`** nests the per-day fields (`media`, `accent`, `atlas`…) under `reward` and has no `days` entry, so editors don't check day entries at all. Needs its own change.

@@ -8,7 +8,9 @@ import { reelHtml } from './work-reel';
 
 /**
  * The work, fullscreen. One storey fills the screen with its neighbours
- * peeking in at the sides; move sideways between the storeys that are open.
+ * peeking in at the sides. Swiping moves between the storeys that are open;
+ * the arrows (buttons and keys) always step to the adjacent day, and when that
+ * day is still sealed they ask the page to unseal it with `showcase-sealed`.
  */
 export class WorkShowcase extends HTMLElement {
   #dialog!: HTMLDialogElement;
@@ -25,10 +27,10 @@ export class WorkShowcase extends HTMLElement {
         <div class="show__track"></div>
         <div class="show__bar">
           <p class="show__count" aria-live="polite"></p>
-          <button type="button" class="show__nav" data-step="-1" aria-label="Previous open day">
+          <button type="button" class="show__nav" data-step="-1" aria-label="Previous day">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
           </button>
-          <button type="button" class="show__nav" data-step="1" aria-label="Next open day">
+          <button type="button" class="show__nav" data-step="1" aria-label="Next day">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <button type="button" class="show__close">Back to the tower</button>
@@ -71,7 +73,7 @@ export class WorkShowcase extends HTMLElement {
     });
     window.addEventListener('resize', () => this.current !== null && this.#position(this.current, false));
 
-    store.subscribe(() => this.isOpen && this.#renderActions());
+    store.subscribe(() => this.isOpen && this.#sync());
   }
 
   get isOpen(): boolean {
@@ -81,8 +83,7 @@ export class WorkShowcase extends HTMLElement {
   /** Opens on storey `day`, growing out of `from` (its door) when given. */
   show(day: number, from?: HTMLElement | null): Promise<void> {
     const t = now();
-    const open = works.filter((work) => store.isOpen(work.day, t));
-    this.#track.innerHTML = open.map(slideHtml).join('');
+    this.#track.innerHTML = this.#openWorks(t).map(slideHtml).join('');
     this.#renderActions();
 
     const done = morph(
@@ -124,9 +125,32 @@ export class WorkShowcase extends HTMLElement {
   }
 
   goTo(day: number): void {
+    if (!this.#slide(day)) this.#sync();
     if (!this.#slide(day)) return;
     this.#position(day, !reducedMotion());
     this.#setCurrent(day);
+  }
+
+  #openWorks(t = now()): Work[] {
+    return works.filter((work) => store.isOpen(work.day, t));
+  }
+
+  /** Adds slides for storeys opened since the showcase did, keeping the current one in place. */
+  #sync(): void {
+    let added = false;
+    for (const work of this.#openWorks()) {
+      if (this.#slide(work.day)) continue;
+      const after = this.#days().find((day) => day > work.day);
+      const template = document.createElement('template');
+      template.innerHTML = slideHtml(work);
+      this.#track.insertBefore(template.content, after === undefined ? null : this.#slide(after));
+      added = true;
+    }
+    this.#renderActions();
+    if (added && this.current !== null) {
+      this.#position(this.current, false);
+      this.#setCurrent(this.current);
+    }
   }
 
   #days(): number[] {
@@ -141,13 +165,17 @@ export class WorkShowcase extends HTMLElement {
     return this.#slide(day)?.querySelector<HTMLElement>('.slide__hero') ?? null;
   }
 
+  /** Steps to the adjacent day, never past a sealed one: that one is handed to the page to unseal. */
   #step(by: number): void {
-    const days = this.#days();
-    const next = days[days.indexOf(this.current ?? -1) + by];
-    if (next !== undefined) {
-      this.goTo(next);
-      this.#slide(next)?.querySelector<HTMLElement>('.slide__title')?.focus({ preventScroll: true });
+    if (this.current === null) return;
+    const next = this.current + by;
+    if (next < 1 || next > config.days) return;
+    if (!this.#slide(next)) {
+      this.dispatchEvent(new CustomEvent('showcase-sealed', { detail: { day: next }, bubbles: true }));
+      return;
     }
+    this.goTo(next);
+    this.focusCurrent();
   }
 
   #position(day: number, smooth: boolean): void {
@@ -173,7 +201,6 @@ export class WorkShowcase extends HTMLElement {
 
   #setCurrent(day: number): void {
     this.current = day;
-    const days = this.#days();
     for (const slide of this.#track.querySelectorAll<HTMLElement>('.slide')) {
       const active = Number(slide.dataset.day) === day;
       slide.toggleAttribute('data-current', active);
@@ -184,10 +211,9 @@ export class WorkShowcase extends HTMLElement {
       if (video) active && !reducedMotion() ? void video.play().catch(() => undefined) : video.pause();
     }
     this.querySelector('.show__count')!.textContent = `Day ${day} of ${config.days}`;
-    const index = days.indexOf(day);
     this.querySelectorAll<HTMLButtonElement>('.show__nav').forEach((button) => {
-      const step = Number(button.dataset.step);
-      button.disabled = days[index + step] === undefined;
+      const next = day + Number(button.dataset.step);
+      button.disabled = next < 1 || next > config.days;
     });
     this.dispatchEvent(new CustomEvent('showcase-change', { detail: { day }, bubbles: true }));
   }

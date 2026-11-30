@@ -22,7 +22,7 @@
       "slug": "integrity-design-system",
       "title": "Integrity design system",
       "tagline": "One brand core, four site concepts, one tokens file.",
-      "summary": "One brand core and four site concepts, built as themes over a shared set of 32+ components. One tokens file builds the pages, the design system and the WordPress Oxygen handoff.",
+      "summary": "One brand core and four site concepts for Integrity Infrastructure, built as themes over a shared set of 32+ components. One tokens file builds the pages, the design system and the WordPress Oxygen handoff.",
       "role": "Design system design + build",
       "when": "September 2026",
       "tags": [
@@ -117,7 +117,7 @@
       "slug": "as-built",
       "title": "As-Built",
       "tagline": "The light, engineered concept for Integrity Infrastructure.",
-      "summary": "The light, engineered concept: facts set in title-block plates, services on spec-sheet panels, thin rules and Michroma labels.",
+      "summary": "The light, engineered concept for Integrity Infrastructure: facts set in title-block plates, services on spec-sheet panels, thin rules and Michroma labels.",
       "role": "Concept + information design",
       "when": "September 2026",
       "tags": [
@@ -164,7 +164,7 @@
       "slug": "crew",
       "title": "Crew",
       "tagline": "The people-first concept for Integrity Infrastructure.",
-      "summary": "The people-first concept: a magazine-style hero, rounded buttons and photo cards, and one full orange band per page.",
+      "summary": "The people-first concept for Integrity Infrastructure: a magazine-style hero, rounded buttons and photo cards, and one full orange band per page.",
       "role": "Concept + design",
       "when": "September 2026",
       "tags": [
@@ -211,7 +211,7 @@
       "slug": "lit-fiber",
       "title": "Lit Fiber",
       "tagline": "The motion-led concept, with a complete static fallback.",
-      "summary": "The motion-led concept: a three.js hero of glass fiber strands with light pulses, GSAP scroll scenes, and service tiles that morph into detail sheets with view transitions. Every effect falls back to a complete static page.",
+      "summary": "The motion-led concept for Integrity Infrastructure: a three.js hero of glass fiber strands with light pulses, GSAP scroll scenes, and service tiles that morph into detail sheets with view transitions. Every effect falls back to a complete static page.",
       "role": "Concept, design + build",
       "when": "September 2026",
       "tags": [
@@ -272,7 +272,7 @@
       "slug": "integrity-brand-kit-boards",
       "title": "Integrity brand-kit boards",
       "tagline": "A 3×3 brand board for each Integrity concept.",
-      "summary": "A 3×3 brand board for each concept, built from the real logo, the client's photography and the live components.",
+      "summary": "A 3×3 brand board for each Integrity concept, built from the real logo, the client’s photography and the live components.",
       "role": "Brand presentation",
       "when": "September 2026",
       "tags": [
@@ -412,7 +412,7 @@
       "slug": "claude-ledger",
       "title": "Claude Ledger",
       "tagline": "The same Claude data as gapless color blocks.",
-      "summary": "The same data as gapless color blocks and oversized serif numerals, with a pausable ticker of shipped work.",
+      "summary": "The Claude Atlas data, redrawn as gapless color blocks and oversized serif numerals, with a pausable ticker of shipped work.",
       "role": "Design + build",
       "when": "October 2026",
       "tags": [
@@ -459,7 +459,7 @@
       "slug": "claude-studio",
       "title": "Claude Studio",
       "tagline": "A product-style take on the Claude dashboard.",
-      "summary": "A product-style take: sliding tabs that filter the grid with view transitions, switches, a usage gauge and a skills carousel.",
+      "summary": "A product-style take on the Claude Atlas data: sliding tabs that filter the grid with view transitions, switches, a usage gauge and a skills carousel.",
       "role": "Design + build",
       "when": "October 2026",
       "tags": [
@@ -598,7 +598,7 @@
       "slug": "tide-tables-brand-kit",
       "title": "Tide Tables brand kit",
       "tagline": "A brand-kit board for a tide-tables app.",
-      "summary": "A brand-kit board for a tide-tables app, shipped with its README as the repository's first pull request.",
+      "summary": "A brand-kit board for a tide-tables app, shipped with its README as the repository’s first pull request.",
       "role": "Brand design",
       "when": "October 2026",
       "tags": [
@@ -781,7 +781,7 @@
       "slug": "frame-keeper",
       "title": "Frame Keeper",
       "tagline": "Scorekeeping for league night.",
-      "summary": "A scorekeeping app for league night: live lanes, photo scanning, typed score entry, and results sent through each phone's own mail app.",
+      "summary": "A scorekeeping app for league night: live lanes, photo scanning, typed score entry, and results sent through each phone’s own mail app.",
       "role": "Design + build",
       "when": "October 2026",
       "tags": [
@@ -1095,7 +1095,7 @@
       "slug": "ethayer-design",
       "title": "ethayer.design",
       "tagline": "What’s next: my own site, rebuilt.",
-      "summary": "What's next: my own site, rebuilt with Eleventy, vanilla web components and GSAP, plus a chat agent that only answers questions about my work.",
+      "summary": "What’s next: my own site, rebuilt with Eleventy, vanilla web components and GSAP, plus a chat agent that only answers questions about my work.",
       "role": "Design + build",
       "when": "Coming 2027",
       "tags": [

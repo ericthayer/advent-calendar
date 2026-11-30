@@ -14,9 +14,11 @@ interface State {
   seen: number[];
   lastArrival: number;
   rewardShown: boolean;
+  /** Easter eggs found, by id. Optional so older saves still load. */
+  eggs: string[];
 }
 
-const blank = (): State => ({ v: 1, answers: {}, early: [], seen: [], lastArrival: 0, rewardShown: false });
+const blank = (): State => ({ v: 1, answers: {}, early: [], seen: [], lastArrival: 0, rewardShown: false, eggs: [] });
 
 function load(): State {
   try {
@@ -47,6 +49,10 @@ class Store extends EventTarget {
   }
   get rewardShown(): boolean {
     return this.#s.rewardShown;
+  }
+
+  get eggCount(): number {
+    return this.#s.eggs.length;
   }
 
   answer(day: number): Answer | undefined {
@@ -85,6 +91,13 @@ class Store extends EventTarget {
   setArrival(day: number): void {
     this.#s.lastArrival = day;
     this.#commit();
+  }
+  /** Records an easter egg. Returns true the first time it is found. */
+  findEgg(id: string): boolean {
+    if (this.#s.eggs.includes(id)) return false;
+    this.#s.eggs.push(id);
+    this.#commit();
+    return true;
   }
   setRewardShown(): void {
     this.#s.rewardShown = true;

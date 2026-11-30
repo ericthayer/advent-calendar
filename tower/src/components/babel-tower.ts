@@ -7,7 +7,7 @@ import { animateSky, openDoor } from '../lib/motion';
 import { peopleFor, peopleSprite, personHtml } from '../lib/people';
 import { placeholderArt } from '../lib/placeholder';
 import { sunSvg } from '../lib/sun';
-import { storeyArt, storeyDefs } from '../lib/storey';
+import { stairway, storeyArt, storeyDefs } from '../lib/storey';
 import { playSunrise, setSunlit, type Sunrise } from '../lib/sunrise';
 import type { Status } from '../lib/store';
 
@@ -70,7 +70,15 @@ export class BabelTower extends HTMLElement {
       const [width, height] = sizes[index]!;
       const art = storey.querySelector<SVGElement>('.storey__art')!;
       art.setAttribute('viewBox', `0 0 ${width} ${height}`);
-      art.innerHTML = storeyArt(width, height, doorWidth, index % 2 === 1);
+      const left = index % 2 === 1;
+      art.innerHTML = storeyArt(width, height, doorWidth, left);
+      // Climbers stand on the steps drawn in the stair doorway.
+      const stairs = stairway(width, height, left);
+      const flight = storey.querySelector<HTMLElement>('.storey__flight')!.style;
+      flight.setProperty('--flight-left', `${(stairs.centre - stairs.half).toFixed(1)}px`);
+      flight.setProperty('--flight-width', `${(2 * stairs.half).toFixed(1)}px`);
+      flight.setProperty('--flight-bottom', `${stairs.base.toFixed(1)}px`);
+      flight.setProperty('--flight-height', `${(6 * stairs.rise).toFixed(1)}px`);
     });
   }
 

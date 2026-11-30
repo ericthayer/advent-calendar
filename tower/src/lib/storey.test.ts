@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EDGES, FLIGHT, liftAt, storeyArt, wholeCount } from './storey';
+import { CORNICE_AT, EDGES, STAIR_FACE, liftAt, stairway, storeyArt, wholeCount } from './storey';
 
 describe('storey drawing', () => {
   it('keeps the floor level across the middle face and raises it toward the edges', () => {
@@ -19,9 +19,18 @@ describe('storey drawing', () => {
     }
   });
 
-  it('puts the stairs on one face, clear of the door', () => {
-    expect(FLIGHT.foot).toBeGreaterThan(EDGES[3]);
-    expect(FLIGHT.head).toBeLessThan(EDGES[4]);
+  it('cuts the stair doorway inside one side face, below the cornice', () => {
+    for (const [width, height] of [
+      [228, 104],
+      [880, 150],
+    ] as const) {
+      const right = stairway(width, height, false);
+      expect(right.centre - right.half).toBeGreaterThan(EDGES[STAIR_FACE] * width);
+      expect(right.centre + right.half).toBeLessThan(EDGES[STAIR_FACE + 1]! * width);
+      expect(right.spring + right.half * 1.3).toBeLessThan(CORNICE_AT * height);
+      expect(right.rise * 6).toBeLessThan(right.spring);
+      expect(stairway(width, height, true).centre).toBeCloseTo(width - right.centre, 5);
+    }
   });
 
   it('draws at phone and desktop sizes without bad numbers', () => {

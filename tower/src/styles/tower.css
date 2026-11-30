@@ -86,20 +86,20 @@ babel-tower {
   pointer-events: none;
 }
 
-/* The space the flight of stairs takes, for whoever is climbing it. The
-   fractions match FLIGHT and CORNICE in lib/storey.ts. */
+/* The foot of the flight, seen through the stair doorway, for whoever is
+   climbing it. lib/storey.ts sizes the doorway; babel-tower copies its box
+   into these properties when it draws. */
 .storey__flight {
   position: absolute;
-  bottom: 0;
-  left: 66%;
-  width: 19.5%;
-  height: 83%;
+  bottom: var(--flight-bottom, 5%);
+  left: var(--flight-left, 68%);
+  width: var(--flight-width, 14%);
+  height: var(--flight-height, 40%);
   pointer-events: none;
 }
 
 /* Every other storey has its stairs on the left, climbing the other way. */
 .storey:nth-child(even) .storey__flight {
-  left: 14.5%;
   transform: scaleX(-1);
 }
 

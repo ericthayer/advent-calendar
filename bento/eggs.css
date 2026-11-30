@@ -1,0 +1,90 @@
+/* eggs.css: easter eggs (eggs.js) and the door 4 birthday page (birthday.js).
+   Uses the Atlas tokens from atlas.css; nothing here restyles the calendar at rest. */
+
+/* ---------- Miller's Law: the orbit holds still while the satellites regroup ---------- */
+.c-orbit.is-chunked .orbit-spin { animation-play-state: paused; }
+
+/* ---------- Aesthetic-Usability Effect: a plain wireframe of the page, for a few seconds ---------- */
+html.egg-wire body, html.egg-wire .card, html.egg-wire .door .inside, html.egg-wire .door .leaf, html.egg-wire .btn, html.egg-wire .pill {
+  background: #fff !important; color: #000 !important; box-shadow: none !important; border-radius: 0 !important;
+  font-family: "Times New Roman", Times, serif !important; letter-spacing: normal !important;
+}
+html.egg-wire .card, html.egg-wire .door .leaf, html.egg-wire .btn { outline: 1px dashed #000; outline-offset: -1px; }
+html.egg-wire .card::before, html.egg-wire .card::after, html.egg-wire .orbit-globe, html.egg-wire .field { display: none !important; }
+html.egg-wire .art, html.egg-wire .hero-num { filter: grayscale(1) contrast(.6); opacity: .5; }
+html.egg-wire .hero-num { -webkit-text-stroke-color: #000 !important; }
+html.egg-wire .sat, html.egg-wire .tick.on { --c: #000; stroke: #000; }
+html.egg-wire a { color: #00e !important; text-decoration: underline !important; }
+
+/* ---------- birthday page ---------- */
+#bday { max-width: none; width: 100vw; height: 100dvh; max-height: none; margin: 0; background: var(--bg); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+#bday::backdrop { background: var(--bg); }
+.bday-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.bday-confetti i { position: absolute; top: 0; left: 0; }
+.bday-wrap { width: min(1180px, 100% - 2 * clamp(16px, 3vw, 48px)); margin-inline: auto;
+  padding-block: max(16px, env(safe-area-inset-top), clamp(16px, 2.5vw, 36px)) max(32px, env(safe-area-inset-bottom)); }
+.bday-top { color: var(--page-ink, var(--ink)); display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: clamp(16px, 3vw, 36px); }
+.bday-x { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--dark); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2);
+  transition: background .25s, scale .25s var(--spring); }
+.bday-x:hover { background: #2a2925; }
+.bday-x:active { scale: .92; }
+
+.bday-grid { display: grid; gap: var(--gap); grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.b-card { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--r-card); background: var(--card); padding: var(--pad); container-type: inline-size; }
+.b-card h3 { font-size: var(--step-2); font-weight: 400; letter-spacing: -.03em; line-height: 1.05; margin: 14px 0 10px; text-wrap: balance; }
+.b-card p { color: var(--ink-2); max-width: 52ch; }
+.b-card p + p { margin-top: 10px; }
+
+.b-hero { grid-column: span 8; background: var(--orange-ink); color: #fff; /* white on --orange is 3.6:1; --orange-ink clears AA for the lede */ min-height: clamp(320px, 34vw, 460px);
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 16px; }
+.b-hero .pill { position: absolute; top: var(--pad); left: var(--pad); }
+.b-hero h2 { font-size: var(--step-5); font-weight: 300; letter-spacing: -.05em; line-height: .92; max-width: 10ch; text-wrap: balance; }
+.b-hero h2:focus { outline: none; }
+.b-hero .b-lede { color: rgb(255 255 255 / .92); max-width: 40ch; font-size: var(--step-1); line-height: 1.35; letter-spacing: -.01em; }
+.b-num { position: absolute; right: .02em; top: -.12em; z-index: -1; transform-origin: 100% 0; font-size: clamp(10rem, 44cqw, 22rem); font-weight: 300;
+  letter-spacing: -.08em; line-height: .8; color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / .45); }
+
+.b-cake { grid-column: span 4; background: var(--dark); color: #f3f1ea; display: grid; place-items: center; gap: 20px; align-content: center; }
+.bday-cake { position: relative; display: grid; justify-items: center; gap: 6px; width: min(220px, 80%); padding-top: 64px; }
+.bday-cake .tier { display: block; height: 44px; border-radius: 14px; }
+.bday-cake .t1 { width: 52%; background: var(--card-hi); }
+.bday-cake .t2 { width: 76%; background: var(--amber); }
+.bday-cake .t3 { width: 100%; background: var(--orange); }
+.bday-cake .t2, .bday-cake .t3 { background-image: radial-gradient(circle, rgb(255 255 255 / .9) 2px, transparent 2.5px); background-size: 22px 18px; }
+.bday-candle { position: absolute; top: 18px; left: 50%; width: 10px; height: 46px; margin-left: -5px; border-radius: 4px; background: var(--blue); }
+.bday-flame { position: absolute; left: 50%; bottom: 100%; width: 16px; height: 24px; margin: 0 0 4px -8px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 70%, #fff 0 22%, var(--amber) 45%, var(--orange) 100%); transform-origin: 50% 100%;
+  animation: bday-flicker 1.2s ease-in-out infinite alternate; transition: opacity .3s, scale .3s; }
+@keyframes bday-flicker { from { rotate: -4deg; scale: 1 1; } to { rotate: 4deg; scale: .92 1.08; } }
+.is-wished .bday-flame { opacity: 0; scale: .2; }
+.b-cake .btn { justify-content: center; }
+
+.b-day { grid-column: span 7; background: var(--card-hi); }
+.b-day .b-muted { color: var(--ink-3); font-size: var(--step--1); }
+.b-also-h { margin-top: 18px !important; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3) !important; }
+.bday-also { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.bday-also li { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--card); }
+.bday-also b { font-weight: 500; }
+.bday-also span { font-family: var(--mono); font-size: .72rem; color: var(--ink-3); }
+
+.b-about { grid-column: span 5; }
+.bday-facts { display: grid; gap: 8px; }
+.bday-facts li { display: grid; gap: 2px; padding: 10px 14px; border-radius: 14px; background: var(--card-hi); }
+.bday-facts small { font-family: var(--mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--orange-ink); }
+.bday-facts span { font-size: var(--step--1); color: var(--ink-2); line-height: 1.4; }
+.bday-facts li.is-placeholder { background: transparent; outline: 1.5px dashed var(--ink-3); outline-offset: -1.5px; }
+.bday-facts li.is-placeholder small { color: var(--ink-3); }
+
+.bday-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: var(--gap); color: var(--page-ink-2, var(--ink-2)); font-size: var(--step--1); }
+
+@media (max-width: 980px) {
+  .b-hero, .b-cake, .b-day, .b-about { grid-column: span 12; }
+  .b-cake { grid-template-columns: auto auto; justify-content: center; }
+}
+@media (max-width: 560px) {
+  .b-cake { grid-template-columns: 1fr; }
+  .bday-foot .btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bday-flame { animation: none; }
+}

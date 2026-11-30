@@ -97,6 +97,10 @@
 .inside .quiz-dot { position: absolute; top: 12px; right: 12px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
   background: rgb(255 255 255 / .16); backdrop-filter: blur(6px); font-size: .72rem; }
 .inside .quiz-dot.done { background: var(--amber); color: var(--dark); }
+/* Labels fade back in after the viewer's close morph lands (advent.js toggles .is-landing). */
+.inside .meta, .inside .day-tag, .inside .quiz-dot, .inside::after { transition: opacity .45s var(--glide), translate .45s var(--glide); }
+.door.is-landing .inside .meta, .door.is-landing .inside .day-tag, .door.is-landing .inside .quiz-dot, .door.is-landing .inside::after { opacity: 0; transition: none; }
+.door.is-landing .inside .meta { translate: 0 6px; }
 
 /* leaf: the closed door face, hinged on the left */
 .leaf { position: absolute; inset: 0; border-radius: inherit; background: var(--card); transform-origin: left center; transform-style: preserve-3d; backface-visibility: hidden;
@@ -268,7 +272,7 @@ dialog::backdrop { background: rgb(14 14 12 / .55); backdrop-filter: blur(6px); 
 .preview-pill { color: var(--blue); }
 @keyframes pop { 40% { scale: 1.12; } }
 @media (prefers-reduced-motion: reduce) {
-  .leaf, .door.is-open .leaf { transition: none; }
+  .leaf, .door.is-open .leaf, .inside .meta, .inside .day-tag, .inside .quiz-dot, .inside::after { transition: none; }
 }
 
 [hidden] { display: none !important; }

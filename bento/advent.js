@@ -364,9 +364,12 @@
     closing = true;
     const d = list[idx], door = doorEl(d);
     door.scrollIntoView({ block: "center" });
-    withTransition(() => th.close(), { from: frameOf(d), to: door.querySelector(".inside .art") })
+    // The flying art sits above the page, so the door's labels would pop in when it lands.
+    // Hide them in the snapshot and fade them in once the morph finishes.
+    const land = () => { th.close(); door.classList.add("is-landing"); };
+    withTransition(land, { from: frameOf(d), to: door.querySelector(".inside .art") })
       .then(() => door.querySelector("button").focus())
-      .finally(() => (closing = false));
+      .finally(() => { closing = false; requestAnimationFrame(() => door.classList.remove("is-landing")); });
   }
   // Every close, including one the browser forces on a repeated Escape, unlocks the page
   // scroll and puts focus back on the door that was showing.

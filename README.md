@@ -63,6 +63,8 @@ npm run capture -- --check     # list what it would capture
 
 Re-run it after a project's site changes, then commit `shared/shots/` and `projects.json`. Days with no live link keep their generated art.
 
+**Recorded summaries.** Drop a short recording at `shared/audio/day-NN.mp3` (`.m4a`, `.ogg` and `.webm` also work) and that day's detail view gets a **Listen to summary** toggle next to its links, on all three calendars. No JSON edit is needed: `sync.mjs` sets the day's `audio.src` and copies `shared/audio/` into each app. Keep it 30–90 seconds, mono, 64–96 kbps (about 0.5–1 MB a minute). Recordings stream on demand and are not precached for offline use.
+
 ### Why a JSON file and not Netlify DB
 
 The data changes a few times before launch and then stays fixed for the month. A file in the repo is versioned, reviewable in a PR, and needs no runtime calls or credentials. If the projects ever need editing without a deploy, move the same JSON to Netlify Blobs or Netlify DB and have each adapter fetch it. The adapters are the only code that would change.

@@ -1,0 +1,166 @@
+/* The question on a storey's door. Sits in a .sheet (sheets.css). */
+
+.gate .sheet__body {
+  gap: 0.75rem;
+}
+
+.gate__tools {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.gate__tools .sheet__close {
+  position: static;
+}
+
+.gate__help {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 1.05rem/1 var(--text);
+  cursor: pointer;
+}
+
+.gate__help span {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: auto;
+  border: var(--line);
+  border-radius: 50%;
+}
+
+.gate__help:hover span,
+.gate__help[aria-expanded='true'] span {
+  background: var(--lamp);
+}
+
+.gate__why {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  width: min(19rem, 100vw - 4.5rem);
+  padding: 0.75rem 0.9rem;
+  border: var(--line);
+  background: var(--paper-lit);
+  box-shadow: 5px 5px 0 var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.gate__why[hidden] {
+  display: none;
+}
+
+.gate__kicker {
+  padding-right: 6.75rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.gate__prompt {
+  padding-bottom: 0.9rem;
+  border-bottom: var(--line);
+  font: 400 clamp(1.45rem, 4.2vw, 2rem) / 1.12 var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.gate__options {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gate__options li[data-leaving] {
+  overflow: hidden;
+}
+
+.gate__option {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.75rem 0.4rem 0.5rem;
+  border: var(--line);
+  border-radius: 0;
+  background: var(--paper-lit);
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.gate__key {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: var(--line);
+  background: var(--paper);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.gate__option:not([aria-disabled]):hover {
+  background: var(--lamp);
+}
+
+.gate__option[aria-disabled] {
+  cursor: default;
+}
+
+.gate__option[data-correct] {
+  background: var(--lamp);
+  border-width: 3px;
+}
+
+.gate__option[data-chosen] .gate__key,
+.gate__option[data-correct] .gate__key {
+  background: var(--ink);
+  color: var(--paper-lit);
+}
+
+.gate__note {
+  display: block;
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.gate__result {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+
+.gate__result:focus {
+  outline: none;
+}
+
+.gate__verdict {
+  font: 600 1.35rem/1.15 var(--display);
+}
+
+.gate__verdict a {
+  font-style: italic;
+  font-weight: 400;
+  text-underline-offset: 0.16em;
+}
+
+.gate__because {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}

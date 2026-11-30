@@ -1,0 +1,198 @@
+/* Day 24: the sun, the colour it brings, and the people who come out.
+   Until then the sun waits behind the summit cloud, small and uncoloured,
+   and the tower is the same black-and-white print as ever. */
+
+@property --ray-turn {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+:root {
+  --summit-height: max(60vh, 380px);
+  /* Risen, the sun fills the sky over the summit, with room above for the replay button. */
+  --sun-size: min(clamp(280px, 58vw, 540px), var(--summit-height) - var(--sun-headroom));
+  --sun-headroom: 6.5rem;
+  /* It stands on the plinth at the top of the tower. */
+  --sun-foot: 30px;
+  --spectrum:
+    #ffd84a 0 3deg, transparent 0 9deg, #ffb347 0 12deg, transparent 0 18deg, #ff8f5a 0 21deg, transparent 0 27deg,
+    #ff6f61 0 30deg, transparent 0 36deg, #f0527e 0 39deg, transparent 0 45deg, #ff9eb5 0 48deg, transparent 0 54deg,
+    #ffc9a3 0 57deg, transparent 0 63deg, #d9a6e6 0 66deg, transparent 0 72deg;
+}
+
+/* On phones the replay button also has to clear the progress counter above it. */
+@media (max-width: 640px) {
+  :root {
+    --sun-headroom: 9.75rem;
+  }
+}
+
+/* --- The sun at the summit ----------------------------------------------- */
+
+.summit__sun {
+  position: absolute;
+  bottom: var(--sun-foot);
+  left: 50%;
+  width: var(--sun-size);
+  /* Centred with a margin: script animates this element's transform. */
+  margin-left: calc(var(--sun-size) / -2);
+  /* Before day 24: an engraving with no colour yet, mostly behind the cloud. */
+  transform: scale(0.4);
+  transform-origin: 50% 100%;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+
+.sun {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+babel-tower[data-sunlit] .summit__sun {
+  transform: none;
+  filter: none;
+}
+
+/* The sun has no face until it rises. */
+.sun__face {
+  opacity: 0;
+}
+
+babel-tower[data-sunlit] .sun__face {
+  opacity: 1;
+}
+
+/* Risen, the cloud has gone. While the sunrise plays, script parts it. */
+babel-tower[data-sunlit]:not([data-sunrise]) .summit .cloud {
+  display: none;
+}
+
+/* Once it is up, the sun keeps turning, very slowly. */
+@media (prefers-reduced-motion: no-preference) {
+  babel-tower[data-sunlit]:not([data-sunrise]) .sun__rays {
+    animation: sun-turn 240s linear infinite;
+    transform-origin: 0 0;
+  }
+}
+
+@keyframes sun-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.sunrise-replay {
+  position: absolute;
+  bottom: calc(var(--sun-foot) + var(--sun-size) + 0.5rem);
+  left: 50%;
+  z-index: 3;
+  translate: -50% 0;
+  box-shadow: 4px 4px 0 var(--ink);
+  white-space: nowrap;
+}
+
+/* --- Rays of colour down the tower --------------------------------------- */
+
+.tower-rays {
+  --sun-y: calc(var(--summit-height) - var(--sun-foot) - var(--sun-size) / 2);
+
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  background: repeating-conic-gradient(from calc(180deg - 36deg + var(--ray-turn)) at 50% var(--sun-y), var(--spectrum));
+  mix-blend-mode: multiply;
+  opacity: 0.3;
+  pointer-events: none;
+  /* --reveal is set while the sunrise plays: colour reaches down as far as the camera has. */
+  --reveal: 100%;
+  --rays-fade: linear-gradient(transparent var(--summit-height), #000 calc(var(--summit-height) + 40vh), #000 88%, transparent);
+  --rays-reach: linear-gradient(#000 calc(var(--reveal) - 240px), transparent var(--reveal));
+  -webkit-mask-image: var(--rays-fade), var(--rays-reach);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--rays-fade), var(--rays-reach);
+  mask-composite: intersect;
+}
+
+babel-tower[data-sunlit] .tower-rays {
+  display: block;
+}
+
+/* .button sets a display, which would otherwise beat the hidden attribute. */
+.sunrise-replay[hidden] {
+  display: none;
+}
+
+babel-tower[data-sunrise] .sunrise-replay {
+  visibility: hidden;
+}
+
+/* While it plays: colour over the whole page, coming from the sun. */
+.sunrise-sweep {
+  --ray-y: 34%;
+
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background:
+    radial-gradient(circle at 50% var(--ray-y), rgb(255 216 74 / 0.8), transparent 45%),
+    repeating-conic-gradient(from var(--ray-turn) at 50% var(--ray-y), var(--spectrum));
+  mix-blend-mode: multiply;
+  opacity: 0;
+  pointer-events: none;
+  /* The rays start at the sun's edge and leave its face clear. */
+  -webkit-mask-image: radial-gradient(circle at 50% var(--ray-y), transparent calc(var(--sun-size) * 0.2), #000 calc(var(--sun-size) * 0.45));
+  mask-image: radial-gradient(circle at 50% var(--ray-y), transparent calc(var(--sun-size) * 0.2), #000 calc(var(--sun-size) * 0.45));
+}
+
+.sunrise-skip {
+  position: fixed;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 21;
+  translate: -50% 0;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* --- People -------------------------------------------------------------- */
+
+.people-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.storey__people {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  pointer-events: none;
+}
+
+.person {
+  position: absolute;
+  /* 0.1 is DROP in lib/storey.ts: how far the floor rises at the tower's edges. */
+  bottom: calc(var(--storey-height) * (0.1 * var(--lift, 0) + 0.012));
+  width: calc(var(--storey-height) * 0.08);
+  height: calc(var(--storey-height) * 0.16);
+  margin-left: calc(var(--storey-height) * -0.04);
+  overflow: visible;
+}
+
+/* On the stairs: one per step, each tread a sixth of the flight. */
+.person--climbing {
+  z-index: 3;
+  display: none;
+  bottom: calc((var(--step) + 1) * 16.6%);
+  left: calc(var(--step) * 16.8% + 8.4%);
+  width: calc(var(--storey-height) * 0.08);
+  height: calc(var(--storey-height) * 0.16);
+}
+
+babel-tower[data-sunlit] :is(.storey__people, .person--climbing) {
+  display: block;
+}

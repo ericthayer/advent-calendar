@@ -47,31 +47,21 @@ export function animateSky(tower: HTMLElement): void {
   });
 }
 
-/** The cloud over the summit parts, uncovering the star. Resolves when it has. */
-export function revealSummit(summit: HTMLElement): Promise<void> {
-  const clouds = summit.querySelectorAll<HTMLElement>('.cloud');
-  const star = summit.querySelector<HTMLElement>('.star');
-  if (reducedMotion()) return Promise.resolve();
-  gsap.killTweensOf(clouds);
-  return new Promise((resolve) => {
-    gsap
-      .timeline({ onComplete: resolve })
-      .to(clouds, { xPercent: (i) => (i % 2 ? 130 : -130), opacity: 0, duration: 2.2, ease: 'power2.inOut', stagger: 0.08 })
-      .fromTo(star, { scale: 0.6, rotate: -40 }, { scale: 1, rotate: 0, duration: 1.8, ease: 'elastic.out(1, 0.6)' }, 0.5);
-  });
-}
-
-/** A slow turn for the lit star. */
-export function spinStar(star: Element): void {
-  const media = gsap.matchMedia();
-  media.add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.to(star, { rotate: 360, duration: 90, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
-  });
-}
-
 /** Feedback after an answer: the verdict settles in; a miss gets a small shake. */
-export function answerFeedback(result: HTMLElement, chosen: HTMLElement, correct: boolean): void {
-  if (reducedMotion()) return;
+export function answerFeedback(result: HTMLElement, chosen: HTMLElement, correct: boolean, leaving: HTMLElement[] = []): void {
+  if (reducedMotion()) {
+    leaving.forEach((row) => (row.hidden = true));
+    return;
+  }
+  // The answers that no longer matter fold away, leaving the pick and the right one.
+  gsap.to(leaving, {
+    height: 0,
+    opacity: 0,
+    marginTop: (_, row: HTMLElement) => -parseFloat(getComputedStyle(row.parentElement!).rowGap || '0'),
+    duration: 0.32,
+    ease: 'power2.inOut',
+    onComplete: () => leaving.forEach((row) => (row.hidden = true)),
+  });
   gsap.from(result, { y: 14, opacity: 0, duration: 0.45, ease: 'power2.out', clearProps: 'all' });
   if (correct) gsap.fromTo(chosen, { scale: 1 }, { scale: 1.03, duration: 0.18, yoyo: true, repeat: 1, clearProps: 'transform' });
   else gsap.fromTo(chosen, { x: 0 }, { x: 6, duration: 0.07, yoyo: true, repeat: 5, clearProps: 'transform' });

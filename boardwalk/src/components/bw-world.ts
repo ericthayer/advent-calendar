@@ -240,13 +240,13 @@ export class BwWorld extends HTMLElement {
     if (near) this.#booths.get(near)?.setAttribute('near', '');
     this.#near = near;
     this.#santaCruz.atEnd(near === config.days);
-    /* Made it to the client: celebrate with a handplant */
-    if (near === config.days && this.#lastMove > 0) window.setTimeout(() => this.#handplant(), 250);
+    /* Made it to the client: celebrate with a 360 */
+    if (near === config.days && this.#lastMove > 0) window.setTimeout(() => this.#celebrate(), 250);
   }
 
-  /** Handplant at the client; waits out an auto-hop if one is mid-air (trick() returns the landing). */
-  #handplant(): void {
-    const go = (): Promise<void> => this.player.trick('handplant');
+  /** 360 at the client; waits out an auto-hop if one is mid-air (trick() returns the landing). */
+  #celebrate(): void {
+    const go = (): Promise<void> => this.player.trick('three-sixty');
     void (this.player.airborne ? this.player.trick('ollie', false).then(go) : go());
   }
 

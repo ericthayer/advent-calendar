@@ -202,6 +202,21 @@ button {
   font: italic 400 1.35rem / 1.2 var(--display);
 }
 
+.why-pop__babel {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.why-pop__babel:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 .why-pop__close {
   display: block;
   min-height: 2.75rem;

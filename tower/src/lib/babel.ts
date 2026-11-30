@@ -68,13 +68,25 @@ export function confound(root: Element, announce: (message: string) => void): vo
   requestAnimationFrame(frame);
 }
 
-/** Listens for the code, typed anywhere outside a form field, and for taps on `title`. */
+/** Listens for the code, typed anywhere outside a form field, for taps on `title`, and for clicks on any [data-babel]. */
 export function listenForBabel(root: Element, title: Element, announce: (message: string) => void): void {
   let typed = '';
   window.addEventListener('keydown', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey || (event.target as Element).closest?.('input, textarea, [contenteditable]')) return;
     typed = (typed + event.key.toLowerCase()).slice(-CODE.length);
     if (typed === CODE) confound(root, announce);
+  });
+  // The hint: "Babel" in the Why a tower? popover. The popover closes first so the whole page shows.
+  document.addEventListener('click', (event) => {
+    const word = (event.target as Element).closest<HTMLElement>('[data-babel]');
+    if (!word) return;
+    const popover = word.closest<HTMLElement>('[popover]');
+    if (popover) {
+      popover.hidePopover();
+      // Keyboard focus goes back to the button that opened it.
+      document.querySelector<HTMLElement>(`[popovertarget="${popover.id}"]:not([popovertargetaction="hide"])`)?.focus();
+    }
+    confound(root, announce);
   });
   let taps = 0;
   let timer = 0;

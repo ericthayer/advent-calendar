@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { config } from '../config.js';
 import { DAYS } from '../data/days.js';
+import { crowd } from '../lib/crowd.js';
 import { h } from '../lib/dom.js';
 import { reducedMotion } from '../lib/motion.js';
 import { Npcs } from '../lib/npcs.js';
@@ -69,7 +70,7 @@ export class BwWorld extends HTMLElement {
     }
     const sc = this.#santaCruz;
     const glider = sc.glider();
-    this.#scroller = h('div', { class: 'bw-world__scroller' }, sc.logRide.el, sc.dipper.el, sc.waveJammer, sc.colonnade, sc.pirateShip, glider, this.#track, sc.client, sc.surfer, this.#npcs.el);
+    this.#scroller = h('div', { class: 'bw-world__scroller' }, sc.logRide.el, sc.dipper.el, sc.waveJammer, sc.colonnade, sc.pirateShip, glider, crowd(), this.#track, sc.client, sc.surfer, this.#npcs.el);
     this.append(buildSky(), sc.sky.badge, h('div', { class: 'bw-world__sea', 'aria-hidden': 'true' }), this.#scenery, this.#scroller, sc.sky.hit, this.player, sc.surf);
 
     this.#scroller.addEventListener('scroll', () => this.#kick(), { passive: true });

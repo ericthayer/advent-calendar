@@ -201,7 +201,7 @@ export class WorkShowcase extends HTMLElement {
         ${
           answered
             ? `<p class="slide__answered"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>Question answered</p>`
-            : `<button type="button" class="button slide__answer" data-day="${work.day}">Answer day ${work.day}’s question</button>`
+            : `<button type="button" class="button slide__answer quiz-only" data-day="${work.day}">Answer day ${work.day}’s question</button>`
         }`;
     }
   }

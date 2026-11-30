@@ -169,7 +169,7 @@
       <div class="inside">
         <div class="art">${art(p)}</div>
         <span class="day-tag">${dayLabel(d)}</span>
-        <span class="quiz-dot" aria-hidden="true"></span>
+        <span class="quiz-dot quiz-only" aria-hidden="true"></span>
         <div class="meta"><small>${p.kind}${p.when ? " · " + p.when : ""}</small><b>${p.title}</b></div>
       </div>
       <div class="leaf" aria-hidden="true">
@@ -198,7 +198,8 @@
     btn.setAttribute("aria-label",
       st === "open" ? `${longDay(d)}: ${p.title}. ${a ? "Question answered." : "Question not answered yet."} Open full screen.`
       : st === "ready" ? `${longDay(d)} is ready. Open the door.`
-      : `${longDay(d)}, locked. Answer a Laws of UX question to open it early.`);
+      : quizOn ? `${longDay(d)}, locked. Answer a Laws of UX question to open it early.`
+      : `${longDay(d)}, locked until its date. Open it early.`);
   }
   const paintDoors = () => { for (let d = 1; d <= C.days; d++) paintDoor(d); };
 
@@ -220,53 +221,39 @@
     const st = stateOf(d);
     if (st === "open") return openTheater(d);
     if (st === "ready") { await openDoor(d); return openTheater(d); }
-    const answered = await askQuiz(d, "skip");
+    const answered = quizOn ? await askQuiz(d, "skip") : true;
     if (answered) { doorEl(d).scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); await openDoor(d); openTheater(d); }
   }
 
-  // ---------- trivia dialog ----------
-  const qd = $("#quiz"), qf = $("#quiz-form"), qOpts = $("#quiz-options"), qRes = $("#quiz-result"), qSubmit = $("#quiz-submit");
-  let qState = null;
-  function askQuiz(d, mode) {
-    const q = quiz[d];
-    qState = { d, mode, answered: false };
-    $("#quiz-pill").lastElementChild.textContent = `${dayLabel(d)} · ${q.law}`;
-    $("#quiz-title").textContent = mode === "skip" ? `Open ${longDay(d)} early` : `${longDay(d)}'s law`;
-    $("#quiz-why").textContent = mode === "skip"
-      ? `This door opens on its own ${weekday(d)} at 12:00am ${C.tzLabel}. Answer one question to open it now. Any answer counts toward the reward.`
-      : "Any answer counts toward your free year of Univia.";
-    $("#quiz-q").textContent = q.q;
-    $$(".opt", qOpts).forEach((o) => o.remove());
-    q.options.forEach((text, i) => {
-      const id = `opt-${d}-${i}`;
-      qOpts.insertAdjacentHTML("beforeend", `<label class="opt" for="${id}"><input type="radio" name="opt" id="${id}" value="${i}"><span>${text}</span></label>`);
-    });
-    qRes.hidden = true; qRes.className = "result";
-    qSubmit.textContent = "Submit answer";
-    qd.showModal();
-    if (animate) gsap.from(qf, { y: 24, opacity: 0, scale: .97, duration: .5, ease: "power3.out" });
-    return new Promise((resolve) => (qState.resolve = resolve));
+  // ---------- quiz on/off (per browser). Off: locked doors open early without a question ----------
+  let quizOn = B.store.get("quiz", true) !== false;
+  const quizToggle = $("#quiz-toggle");
+  function applyQuiz() {
+    document.documentElement.dataset.quiz = quizOn ? "on" : "off";
+    quizToggle.setAttribute("aria-checked", String(quizOn));
   }
-  qf.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const { d, mode } = qState, q = quiz[d];
-    if (qState.answered) { qd.close(); return; }
-    const picked = qf.querySelector("input[name=opt]:checked");
-    if (!picked) { qRes.hidden = false; qRes.className = "result"; qRes.innerHTML = "<b>Pick an answer first.</b><span>Any answer counts.</span>"; return; }
-    const choice = +picked.value, correct = choice === q.answer;
-    answers[d] = { choice, correct }; save();
-    qState.answered = true;
-    $$("input[name=opt]", qOpts).forEach((i) => (i.disabled = true));
-    $$(".opt", qOpts).forEach((o, i) => { if (i === q.answer) o.classList.add("right"); else if (i === choice) o.classList.add("wrong"); });
-    qRes.hidden = false; qRes.className = "result" + (correct ? " good" : "");
-    qRes.innerHTML = `<b>${correct ? "Correct." : "Not quite, but it counts."}</b><span>${answeredCount()} of 24 answered. <a href="${q.url}" target="_blank" rel="noopener">Read about ${q.law} ↗</a></span>`;
-    qSubmit.textContent = mode === "skip" ? `Open ${longDay(d)}` : "Done";
-    qSubmit.focus();
-    if (animate) gsap.from(qRes, { y: 8, opacity: 0, duration: .35, ease: "power2.out" });
-    paintProgress(); paintDoor(d); refreshSlide(d);
+  quizToggle.addEventListener("click", () => { quizOn = !quizOn; B.store.set("quiz", quizOn); applyQuiz(); paintDoors(); });
+  applyQuiz();
+
+  // ---------- trivia dialog (quiz.js) ----------
+  const qd = $("#quiz");
+  const quizDialog = window.AtlasQuiz.create({
+    root: qd, questions: quiz, gsap, animate,
+    copy: {
+      pill: (d, q) => `${dayLabel(d)} · ${q.law}`,
+      title: (d, mode) => (mode === "skip" ? `Open ${longDay(d)} early` : `${longDay(d)}'s law`),
+      hint: (d, mode) => mode === "skip"
+        ? `This door opens on its own ${weekday(d)} at 12:00am ${C.tzLabel}. Answer one question to open it now. Right or wrong, it counts toward the reward.`
+        : "Right or wrong, any answer counts toward your free year of Univia.",
+      done: (d, mode) => (mode === "skip" ? `Open ${longDay(d)}` : "Done"),
+    },
+    onAnswer: (d, result) => {
+      answers[d] = result; save();
+      paintProgress(); paintDoor(d); refreshSlide(d);
+      return answeredCount();
+    },
   });
-  $$("[data-close]", qd).forEach((b) => b.addEventListener("click", () => qd.close()));
-  qd.addEventListener("close", () => { if (qState?.resolve) { const r = qState.resolve; qState.resolve = null; r(qState.answered); } });
+  const askQuiz = (d, mode) => quizDialog.ask(d, mode);
 
   $("#next-q").addEventListener("click", () => {
     const d = Array.from({ length: C.days }, (_, i) => i + 1).find((x) => !answers[x]);
@@ -291,7 +278,7 @@
         <div><span class="k">${dayLabel(d)} · ${p.kind}${p.when ? " · " + p.when : ""}${p.client ? " · Client work" : ""}</span><h2>${p.title}</h2><p>${p.summary}</p>
           <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div></div>
         <div class="side">${visit}
-          <div class="inline-quiz${a ? " done" : ""}">${a
+          <div class="inline-quiz quiz-only${a ? " done" : ""}">${a
             ? `<p><b>${a.correct ? "You got" : "You answered"} ${q.law}.</b> <a href="${q.url}" target="_blank" rel="noopener" style="color:var(--amber)">Read more ↗</a></p>`
             : `<p>Today's law: <b>${q.law}</b>. Answer its question to count it toward your free year of Univia.</p><button class="btn btn-amber" type="button" data-ask="${d}">Answer the question</button>`}
           </div>

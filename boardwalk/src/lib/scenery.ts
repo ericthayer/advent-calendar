@@ -106,7 +106,9 @@ export function skyGlider(towers: readonly number[], onCaveman?: () => void): HT
     const cable = h('span', { class: `bw-glider__cable bw-glider__cable--${line}` });
     for (let k = 0; k < perLine; k += 1) {
       const color = CHAIR_COLORS[(k + (line === 'back' ? 2 : 0)) % CHAIR_COLORS.length] ?? '#F83800';
-      const chair = line === 'out' && k === 1 ? cavemanChair(onCaveman) : h('span', { class: 'bw-glider__chair' }, pixelSvg(GLIDER_CHAIR, { scale: 3, palette: { c: color } }));
+      /* Two cavemen ride: one heading out, one on his way back */
+      const caveman = (line === 'out' && k === 1) || (line === 'back' && k === Math.floor(perLine / 2));
+      const chair = caveman ? cavemanChair(onCaveman, line === 'back' ? '#F83800' : '#F8B800') : h('span', { class: 'bw-glider__chair' }, pixelSvg(GLIDER_CHAIR, { scale: 3, palette: { c: color } }));
       chair.style.setProperty('--p', (k / perLine).toFixed(4));
       cable.append(chair);
     }
@@ -115,13 +117,13 @@ export function skyGlider(towers: readonly number[], onCaveman?: () => void): HT
   return root;
 }
 
-/** The Sky Glider's most famous rider. Tapping him is an easter egg. */
-function cavemanChair(onTap?: () => void): HTMLElement {
+/** The Sky Glider's most famous riders. Tapping one is an easter egg. */
+function cavemanChair(onTap?: () => void, color = '#F8B800'): HTMLElement {
   const chair = h(
     'span',
     { class: 'bw-glider__chair bw-glider__chair--caveman' },
     h('span', { class: 'bw-caveman__bubble' }, 'OOGA!'),
-    pixelSvg(CAVEMAN_CHAIR, { scale: 3, palette: { c: '#F8B800' } }),
+    pixelSvg(CAVEMAN_CHAIR, { scale: 3, palette: { c: color } }),
   );
   if (onTap) {
     const hit = h('button', { type: 'button', class: 'bw-caveman__hit', tabindex: -1 });

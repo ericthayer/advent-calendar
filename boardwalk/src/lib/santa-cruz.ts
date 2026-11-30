@@ -2,6 +2,7 @@ import { config } from '../config.js';
 import { colonnade } from './colonnade.js';
 import { giantDipper, type Dipper } from './dipper.js';
 import { logRide, type LogRide } from './log-ride.js';
+import { pirateShip } from './pirate-ship.js';
 import { waveJammer } from './wave-jammer.js';
 import { emit, h } from './dom.js';
 import { listenForCodes, type EggDetail, type EggId } from './eggs.js';
@@ -25,6 +26,7 @@ export class SantaCruz {
   readonly dipper: Dipper;
   readonly logRide: LogRide = logRide();
   readonly waveJammer: HTMLElement = waveJammer();
+  readonly pirateShip: HTMLElement = pirateShip();
   readonly client: HTMLElement;
   /** Casino-style colonnade behind the client at the end of the boardwalk. */
   readonly colonnade: HTMLElement = colonnade();
@@ -41,6 +43,7 @@ export class SantaCruz {
     this.dipper.el.style.setProperty('--d0', String(config.santaCruz.dipperAt));
     this.logRide.el.style.setProperty('--d0', String(config.santaCruz.logRideAt));
     this.waveJammer.style.setProperty('--d0', String(config.santaCruz.waveJammerAt));
+    this.pirateShip.style.setProperty('--d0', String(config.santaCruz.pirateAt));
     this.client = h(
       'span',
       { class: 'bw-client', 'aria-hidden': 'true' },
@@ -85,10 +88,11 @@ export class SantaCruz {
   }
 
   #shout(): void {
-    const chair = this.#glider?.querySelector<HTMLElement>('.bw-glider__chair--caveman');
-    if (!chair) return;
-    chair.toggleAttribute('shout', true);
-    window.setTimeout(() => chair.toggleAttribute('shout', false), SHOUT_MS);
+    const chairs = this.#glider?.querySelectorAll<HTMLElement>('.bw-glider__chair--caveman') ?? [];
+    chairs.forEach((chair) => {
+      chair.toggleAttribute('shout', true);
+      window.setTimeout(() => chair.toggleAttribute('shout', false), SHOUT_MS);
+    });
   }
 
   #ride(): void {

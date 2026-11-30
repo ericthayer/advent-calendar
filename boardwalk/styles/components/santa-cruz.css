@@ -420,3 +420,82 @@
     rotate: 10deg;
   }
 }
+
+/* --- Pirate ship, straddling the last two booths from behind ------- */
+.bw-pirate {
+  position: absolute;
+  bottom: var(--deck-h);
+  left: calc(var(--start) + (var(--d0) + 0.5) * var(--spacing) + (131px - 300px) * var(--booth-scale, 1));
+  width: 600px;
+  height: 520px;
+  scale: var(--booth-scale, 1);
+  transform-origin: left bottom;
+  pointer-events: none;
+
+  & svg {
+    display: block;
+  }
+}
+
+/* Pivot sits on the apex, 8px down the frame */
+.bw-pirate__swing {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 600px;
+  transform-origin: 300px 0;
+  rotate: -18deg;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: bw-swing 2.8s ease-in-out infinite alternate;
+  }
+}
+
+.bw-pirate__arms {
+  position: absolute;
+  top: 0;
+  left: 170px;
+}
+
+/* The hull's gunwale (row 16, 96px down) meets the arm ends at 194px */
+.bw-pirate__hull {
+  position: absolute;
+  top: 98px;
+  left: 180px;
+}
+
+.bw-pirate__frame {
+  position: absolute;
+  inset: 0;
+}
+
+/* Two-line sign hung on the front of the frame, below the apex */
+.bw-pirate__sign {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  translate: -50% 0;
+  rotate: -8deg;
+  font: 400 28px/1 var(--font-display);
+  white-space: nowrap;
+  color: var(--c-red);
+  text-shadow:
+    2px 0 0 var(--c-white),
+    -2px 0 0 var(--c-white),
+    0 2px 0 var(--c-white),
+    0 -2px 0 var(--c-white),
+    4px 4px 0 var(--c-black);
+}
+
+@keyframes bw-swing {
+  from {
+    rotate: -34deg;
+  }
+  to {
+    rotate: 34deg;
+  }
+}

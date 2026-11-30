@@ -27,6 +27,8 @@ export const config = {
     waveJammerAt: 12,
     /** Sky Glider towers (Dec 16 to Dec 22). */
     gliderTowers: [15, 17, 19, 21],
+    /** Pirate ship straddles this booth and the next (Dec 23 and Dec 24). */
+    pirateAt: 22,
     /** Client stands this far past the last booth, in booth pitches. */
     clientOffset: 0.62,
     clientLine: 'YOU MADE IT!',

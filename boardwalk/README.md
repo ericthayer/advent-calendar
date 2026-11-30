@@ -32,7 +32,7 @@ Clear progress with `localStorage.removeItem('bw26:v1')`.
 | Santa Cruz sprites (caveman, client, sea lion, lighthouse, surfer) | `src/lib/sprites-santa-cruz.ts` |
 | Intro story lines | `src/components/bw-intro.ts` (`STORY`) |
 | Easter egg codes and toasts | `src/lib/eggs.ts` |
-| Ride positions (log ride, coaster, Wave Jammer, Sky Glider towers), client line | `src/config.ts` (`santaCruz`) |
+| Ride positions (log ride, coaster, Wave Jammer, Sky Glider towers, pirate ship), client line | `src/config.ts` (`santaCruz`) |
 
 To add screenshots, give a `story` part in `shared/projects.json` an `image: { "src": "./media/x.webp", "alt": "…" }`. Files in `public/` are copied over and precached.
 
@@ -46,7 +46,7 @@ bw-app        orchestrator: intro, arrival, Denver-midnight unlocks, booth flow,
 │  ├─ bw-booth ×24   door states, shutter animation, accessible labels
 │  ├─ Sky Glider     chairlift from Dec 16 (config.santaCruz.gliderTowers), caveman rider
 │  ├─ Santa Cruz     log ride (Dec 1), wooden coaster (Dec 8), Wave Jammer (Dec 13), big wave, colonnade and client past booth 24, egg codes (lib/santa-cruz.ts)
-│  ├─ Pirate Ship    swinging ship on the Dec 24 finale booth (lib/pirate-ship.ts)
+│  ├─ Pirate Ship    swinging ship straddling Dec 23 and Dec 24 (config.santaCruz.pirateAt, lib/pirate-ship.ts)
 │  ├─ NPCs           random trash, gulls, workers, strollers, one sea lion (lib/npcs.ts)
 │  └─ bw-player      sprite frames + trick rig (tap 1×/2×/3×: ollie, shove-it, kickflip)
 ├─ bw-trivia  <dialog>: gate mode (locked) or bonus mode (open)

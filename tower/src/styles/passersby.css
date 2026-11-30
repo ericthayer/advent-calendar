@@ -18,6 +18,11 @@
   overflow: visible;
 }
 
+/* A flock flying right to left faces that way. */
+.passerby--birds.passerby--leftward svg {
+  scale: -1 1;
+}
+
 .passerby__wing {
   transform-box: fill-box;
   transform-origin: 50% 100%;

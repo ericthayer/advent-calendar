@@ -4,11 +4,11 @@ Three advent calendar designs for December 2026, all showing the same 24 project
 
 | App | Folder | What it is |
 |---|---|---|
-| The Tower | [`tower/`](tower/) | A Tower of Babel, one storey per day. Web Components, TypeScript, Vite. |
+| The Tower | [`tower/`](tower/) | A Tower of Babel, one story per day. Web Components, TypeScript, Vite. |
 | Boardwalk ’26 | [`boardwalk/`](boardwalk/) | An 8-bit boardwalk side-scroller, one booth per day. Web Components, TypeScript, no bundler. |
 | Bento (Atlas) | [`bento/`](bento/) | Making Advent 2026: a calm Atlas-style bento wall of 24 doors. Vanilla HTML, CSS and JS, no build tools. |
 
-Doors open at midnight Mountain Standard Time (UTC−7), 1–24 December 2026.
+Doors open at midnight Mountain Standard Time (UTC−7), December 1–24, 2026.
 
 ## One set of projects
 
@@ -101,7 +101,7 @@ Each folder has a `netlify.toml` that sets the build command, `dist` as the publ
 
 - `archive/the-tower`: the Tower as it stood uncommitted in the main checkout, newer than the `advent-tower` branch.
 - `archive/boardwalk-26`: the `boardwalk-26` branch.
-- `archive/atlas-advent`: the Atlas page from `claude-dashboard/advent`, as of 29 November. Bento is built from this.
+- `archive/atlas-advent`: the Atlas page from `claude-dashboard/advent`, as of November 29. Bento is built from this.
 - `archive/tower-of-days-react`: the React Tower of Days with its Ledger page, from its scratch workspace. Not used by any app now; kept for reference.
 
 The Boardwalk projects that this list replaced are still in `archive/boardwalk-26/src/data/days.ts`.

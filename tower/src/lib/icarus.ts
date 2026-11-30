@@ -7,54 +7,15 @@
  * The stylesheet owns his resting states (hidden, aloft, gone once the sun is
  * up); this file draws him and animates between them.
  */
+import { icarusSvg } from './icarus-art';
 import { gsap, reducedMotion } from './motion';
 
 /** The storey he takes off from. */
 export const ICARUS_DAY = 11;
 const SEEN = 'advent-tower:icarus-seen';
-const INK = '#000';
-const LIT = '#f1f1ea';
-
-const n = (value: number) => value.toFixed(1);
-
-/** One wing, drawn as if on his left: a fan of feathers from the shoulder, and the wax that holds them. */
-function wing(): string {
-  const [sx, sy] = [44, 30];
-  const feathers = [
-    [148, 24],
-    [163, 32],
-    [178, 39],
-    [193, 42],
-    [208, 38],
-    [223, 30],
-  ].map(([deg, length]) => {
-    const angle = (deg! * Math.PI) / 180;
-    const [dx, dy] = [Math.cos(angle), Math.sin(angle)];
-    const [tx, ty] = [sx + dx * length!, sy + dy * length!];
-    const [mx, my] = [sx + dx * length! * 0.55, sy + dy * length! * 0.55];
-    const w = 3.6;
-    const shape = `M${n(sx)} ${n(sy)}Q${n(mx - dy * w)} ${n(my + dx * w)} ${n(tx)} ${n(ty)}Q${n(mx + dy * w)} ${n(my - dx * w)} ${n(sx)} ${n(sy)}z`;
-    return `<g class="icarus__feather"><path d="${shape}" fill="${LIT}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/><path d="M${n(sx)} ${n(sy)}L${n(tx)} ${n(ty)}" stroke="${INK}" stroke-width=".6"/></g>`;
-  });
-  const wax = `<ellipse class="icarus__wax" cx="${sx - 5}" cy="${sy - 4}" rx="6" ry="4.2" fill="${LIT}" stroke="${INK}" stroke-width="1"/>`;
-  return `<g class="icarus__wing">${feathers.reverse().join('')}${wax}</g>`;
-}
-
-/** The figure: a small engraved flyer with a wing either side, the right one a mirror of the left. */
+/** The figure in its hover frame, which the stylesheet moves; the frame around it is script's to move. */
 export function icarusHtml(): string {
-  const body =
-    `<path d="M48 46L45 62M52 46L55 61" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>` +
-    `<path d="M45.5 28Q50 25.5 54.5 28L56 46H44z" fill="${LIT}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>` +
-    `<path d="M45 38H55" stroke="${INK}" stroke-width=".8"/>` +
-    `<circle cx="50" cy="21.5" r="4.6" fill="${LIT}" stroke="${INK}" stroke-width="1.1"/>` +
-    `<path d="M45.6 20.4Q50 14.8 54.4 20.4" fill="${INK}"/>`;
-  const drips = [0, 1, 2].map((i) => `<circle class="icarus__drip" cx="${38 + i * 3}" cy="${28 + i}" r="1.4" fill="#ffd84a" stroke="${INK}" stroke-width=".5"/>`).join('');
-  return (
-    `<div class="icarus" aria-hidden="true"><div class="icarus__hover">` +
-    `<svg class="icarus__art" viewBox="0 0 100 70" overflow="visible">` +
-    `${wing()}<g transform="matrix(-1 0 0 1 100 0)">${wing()}</g>${drips}${body}` +
-    `</svg></div></div>`
-  );
+  return `<div class="icarus" aria-hidden="true"><div class="icarus__hover">${icarusSvg()}</div></div>`;
 }
 
 function seen(): boolean {
@@ -127,7 +88,7 @@ export function meltIcarus(tower: HTMLElement): gsap.core.Timeline {
   const timeline = gsap.timeline();
   const icarus = tower.querySelector<HTMLElement>('.icarus');
   if (!icarus || getComputedStyle(icarus).display === 'none') return timeline;
-  const feathers = [...icarus.querySelectorAll<SVGGElement>('.icarus__feather')];
+  const feathers = [...icarus.querySelectorAll<SVGGElement>('.icarus__wing > .icarus__feather')];
   const drips = icarus.querySelectorAll('.icarus__drip');
   const fall = window.innerHeight * 1.3;
   return timeline

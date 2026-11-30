@@ -23,8 +23,6 @@ interface Metrics {
 }
 
 const IDLE_MS = 160;
-/** How long after a wheel tick or held arrow key the skater still auto-ollies obstacles. */
-const ASSIST_MS = 350;
 
 /** The side-scrolling boardwalk: parallax scenery, booths, and the skater. */
 export class BwWorld extends HTMLElement {
@@ -42,8 +40,6 @@ export class BwWorld extends HTMLElement {
   #lastMove = 0;
   #raf = 0;
   #near = 0;
-  /** performance.now() until which wheel / arrow-key skating auto-hops obstacles. */
-  #assistUntil = 0;
   #tween: gsap.core.Tween | null = null;
   #quietFocus = false;
   #ro = new ResizeObserver(() => this.#layout());
@@ -83,7 +79,6 @@ export class BwWorld extends HTMLElement {
     }
     this.#track.addEventListener('keydown', (e) => this.#onKey(e));
     document.addEventListener('keydown', this.#onJumpKey);
-    document.addEventListener('keydown', this.#onSteerKey);
     this.#track.addEventListener('focusin', (e) => this.#onFocus(e));
     this.#ro.observe(this);
     sc.listen();
@@ -93,7 +88,6 @@ export class BwWorld extends HTMLElement {
     this.#ro.disconnect();
     this.#santaCruz.stop();
     document.removeEventListener('keydown', this.#onJumpKey);
-    document.removeEventListener('keydown', this.#onSteerKey);
   }
 
   booth(day: number): BwBooth {
@@ -228,7 +222,8 @@ export class BwWorld extends HTMLElement {
           spacing,
           boothW,
           scale,
-          auto: (this.#tween?.isActive() ?? false) || time < this.#assistUntil,
+          /* Moving and jumping at once is hard on every input, so obstacles are always auto-hopped. */
+          auto: true,
           airborne: this.player.airborne,
         });
       }
@@ -247,13 +242,7 @@ export class BwWorld extends HTMLElement {
     this.#santaCruz.atEnd(near === config.days);
   }
 
-  /** Skating by wheel or arrow keys leaves no hand free to ollie, so obstacles are hopped for you. */
-  #assist(): void {
-    this.#assistUntil = performance.now() + ASSIST_MS;
-  }
-
   #onWheel(e: WheelEvent): void {
-    if (!e.ctrlKey) this.#assist();
     if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
     e.preventDefault();
     this.#tween?.kill();
@@ -275,10 +264,6 @@ export class BwWorld extends HTMLElement {
     if ((e.target as Element | null)?.closest?.('input, textarea, select, [contenteditable]')) return;
     e.preventDefault();
     if (!e.repeat) this.player.tap();
-  };
-
-  #onSteerKey = (e: KeyboardEvent): void => {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') this.#assist();
   };
 
   #onFocus(e: FocusEvent): void {

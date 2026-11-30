@@ -26,7 +26,7 @@ export interface NpcContext {
   spacing: number;
   boothW: number;
   scale: number;
-  /** A scripted glide, the scroll wheel or a held arrow key is moving the skater: it auto-hops obstacles. */
+  /** The skater auto-hops obstacles (bw-world always sets this; false would make them bonk). */
   auto: boolean;
   airborne: boolean;
 }

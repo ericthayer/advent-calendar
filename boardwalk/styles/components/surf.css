@@ -1,8 +1,9 @@
 /* SURF easter egg round: a pixel canvas in a modal, scaled up crisp. */
 .bw-surf {
-  width: min(880px, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
-  padding: clamp(0.75rem, 2.5vw, 1.25rem);
+  width: min(1440px, calc(100vw - 16px));
+  max-width: none;
+  max-height: calc(100dvh - 16px);
+  padding: clamp(0.5rem, 1.5vw, 1rem);
   overflow: auto;
   text-align: center;
 
@@ -41,6 +42,9 @@
 
 .bw-surf__stage {
   position: relative;
+  /* As big as fits: full width, capped so HUD, help and buttons stay on screen */
+  width: min(100%, calc((100dvh - 15rem) * 240 / 136));
+  margin-inline: auto;
   border: 4px solid var(--c-black);
 }
 
@@ -72,7 +76,8 @@
 
 .bw-surf__help,
 .bw-surf__status {
-  margin: 0.75rem 0 0;
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
   font-family: var(--font-body);
   line-height: 1.5;
 }

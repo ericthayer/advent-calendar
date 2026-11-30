@@ -56,7 +56,6 @@ export class BwPlayer extends HTMLElement {
     button.addEventListener('click', () => this.tap());
 
     this.append(
-      h('span', { class: 'bw-player__tag', 'aria-hidden': 'true' }, config.player.tag),
       this.#callout,
       this.#body,
       h('span', { class: 'bw-player__shadow', 'aria-hidden': 'true' }),

@@ -204,6 +204,7 @@ dialog::backdrop { background: rgb(14 14 12 / .55); backdrop-filter: blur(6px); 
 .slide .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .slide .tags span { font-size: .75rem; padding: 4px 10px; border-radius: 999px; background: rgb(255 255 255 / .1); }
 .slide .side { display: grid; gap: 12px; justify-items: start; }
+.slide .visits { display: flex; flex-wrap: wrap; gap: 8px; }
 .slide .btn-ghost { color: #fff; }
 .inline-quiz { width: 100%; border-radius: 18px; padding: 14px 16px; background: rgb(255 255 255 / .07); display: grid; gap: 10px; }
 .inline-quiz p { font-size: var(--step--1); }

@@ -18,7 +18,8 @@ export type Work = {
   date: string;
   description: string;
   tags: string[];
-  link?: string;
+  /** Live URLs. Empty when the project has none. */
+  links: { href: string; text: string }[];
   /** Leave out to show generated stand-in artwork. */
   media?: Media;
   /** Id of this storey's question in trivia.ts. */
@@ -39,7 +40,11 @@ export const works: Work[] = projects.days.slice(0, config.days).map((shared, in
     date: entry.when,
     description: entry.summary,
     tags: [...entry.tags],
-    link: entry.link?.href,
+    links: entry.link
+      ? entry.extraLinks?.length
+        ? [entry.link, ...entry.extraLinks].map(({ href, label }) => ({ href, text: label }))
+        : [{ href: entry.link.href, text: `Visit ${entry.title}` }]
+      : [],
     media: hero ? { type: 'image', src: hero.src, alt: hero.alt } : undefined,
     questionId: questions[index]!.id,
   };

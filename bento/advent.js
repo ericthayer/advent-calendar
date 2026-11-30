@@ -269,7 +269,9 @@
   let list = [], idx = 0;
   function slideHTML(d) {
     const p = proj[d], q = quiz[d], a = answers[d];
-    const visit = p.href ? `<a class="btn btn-ghost" href="${p.href}" target="_blank" rel="noopener">Visit ${new URL(p.href).hostname}<span class="sr-only"> (opens in a new tab)</span> <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>` : "";
+    const visitLink = (href, text) => `<a class="btn btn-ghost" href="${href}" target="_blank" rel="noopener">${text}<span class="sr-only"> (opens in a new tab)</span> <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>`;
+    const visit = p.links ? `<div class="visits">${p.links.map((l) => visitLink(l.href, l.label)).join("")}</div>`
+      : p.href ? visitLink(p.href, `Visit ${new URL(p.href).hostname}`) : "";
     return `<article class="slide" data-day="${d}" aria-roledescription="slide" aria-label="${longDay(d)}: ${p.title}">
       <div class="frame">${shot(p, p.imageAlt || `Screenshot of ${p.title}`)}<span class="shine"></span></div>
       <div class="copy">

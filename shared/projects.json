@@ -605,7 +605,10 @@
         "Brand",
         "Identity"
       ],
-      "link": null,
+      "link": {
+        "href": "https://app-slack-water.netlify.app/",
+        "label": "Visit the Slack Water brand guide"
+      },
       "story": [
         {
           "heading": "High tide",
@@ -651,7 +654,7 @@
       ],
       "link": {
         "href": "https://app-slack-water.netlify.app/app/",
-        "label": "Visit app-slack-water.netlify.app"
+        "label": "Visit the Slack Water app"
       },
       "story": [
         {
@@ -699,7 +702,10 @@
         "Performance",
         "Releases"
       ],
-      "link": null,
+      "link": {
+        "href": "https://top-heavy-tees.netlify.app/",
+        "label": "Visit top-heavy-tees.netlify.app"
+      },
       "story": [
         {
           "heading": "Fresh off the press",
@@ -980,7 +986,16 @@
         "Design tokens",
         "Art direction"
       ],
-      "link": null,
+      "link": {
+        "href": "https://token-map.netlify.app/schematic-paper.html",
+        "label": "Visit Schematic Paper"
+      },
+      "extraLinks": [
+        {
+          "href": "https://token-map.netlify.app/signal-room.html",
+          "label": "Visit Signal Room"
+        }
+      ],
       "story": [
         {
           "heading": "The map",

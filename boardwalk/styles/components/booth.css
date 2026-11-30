@@ -278,11 +278,11 @@ bw-booth:not([open]) .bw-booth__roof {
 /* --- Ride: pirate ship behind the finale booth --------------------- */
 .bw-pirate {
   position: absolute;
-  bottom: 196px;
+  bottom: 0;
   left: 50%;
   z-index: -1;
-  width: 264px;
-  height: 290px;
+  width: 440px;
+  height: 500px;
   translate: -50% 0;
   pointer-events: none;
 
@@ -291,13 +291,13 @@ bw-booth:not([open]) .bw-booth__roof {
   }
 }
 
-/* Hull and arms pendulum from the frame's apex. */
+/* Pivot sits on the apex, 8px down the frame */
 .bw-pirate__swing {
   position: absolute;
-  top: 17px;
+  top: 8px;
   left: 0;
-  width: 264px;
-  transform-origin: 132px 0;
+  width: 440px;
+  transform-origin: 220px 0;
   rotate: -18deg;
 
   @media (prefers-reduced-motion: no-preference) {
@@ -306,13 +306,16 @@ bw-booth:not([open]) .bw-booth__roof {
 }
 
 .bw-pirate__arms {
-  height: 160px;
+  position: absolute;
+  top: 0;
+  left: 100px;
 }
 
+/* The hull's gunwale (row 16, 80px down) meets the arm ends at 184px */
 .bw-pirate__hull {
   position: absolute;
-  top: 92px;
-  left: 72px;
+  top: 104px;
+  left: 120px;
 }
 
 .bw-pirate__frame {
@@ -320,11 +323,18 @@ bw-booth:not([open]) .bw-booth__roof {
   inset: 0;
 }
 
+/* Two-line sign hung on the front of the frame, below the apex */
 .bw-pirate__sign {
   position: absolute;
   top: 40px;
-  left: 150px;
-  font: 400 12px/1 var(--font-display);
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  translate: -50% 0;
+  rotate: -8deg;
+  font: 400 22px/1 var(--font-display);
   white-space: nowrap;
   color: var(--c-red);
   text-shadow:
@@ -332,8 +342,7 @@ bw-booth:not([open]) .bw-booth__roof {
     -2px 0 0 var(--c-white),
     0 2px 0 var(--c-white),
     0 -2px 0 var(--c-white),
-    3px 3px 0 var(--c-black);
-  rotate: 14deg;
+    4px 4px 0 var(--c-black);
 }
 
 @keyframes bw-swing {

@@ -45,7 +45,7 @@ bw-app        orchestrator: intro, arrival, Denver-midnight unlocks, booth flow,
 ├─ bw-world   horizontal scroller, parallax scenery, keyboard nav, glide
 │  ├─ bw-booth ×24   door states, shutter animation, accessible labels
 │  ├─ Sky Glider     chairlift from Dec 16 (config.santaCruz.gliderTowers), caveman rider
-│  ├─ Santa Cruz     log ride (Dec 1), wooden coaster (Dec 8), Wave Jammer (Dec 13), big wave, colonnade and client past booth 24, egg codes (lib/santa-cruz.ts)
+│  ├─ Santa Cruz     log ride (Dec 1), Wave Jammer (Dec 6), wooden coaster (Dec 9), big wave, colonnade and client past booth 24, egg codes (lib/santa-cruz.ts)
 │  ├─ Pirate Ship    swinging ship straddling Dec 23 and Dec 24 (config.santaCruz.pirateAt, lib/pirate-ship.ts)
 │  ├─ NPCs           random trash, gulls, workers, strollers, one sea lion (lib/npcs.ts)
 │  └─ bw-player      sprite frames + trick rig (tap 1×/2×/3×: ollie, shove-it, kickflip)

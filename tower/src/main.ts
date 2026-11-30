@@ -136,10 +136,14 @@ function closeShowcase(): Promise<void> {
   return showcase.hide(door);
 }
 
-/** A sealed storey: ask its question (unless the quiz is off), and open the door once it is answered. */
-async function unseal(day: number): Promise<boolean> {
+/**
+ * A sealed storey: ask its question (unless the quiz is off), and open the door once it is answered.
+ * `watch` waits for the door to swing open; skip it when the showcase hides the tower.
+ */
+async function unseal(day: number, watch = true): Promise<boolean> {
   if (quizPref.on && !(await gate.ask(day))) return false;
   store.openEarly(day);
+  if (!watch) return true;
   // Never wait on the animation for long: a throttled tab can stretch it.
   await Promise.race([tower.opened(day), wait(1200)]);
   await wait(150);
@@ -165,6 +169,16 @@ showcase.addEventListener('showcase-change', (event) => {
   const { day } = (event as CustomEvent<{ day: number }>).detail;
   if (location.hash !== `#day-${day}`) history.replaceState(null, '', `#day-${day}`);
 });
+
+// Next or previous onto a sealed day: the same question a door asks, then on to that day.
+showcase.addEventListener('showcase-sealed', (event) =>
+  step(async () => {
+    const { day } = (event as CustomEvent<{ day: number }>).detail;
+    if (!(await unseal(day, false)) || (await celebrateIfDue()) || (await sunriseIfDue())) return;
+    showcase.goTo(day);
+    showcase.focusCurrent();
+  }),
+);
 
 showcase.addEventListener('showcase-dismiss', () => void closeShowcase());
 

@@ -23,13 +23,22 @@ babel-tower {
   mask-image: linear-gradient(transparent, #000 35%);
 }
 
-.ground::before {
-  content: '';
+/* Drawn already in perspective by lib/floor.ts, so it looks the same in every
+   paint, view-transition snapshots in Safari included. */
+.ground__floor {
   position: absolute;
-  inset: 0 -60% -220%;
-  background: repeating-conic-gradient(var(--ink) 0 25%, var(--paper-lit) 0 50%) 50% 0 / 96px 96px;
-  transform: perspective(380px) rotateX(64deg);
-  transform-origin: 50% 0;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  max-width: none;
+}
+
+.ground__paper {
+  fill: var(--paper-lit);
+}
+
+.ground__ink {
+  fill: var(--ink);
 }
 
 .ground {

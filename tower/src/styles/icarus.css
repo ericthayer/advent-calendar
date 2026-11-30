@@ -12,6 +12,14 @@
   pointer-events: none;
 }
 
+/* On phones, keep him clear of the progress counter at the top of the screen. */
+@media (max-width: 640px) {
+  .icarus {
+    top: 24%;
+    left: 56%;
+  }
+}
+
 babel-tower[data-icarus] .icarus {
   display: block;
 }

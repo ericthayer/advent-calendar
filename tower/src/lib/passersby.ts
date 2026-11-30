@@ -24,7 +24,7 @@ const PASSERSBY: Record<number, Passerby[]> = {
   ],
   13: [{ kind: 'balloon', style: 'top:-70%;--w:clamp(60px,7.5vw,96px)', seconds: 170, head: 0.2, leftward: true }],
   15: [{ kind: 'birds', style: 'top:-40%;--w:clamp(110px,13vw,170px);opacity:.8', seconds: 24, leftward: true }],
-  21: [{ kind: 'saucer', style: 'top:10%;--w:clamp(64px,8vw,104px)', seconds: 6 }],
+  21: [{ kind: 'saucer', style: 'top:10%;--w:clamp(64px,8vw,104px)', seconds: 13 }],
 };
 
 /** A gull as two curved strokes; the wing beat is a CSS animation on the inner path. */
@@ -94,8 +94,15 @@ export function animatePassersby(tower: HTMLElement): void {
       const done = () => ((busy = false), (last = performance.now()), gsap.set(el, { autoAlpha: 0 }));
       gsap.set(el, { autoAlpha: 1 });
       if (el.classList.contains('passerby--saucer')) {
-        // Low on the left, then up and away off the top right, speeding as it goes.
-        gsap.fromTo(el, { x: from, y: 0 }, { x: to, y: -window.innerHeight, duration: seconds, ease: 'power2.in', onComplete: done });
+        // A swooping curve: it drifts in low from the left, dips a little, then banks and climbs
+        // away off the top right. x and y run on different eases, which is what bends the path.
+        const rise = window.innerHeight;
+        gsap
+          .timeline({ onComplete: done })
+          .fromTo(el, { x: from }, { x: to, duration: seconds, ease: 'sine.inOut' }, 0)
+          .fromTo(el, { y: 0 }, { y: rise * 0.08, duration: seconds * 0.35, ease: 'sine.inOut' }, 0)
+          .to(el, { y: -rise, duration: seconds * 0.65, ease: 'power2.in' }, seconds * 0.35)
+          .fromTo(el, { rotation: 8 }, { rotation: -10, duration: seconds, ease: 'sine.inOut' }, 0);
         return;
       }
       // Birds and balloons cross left to right, or right to left when marked leftward; balloons from part way across.

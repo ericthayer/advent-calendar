@@ -1,7 +1,8 @@
 /**
  * An easter egg, all text. Type BABEL anywhere (or tap the title five
  * times) and the page loses its common tongue: every word on it scrambles
- * into the letters of other scripts, holds a moment, then settles back.
+ * into the letters of other scripts and its colors invert, holds a moment,
+ * then both settle back.
  */
 import { reducedMotion } from './motion';
 
@@ -28,6 +29,18 @@ function textNodes(root: Element): Array<{ node: Text; text: string }> {
 
 let running = false;
 
+/** Morphs the page into its negative while the words are lost, then back to its own palette. */
+function invert(out: number, hold: number, back: number): void {
+  const page = document.documentElement;
+  page.style.setProperty('--babel-fade', `${out}ms`);
+  page.classList.add('is-babel');
+  window.setTimeout(() => {
+    page.style.setProperty('--babel-fade', `${back}ms`);
+    page.classList.remove('is-babel');
+  }, out + hold);
+  window.setTimeout(() => page.style.removeProperty('--babel-fade'), out + hold + back);
+}
+
 /** Scrambles the page's words, holds, and brings them back a letter at a time. */
 export function confound(root: Element, announce: (message: string) => void): void {
   if (running) return;
@@ -41,6 +54,7 @@ export function confound(root: Element, announce: (message: string) => void): vo
     running = false;
   };
   if (reducedMotion()) {
+    // No inversion here: a full-page luminance flip with no fade is too harsh.
     runs.forEach(({ node }, i) => (node.nodeValue = garbled[i]!));
     setTimeout(restore, 2600);
     return;
@@ -48,6 +62,7 @@ export function confound(root: Element, announce: (message: string) => void): vo
 
   // Out over 0.7s, hold for 2.2s, back over 1.4s: each letter flips once on the way out and once on the way back.
   const [out, hold, back] = [700, 2200, 1400];
+  invert(out, hold, back);
   const order = runs.map(({ text }) => [...text].map(() => Math.random()));
   const start = performance.now();
   const frame = (now: number) => {

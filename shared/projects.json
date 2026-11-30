@@ -64,11 +64,11 @@
           },
           {
             "src": "shots/day-01-2.webp",
-            "alt": "Univia: the univia.help home page, scrolled one screen down"
+            "alt": "Univia: the univia.help home page in dark mode"
           },
           {
             "src": "shots/day-01-3.webp",
-            "alt": "Univia: the Site Audit view on univia.help"
+            "alt": "Univia: the Run accessibility audit view on univia.help"
           }
         ]
       },
@@ -780,7 +780,11 @@
           },
           {
             "src": "shots/day-14-2.webp",
-            "alt": "Slack Water: the Next 30 days page on app-slack-water.netlify.app"
+            "alt": "Slack Water: the brand guide"
+          },
+          {
+            "src": "shots/day-14-3.webp",
+            "alt": "Slack Water: the app-slack-water.netlify.app home page in dark mode"
           }
         ]
       },
@@ -989,11 +993,11 @@
           },
           {
             "src": "shots/day-17-2.webp",
-            "alt": "Frame Keeper: the Leaders view on frame-keeper.netlify.app"
+            "alt": "Frame Keeper: the frame-keeper.netlify.app home page in dark mode"
           },
           {
             "src": "shots/day-17-3.webp",
-            "alt": "Frame Keeper: the History view on frame-keeper.netlify.app"
+            "alt": "Frame Keeper: the Leaders view on frame-keeper.netlify.app"
           }
         ]
       },
@@ -1227,11 +1231,11 @@
           },
           {
             "src": "shots/day-21-2.webp",
-            "alt": "Token Map: the Output view on token-map.netlify.app"
+            "alt": "Token Map: the Signal Room"
           },
           {
             "src": "shots/day-21-3.webp",
-            "alt": "Token Map: the DTCG JSON view on token-map.netlify.app"
+            "alt": "Token Map: the Help and keyboard shortcuts panel open on token-map.netlify.app"
           }
         ]
       },

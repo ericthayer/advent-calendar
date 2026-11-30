@@ -5,6 +5,10 @@ babel-tower {
   align-items: center;
   padding-inline: 4vw;
   isolation: isolate;
+  /* Clouds hang past the edges by design. Clip them here: overflow that reaches
+     the page widens the phone's layout viewport and pushes fixed UI, like the
+     progress counter, off screen. */
+  overflow-x: clip;
 }
 
 /* --- The floor the tower stands on ---------------------------------------- */
@@ -95,11 +99,12 @@ babel-tower {
   position: absolute;
   bottom: 0;
   left: 9%;
-  /* Square, like the artwork tile, so the steps keep their proportions. */
-  height: 83%;
-  width: auto;
+  /* Square, like the artwork tile, so the steps keep their proportions.
+     Width drives the size and height follows: a fixed height with a max-width
+     cap broke the ratio and squashed the steps wherever the cap applied. */
+  width: min(calc(var(--storey-height) * 0.83), 14%);
+  height: auto;
   aspect-ratio: 1;
-  max-width: 14%;
   background: var(--art-flight) no-repeat 50% 100% / 100% 100%;
 }
 

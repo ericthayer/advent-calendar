@@ -22,6 +22,12 @@ export type Work = {
   links: { href: string; text: string }[];
   /** Leave out to show generated stand-in artwork. */
   media?: Media;
+  /**
+   * Up to three slides for the detail slideshow, from
+   * apps.tower.media.gallery. Missing slides show generated artwork;
+   * slide 1 falls back to `media`.
+   */
+  gallery: Media[];
   /** Id of this storey's question in trivia.ts. */
   questionId: string;
 };
@@ -46,6 +52,7 @@ export const works: Work[] = projects.days.slice(0, config.days).map((shared, in
         : [{ href: entry.link.href, text: `Visit ${entry.title}` }]
       : [],
     media: hero ? { type: 'image', src: hero.src, alt: hero.alt } : undefined,
+    gallery: (entry.media?.gallery ?? []).slice(0, 3).map((image) => ({ type: 'image', src: image.src, alt: image.alt })),
     questionId: questions[index]!.id,
   };
 });

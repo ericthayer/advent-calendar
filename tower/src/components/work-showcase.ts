@@ -4,7 +4,7 @@ import { type Work, works } from '../data/works';
 import { now } from '../lib/clock';
 import { reducedMotion } from '../lib/motion';
 import { morph } from '../lib/morph';
-import { placeholderArt } from '../lib/placeholder';
+import { reelHtml } from './work-reel';
 
 /**
  * The work, fullscreen. One storey fills the screen with its neighbours
@@ -180,7 +180,7 @@ export class WorkShowcase extends HTMLElement {
       // Neighbours are visible but out of reach of Tab and screen readers.
       slide.querySelector<HTMLElement>('.slide__info')!.inert = !active;
       slide.querySelector<HTMLElement>('.slide__hero')!.setAttribute('aria-hidden', String(!active));
-      const video = slide.querySelector('video');
+      const video = slide.querySelector<HTMLVideoElement>('.reel__frame[data-active] video');
       if (video) active && !reducedMotion() ? void video.play().catch(() => undefined) : video.pause();
     }
     this.querySelector('.show__count')!.textContent = `Day ${day} of ${config.days}`;
@@ -212,14 +212,8 @@ function visitLinkHtml(link: Work['links'][number], index: number): string {
 }
 
 function slideHtml(work: Work): string {
-  const { media } = work;
-  const hero =
-    media?.type === 'video'
-      ? `<video src="${escapeHtml(media.src)}" ${media.poster ? `poster="${escapeHtml(media.poster)}"` : ''} muted loop playsinline controls preload="none" aria-label="${escapeHtml(media.alt)}"></video>`
-      : `<img src="${media ? escapeHtml(media.src) : placeholderArt(work.day)}" alt="${media ? escapeHtml(media.alt) : ''}" decoding="async" />`;
   return `
     <article class="slide" data-day="${work.day}" aria-labelledby="slide-${work.day}-title">
-      <div class="slide__hero">${hero}</div>
       <div class="slide__info">
         <p class="slide__meta"><span class="slide__day">${work.day}</span> ${escapeHtml(work.role)}, ${escapeHtml(work.date)}</p>
         <h2 class="slide__title" id="slide-${work.day}-title" tabindex="-1">${escapeHtml(work.title)}</h2>
@@ -227,6 +221,8 @@ function slideHtml(work: Work): string {
         <ul class="slide__tags" aria-label="Tags">${work.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join('')}</ul>
         <div class="slide__actions"></div>
       </div>
+      <!-- After the words in the DOM so Tab reaches the title and actions first; the grid still draws the picture underneath. -->
+      <div class="slide__hero">${reelHtml(work)}</div>
     </article>`;
 }
 

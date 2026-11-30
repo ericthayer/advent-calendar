@@ -86,21 +86,40 @@ babel-tower {
   pointer-events: none;
 }
 
-/* The space the flight of stairs takes, for whoever is climbing it. The
-   fractions match FLIGHT and CORNICE in lib/storey.ts. */
+/* The foot of the flight, seen through the stair doorway, for whoever is
+   climbing it. lib/storey.ts sizes the doorway; babel-tower copies its box
+   into these properties when it draws. */
 .storey__flight {
   position: absolute;
-  bottom: 0;
-  left: 66%;
-  width: 19.5%;
-  height: 83%;
+  bottom: var(--flight-bottom, 5%);
+  left: var(--flight-left, 68%);
+  width: var(--flight-width, 14%);
+  height: var(--flight-height, 40%);
   pointer-events: none;
 }
 
 /* Every other storey has its stairs on the left, climbing the other way. */
 .storey:nth-child(even) .storey__flight {
-  left: 14.5%;
   transform: scaleX(-1);
+}
+
+/* The stair doorway is also a button: each storey's stairs switch the page
+   to that storey's color palette (lib/palette.ts). Invisible until focused. */
+.storey__stairs {
+  position: absolute;
+  bottom: var(--stairs-bottom, 5%);
+  left: var(--stairs-left, 68%);
+  width: max(24px, var(--stairs-width, 14%));
+  height: max(24px, var(--stairs-height, 60%));
+  padding: 0;
+  border: 0;
+  border-radius: 999px 999px 0 0;
+  background: none;
+  cursor: pointer;
+}
+.storey__stairs:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
 /* --- Doors ---------------------------------------------------------------- */
@@ -123,6 +142,10 @@ babel-tower {
     0 0 0 var(--frame) var(--paper-lit),
     0 0 0 calc(var(--frame) + 1.5px) var(--ink);
   overflow: hidden;
+  /* The frame is a box-shadow, which would also run along the floor and over the
+     cornice blocks of the storey below. Clip it off at the floor line so the jambs
+     stand on the floor, like a doorway cut in the wall. */
+  clip-path: inset(-100vmax -100vmax 0 -100vmax);
   perspective: 420px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -249,6 +272,21 @@ babel-tower {
   background: var(--art-cloud) no-repeat 50% / contain;
   translate: var(--dx, 0) 0;
   pointer-events: none;
+}
+
+/* Some clouds are mirrored so the one drawing doesn't read as a stamp. The
+   mirror lives on a pseudo-element: GSAP owns the cloud's own transform for
+   drift and the summit parting, and a flipped parent would reverse those. */
+.cloud--flip {
+  background: none;
+}
+
+.cloud--flip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--art-cloud) no-repeat 50% / contain;
+  scale: -1 1;
 }
 
 .sky .cloud--behind {

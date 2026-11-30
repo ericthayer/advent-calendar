@@ -28,6 +28,19 @@ const tiles: Record<string, string> = {
       `<path d="M40 74h120M62 81h84M88 87h40M52 58h30M104 52h44M150 60h26" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>` +
       `</g>`,
   ),
+
+  // A corner flourish, drawn for the top left: an arm along each edge ending in a curl, a scroll
+  // tucked into the corner and a leaf pointing out of it. The vertical arm is the horizontal one
+  // mirrored across the diagonal; the stylesheet mirrors the whole piece for the other corners.
+  corner: tile(
+    120,
+    120,
+    `<defs><path id="arm" d="M104 9c5 0 8 3 8 7 0 3-2 5-5 5-2.5 0-4-1.7-4-3.6 0-1.6 1.2-2.6 2.6-2.6M104 9H32c-6 0-10 4-10 9 0 4 3 6 6 6 2.6 0 4.2-1.8 4.2-3.8 0-1.7-1.3-2.9-2.9-2.9" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></defs>` +
+      `<use href="#arm"/><use href="#arm" transform="matrix(0 1 1 0 0 0)"/>` +
+      `<path d="M4 4c7 .5 11 4.5 11.5 11.5C8.5 15 4.5 11 4 4z" fill="${LIT}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>` +
+      `<path d="M7 7l6 6" stroke="${INK}" stroke-width="1" stroke-linecap="round"/>` +
+      `<circle cx="40" cy="40" r="1.8" fill="${INK}"/>`,
+  ),
 };
 
 /** Publishes the tiles to CSS as --art-hatch, --art-arch and so on. */

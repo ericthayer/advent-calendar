@@ -4,10 +4,11 @@ import { workFor } from '../data/works';
 import { isUnlocked, nextUnlock, now } from '../lib/clock';
 import { floorSvg } from '../lib/floor';
 import { animateSky, openDoor } from '../lib/motion';
+import { animatePassersby, passersbyHtml } from '../lib/passersby';
 import { peopleFor, peopleSprite, personHtml } from '../lib/people';
 import { placeholderArt } from '../lib/placeholder';
 import { sunSvg } from '../lib/sun';
-import { storeyArt, storeyDefs } from '../lib/storey';
+import { stairway, storeyArt, storeyDefs } from '../lib/storey';
 import { playSunrise, setSunlit, type Sunrise } from '../lib/sunrise';
 import type { Status } from '../lib/store';
 
@@ -30,6 +31,7 @@ export class BabelTower extends HTMLElement {
     this.innerHTML = this.#template();
     this.#refresh(false);
     animateSky(this);
+    animatePassersby(this);
     // The storeys are drawn at their real size, so they are redrawn when it changes.
     new ResizeObserver(() => this.#draw()).observe(this.querySelector('.tower')!);
     this.#draw();
@@ -70,7 +72,21 @@ export class BabelTower extends HTMLElement {
       const [width, height] = sizes[index]!;
       const art = storey.querySelector<SVGElement>('.storey__art')!;
       art.setAttribute('viewBox', `0 0 ${width} ${height}`);
-      art.innerHTML = storeyArt(width, height, doorWidth, index % 2 === 1);
+      const left = index % 2 === 1;
+      art.innerHTML = storeyArt(width, height, doorWidth, left);
+      // Climbers stand on the steps drawn in the stair doorway.
+      const stairs = stairway(width, height, left);
+      const flight = storey.querySelector<HTMLElement>('.storey__flight')!.style;
+      flight.setProperty('--flight-left', `${(stairs.centre - stairs.half).toFixed(1)}px`);
+      flight.setProperty('--flight-width', `${(2 * stairs.half).toFixed(1)}px`);
+      flight.setProperty('--flight-bottom', `${stairs.base.toFixed(1)}px`);
+      flight.setProperty('--flight-height', `${(6 * stairs.rise).toFixed(1)}px`);
+      // The whole doorway, foot to crown, is the button that changes the colors.
+      const doorway = storey.querySelector<HTMLElement>('.storey__stairs')!.style;
+      doorway.setProperty('--stairs-left', `${(stairs.centre - stairs.half).toFixed(1)}px`);
+      doorway.setProperty('--stairs-width', `${(2 * stairs.half).toFixed(1)}px`);
+      doorway.setProperty('--stairs-bottom', `${stairs.base.toFixed(1)}px`);
+      doorway.setProperty('--stairs-height', `${(stairs.spring + stairs.half).toFixed(1)}px`);
     });
   }
 
@@ -158,6 +174,8 @@ export class BabelTower extends HTMLElement {
         <li class="storey" data-status="sealed" style="--i:${(index / (config.days - 1)).toFixed(4)}">
           <svg class="storey__art" aria-hidden="true" focusable="false"></svg>
           <span class="storey__flight" aria-hidden="true">${people.filter((p) => p.step !== undefined).map(personHtml).join('')}</span>
+          <button class="storey__stairs" type="button" data-day="${day}" aria-pressed="false"></button>
+          ${passersbyHtml(day)}
           <span class="storey__people" aria-hidden="true">${people.filter((p) => p.step === undefined).map(personHtml).join('')}</span>
           <button class="door" type="button" data-day="${day}">
             <span class="door__inside"><img class="door__art" src="${escapeHtml(art)}" alt="" decoding="async" /></span>
@@ -172,19 +190,19 @@ export class BabelTower extends HTMLElement {
     const cloud = (style: string, extra = '') => `<span class="cloud ${extra}" style="${style}"></span>`;
     const sky = [
       cloud('top:8%;left:-4%;--s:1.5'),
-      cloud('top:19%;right:-6%;--s:1.1', 'cloud--behind'),
+      cloud('top:19%;right:-6%;--s:1.1', 'cloud--behind cloud--flip'),
       cloud('top:33%;left:4%;--s:.8', 'cloud--behind'),
-      cloud('top:47%;right:2%;--s:1.3'),
-      cloud('top:61%;left:-8%;--s:1.2', 'cloud--behind'),
+      cloud('top:47%;right:2%;--s:1.3', 'cloud--flip'),
+      cloud('top:61%;left:-8%;--s:1.2', 'cloud--behind cloud--flip'),
       cloud('top:76%;right:-3%;--s:.9'),
     ].join('');
 
     const cover = [
       cloud('bottom:-3%;left:50%;--s:2.4;--dx:-50%'),
-      cloud('bottom:6%;left:50%;--s:2.6;--dx:-66%'),
+      cloud('bottom:6%;left:50%;--s:2.6;--dx:-66%', 'cloud--flip'),
       cloud('bottom:22%;left:50%;--s:2.2;--dx:-30%'),
-      cloud('bottom:38%;left:50%;--s:2;--dx:-70%'),
-      cloud('bottom:12%;left:50%;--s:1.9;--dx:-10%'),
+      cloud('bottom:38%;left:50%;--s:2;--dx:-70%', 'cloud--flip'),
+      cloud('bottom:12%;left:50%;--s:1.9;--dx:-10%', 'cloud--flip'),
       cloud('bottom:52%;left:50%;--s:1.6;--dx:-44%'),
     ].join('');
 
@@ -195,7 +213,7 @@ export class BabelTower extends HTMLElement {
         <div class="summit__plinth" aria-hidden="true"></div>
         <div class="summit__sun" aria-hidden="true">${sunSvg()}</div>
         ${cover}
-        <button class="button sunrise-replay" type="button" hidden>Watch the sun rise again</button>
+        <button class="button sunrise-replay" type="button" hidden>Watch the sun shine again</button>
       </div>
       <div class="tower-rays" aria-hidden="true"></div>
       ${peopleSprite()}${storeyDefs()}

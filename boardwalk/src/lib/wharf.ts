@@ -4,8 +4,8 @@ import { pixelSvg } from './pixel.js';
 
 /**
  * The Santa Cruz wharf, seen from the end of the boardwalk looking out to
- * sea: a long timber pier on rows of pilings, railings, lamp posts and the
- * restaurant and bait-shop sheds along it. It bleeds off the right edge.
+ * sea: a long timber pier on pilings, a rail, a few lamp posts and a handful
+ * of sheds, kept simple so it stays in the background. It bleeds off the right edge.
  * Across the bay on the left, a faint Capitola shoreline with its colourful
  * houses. Original pixel art at 3px a cell.
  */
@@ -14,51 +14,36 @@ const H = 26;
 /** Water line, in cells up from the bottom of the art. */
 const WATER = 7;
 
-/** [x, width, height, wall, roof] of the sheds along the wharf. */
+/** [x, width, height, wall, roof] of the few sheds along the wharf. */
 const SHEDS: readonly (readonly [number, number, number, string, string])[] = [
-  [18, 20, 7, 'w', 'r'],
-  [44, 12, 5, 'l', 'n'],
-  [70, 26, 8, 'w', 'b'],
-  [104, 14, 6, 'y', 'h'],
-  [128, 22, 7, 'w', 'r'],
-  [160, 16, 6, 'l', 'e'],
-  [190, 28, 8, 'w', 'n'],
-  [228, 14, 5, 'p', 'h'],
+  [30, 26, 8, 'w', 'r'],
+  [100, 30, 8, 'w', 'b'],
+  [180, 22, 7, 'l', 'n'],
 ];
 
 function wharfArt(width: number): string[] {
   const g = grid(width, H);
   const deck = WATER + 3;
-  /* Pilings: a near and a far row, so it reads as a wide pier */
-  for (let x = 1; x < width; x += 4) {
-    g.rect(x, 0, x, deck - 1, 'h');
-    if (x + 2 < width) g.rect(x + 2, 2, x + 2, deck - 1, 'x');
-  }
-  for (let x = 0; x < width; x += 8) g.set(x, deck - 2, 'h');
+  /* One row of pilings, spaced wide so the pier stays calm */
+  for (let x = 2; x < width; x += 8) g.rect(x, 0, x, deck - 1, 'h');
   /* Deck and its fascia */
   g.rect(0, deck, width - 1, deck, 'h');
   g.rect(0, deck + 1, width - 1, deck + 1, 'x');
-  /* Sheds */
+  /* Sheds: plain walls, one door, a simple roof */
   for (const [x0, w, ht, wall, roof] of SHEDS) {
     if (x0 + w >= width) continue;
     const base = deck + 2;
     g.rect(x0, base, x0 + w, base + ht - 1, wall);
-    for (let wx = x0 + 2; wx < x0 + w - 1; wx += 4) g.rect(wx, base + 2, wx + 1, base + 3, 'b');
     g.rect(x0 + Math.floor(w / 2) - 1, base, x0 + Math.floor(w / 2), base + 2, 'k');
-    for (let i = 0; i <= 2; i += 1) g.rect(x0 - 1 + i, base + ht + i, x0 + w + 1 - i, base + ht + i, roof);
-    g.rect(x0, base, x0, base + ht - 1, 'k');
-    g.rect(x0 + w, base, x0 + w, base + ht - 1, 'k');
+    for (let i = 0; i <= 1; i += 1) g.rect(x0 - 1 + i, base + ht + i, x0 + w + 1 - i, base + ht + i, roof);
   }
-  /* Railing and lamp posts */
+  /* A single rail line and a few lamp posts */
   const rail = deck + 2;
-  for (let x = 0; x < width; x += 3) g.set(x, rail, 'h');
   g.rect(0, rail + 1, width - 1, rail + 1, 'x');
-  for (let x = 10; x < width; x += 26) {
+  for (let x = 70; x < width; x += 80) {
     g.rect(x, rail + 1, x, rail + 6, 'k');
-    g.rect(x - 1, rail + 7, x + 1, rail + 7, 'y');
+    g.set(x, rail + 7, 'y');
   }
-  /* A sea lion or two lounging on the lower crossbeams */
-  for (const x of [36, 150]) if (x + 4 < width) g.rect(x, deck - 2, x + 4, deck - 1, 'g');
   return g.rows();
 }
 

@@ -117,14 +117,11 @@ bw-app[data-sky='night'] {
 }
 
 /* Santa Cruz wharf (end of the boardwalk only): deck sits on the horizon,
-   pilings in the water, bleeding off the right edge. Soft and hazy so it
-   reads as distance and leaves the colonnade in charge. */
+   pilings in the water, bleeding off the right edge. */
 .bw-scenery__wharf {
   position: absolute;
   top: calc(var(--horizon) - var(--wharf-h) + var(--wharf-water) + 6px);
   left: var(--x);
-  opacity: 0.6;
-  filter: blur(1.5px) saturate(0.6);
 
   & svg {
     display: block;

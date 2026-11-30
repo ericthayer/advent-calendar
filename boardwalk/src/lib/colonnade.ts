@@ -69,9 +69,8 @@ function build(): string[] {
   return rows.map((r) => r.join(''));
 }
 
-export function colonnade(cell = 5): HTMLElement {
+export function colonnade(cell = 4): HTMLElement {
   const el = h('span', { class: 'bw-colonnade', 'aria-hidden': 'true' }, pixelSvg(build(), { scale: cell, palette: COLORS }));
   el.style.setProperty('--colonnade-cells', String(W));
-  el.style.setProperty('--colonnade-cell', `${cell}px`);
   return el;
 }

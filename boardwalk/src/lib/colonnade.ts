@@ -7,7 +7,7 @@ import { pixelSvg } from './pixel.js';
  * cream two-storey arcade with teal trim, a red band and warm-lit arches.
  * Original pixel art drawn on a grid.
  */
-const W = 156;
+const W = 200;
 const H = 84;
 const TOWER = 34;
 const ARCH = 12;
@@ -70,5 +70,7 @@ function build(): string[] {
 }
 
 export function colonnade(cell = 4): HTMLElement {
-  return h('span', { class: 'bw-colonnade', 'aria-hidden': 'true' }, pixelSvg(build(), { scale: cell, palette: COLORS }));
+  const el = h('span', { class: 'bw-colonnade', 'aria-hidden': 'true' }, pixelSvg(build(), { scale: cell, palette: COLORS }));
+  el.style.setProperty('--colonnade-cells', String(W));
+  return el;
 }

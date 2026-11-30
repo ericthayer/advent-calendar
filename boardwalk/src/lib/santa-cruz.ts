@@ -42,7 +42,6 @@ export class SantaCruz {
       h('span', { class: 'bw-client__tag' }, 'CLIENT'),
     );
     this.client.style.setProperty('--o', String(config.days - 1 + config.santaCruz.clientOffset));
-    this.colonnade.style.setProperty('--o', String(config.days - 1));
   }
 
   glider(towers: readonly number[]): HTMLElement | null {

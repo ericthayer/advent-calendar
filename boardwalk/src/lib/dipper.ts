@@ -111,22 +111,7 @@ export function giantDipper(cell = 4, onSign?: () => void): Dipper {
   train.style.setProperty('--crest', `${(crest * 100).toFixed(2)}%`);
 
   if (onSign) {
-    /* Arched marquee: crown plate, chaser-bulb frame, sunburst board. */
-    const sign = h(
-      'button',
-      { type: 'button', class: 'bw-dipper__sign bw-marquee', tabindex: -1 },
-      h('span', { class: 'bw-marquee__crown' }, 'SANTA CRUZ'),
-      h(
-        'span',
-        { class: 'bw-marquee__frame' },
-        h(
-          'span',
-          { class: 'bw-marquee__board' },
-          h('span', { class: 'bw-marquee__giant' }, 'GIANT'),
-          h('span', { class: 'bw-marquee__dipper' }, 'DIPPER'),
-        ),
-      ),
-    );
+    const sign = h('button', { type: 'button', class: 'bw-dipper__sign', tabindex: -1 }, 'GIANT DIPPER');
     sign.addEventListener('click', onSign);
     el.append(sign);
   }

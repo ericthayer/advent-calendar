@@ -188,6 +188,7 @@ export class BwWorld extends HTMLElement {
     this.style.setProperty('--spacing', `${spacing}px`);
     this.style.setProperty('--start', `${start}px`);
     this.#track.style.width = `${trackW}px`;
+    this.style.setProperty('--track-w', `${trackW}px`);
 
     const layers: Layer[] = buildScenery(trackW, width);
     this.#scenery.replaceChildren(...layers.map((l) => l.el));

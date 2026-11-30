@@ -69,110 +69,44 @@
 
 .bw-dipper__sign {
   position: absolute;
-  /* In the gap between Dec 2 and Dec 3, clear of the ENTER bubbles. */
-  bottom: 372px;
-  left: 262px;
+  bottom: 330px;
+  left: var(--crest-x);
+  padding: 5px 7px;
+  font: 400 9px/1 var(--font-display);
+  white-space: nowrap;
+  color: var(--c-white);
+  background: var(--c-red);
+  border: 3px solid var(--c-black);
+  box-shadow: 0 0 0 3px var(--c-white);
   translate: -50% 0;
   cursor: pointer;
   pointer-events: auto;
-}
 
-/* --- Giant Dipper marquee: arched sunburst board, chaser bulbs ------ */
-.bw-marquee {
-  --marquee-shape: polygon(0 50%, 4% 30%, 9% 16%, 16% 8%, 26% 3%, 40% 0, 60% 0, 74% 3%, 84% 8%, 91% 16%, 96% 30%, 100% 50%, 96% 70%, 91% 84%, 84% 92%, 74% 97%, 60% 100%, 40% 100%, 26% 97%, 16% 92%, 9% 84%, 4% 70%);
-
-  display: grid;
-  justify-items: center;
-  padding: 0;
-  font: inherit;
-  background: none;
-  border: 0;
-  /* Pixel outline around the clipped shapes */
-  filter: drop-shadow(3px 0 0 var(--c-black)) drop-shadow(-3px 0 0 var(--c-black)) drop-shadow(0 3px 0 var(--c-black))
-    drop-shadow(0 -3px 0 var(--c-black));
-
-  &:hover .bw-marquee__board,
-  &:focus-visible .bw-marquee__board {
-    filter: brightness(1.15);
-  }
-}
-
-.bw-marquee__crown {
-  position: relative;
-  z-index: 1;
-  margin-bottom: -6px;
-  padding: 5px 14px 7px;
-  font: 400 8px/1 var(--font-display);
-  letter-spacing: 0.06em;
-  color: var(--c-red);
-  background: var(--c-yellow);
-  clip-path: polygon(0 100%, 6% 30%, 14% 0, 86% 0, 94% 30%, 100% 100%);
-}
-
-.bw-marquee__frame {
-  display: grid;
-  width: 236px;
-  height: 92px;
-  padding: 7px;
-  /* Gold frame studded with bulbs */
-  background:
-    radial-gradient(circle, var(--c-white) 0 2px, transparent 2.5px) 0 0 / 9px 9px,
-    var(--c-yellow);
-  clip-path: var(--marquee-shape);
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: bw-chase 0.6s steps(2) infinite;
-  }
-}
-
-.bw-marquee__board {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 5px;
-  background: repeating-conic-gradient(from -90deg at 50% 120%, var(--c-red) 0 7deg, #f87858 7deg 14deg);
-  clip-path: var(--marquee-shape);
-}
-
-.bw-marquee__giant,
-.bw-marquee__dipper {
-  font-family: var(--font-display);
-  line-height: 1;
-  color: var(--c-white);
-  /* White letters with a blue keyline and a hard drop */
-  text-shadow:
-    2px 0 0 var(--c-blue),
-    -2px 0 0 var(--c-blue),
-    0 2px 0 var(--c-blue),
-    0 -2px 0 var(--c-blue),
-    3px 4px 0 var(--c-navy);
-}
-
-.bw-marquee__giant {
-  font-size: 15px;
-}
-
-.bw-marquee__dipper {
-  font-size: 20px;
-}
-
-@keyframes bw-chase {
-  to {
-    background-position: 4.5px 4.5px, 0 0;
+  &:hover {
+    background: var(--c-black);
   }
 }
 
 /* --- Colonnade at the end of the boardwalk ------------------------- */
+/* Seen from the boardwalk facing the ocean, so the art is mirrored: arcade
+   on the left, domed tower on the right. Anchored to the end of the track
+   and clipped there, so its right edge bleeds off screen at the last booth. */
 .bw-colonnade {
+  --bleed: calc(64px * var(--booth-scale, 1));
+  --colonnade-w: calc(var(--colonnade-cells) * 4px * var(--booth-scale, 1));
+
   position: absolute;
   bottom: var(--deck-h);
-  left: calc(var(--start) + var(--o) * var(--spacing) + 250px * var(--booth-scale, 1));
-  scale: var(--booth-scale, 1);
-  transform-origin: left bottom;
+  left: calc(var(--track-w) - var(--colonnade-w) + var(--bleed));
+  width: calc(var(--colonnade-w) - var(--bleed));
+  overflow: hidden;
   pointer-events: none;
 
   & svg {
     display: block;
+    width: var(--colonnade-w);
+    height: auto;
+    scale: -1 1;
   }
 }
 

@@ -1,9 +1,9 @@
 import { gsap } from 'gsap';
 import type { DayEntry } from '../data/days.js';
 import { emit, h, pad2 } from '../lib/dom.js';
+import { quizPref } from '../lib/quiz-pref.js';
 import { reducedMotion } from '../lib/motion.js';
 import { pixelSvg } from '../lib/pixel.js';
-import { ferrisWheel } from '../lib/scenery.js';
 import { ICONS, LOCK, STAR } from '../lib/sprites.js';
 import { daysUntil } from '../lib/time.js';
 
@@ -82,7 +82,6 @@ export class BwBooth extends HTMLElement {
     );
     this.#button.addEventListener('click', () => emit<ActivateDetail>(this, 'bw:activate', { day: e.day }));
 
-    if (e.landmark === 'ferris-wheel') this.append(ferrisWheel());
     this.append(this.#button);
   }
 
@@ -98,12 +97,12 @@ export class BwBooth extends HTMLElement {
     const flag = state.today ? 'TODAY' : state.open && !state.seen ? 'NEW' : '';
     this.#flag.textContent = flag;
     this.#flag.hidden = !flag;
-    this.#bubble.textContent = state.open ? 'ENTER ▶' : 'QUIZ ? ▶';
+    this.#bubble.textContent = state.open || !quizPref.on ? 'ENTER ▶' : 'QUIZ ? ▶';
 
     const wait = daysUntil(e.day);
     const status = state.open
       ? state.seen ? 'Open, visited' : 'Open'
-      : `Locked, opens in ${wait} ${wait === 1 ? 'day' : 'days'}. Answer a Laws of UX question to enter early`;
+      : `Locked, opens in ${wait} ${wait === 1 ? 'day' : 'days'}. ${quizPref.on ? 'Answer a Laws of UX question to enter early' : 'Enter early'}`;
     this.#button.setAttribute(
       'aria-label',
       `December ${e.day}: ${e.venue}, ${e.title}. ${status}.${state.answered ? ' Trivia answered.' : ''}`,

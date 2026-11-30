@@ -197,14 +197,18 @@ export class WorkShowcase extends HTMLElement {
       const work = works[Number(slide.dataset.day) - 1]!;
       const answered = store.answerFor(work.questionId) !== undefined;
       slide.querySelector('.slide__actions')!.innerHTML = `
-        ${work.link ? `<a class="button button--primary" href="${escapeHtml(work.link)}" target="_blank" rel="noopener">Visit ${escapeHtml(work.title)}</a>` : ''}
+        ${work.links.map(visitLinkHtml).join('')}
         ${
           answered
             ? `<p class="slide__answered"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>Question answered</p>`
-            : `<button type="button" class="button slide__answer" data-day="${work.day}">Answer day ${work.day}’s question</button>`
+            : `<button type="button" class="button slide__answer quiz-only" data-day="${work.day}">Answer day ${work.day}’s question</button>`
         }`;
     }
   }
+}
+
+function visitLinkHtml(link: Work['links'][number], index: number): string {
+  return `<a class="button${index === 0 ? ' button--primary' : ''} slide__visit" href="${escapeHtml(link.href)}" target="_blank" rel="noopener">${escapeHtml(link.text)}<span class="visually-hidden"> (opens in a new tab)</span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></a>`;
 }
 
 function slideHtml(work: Work): string {

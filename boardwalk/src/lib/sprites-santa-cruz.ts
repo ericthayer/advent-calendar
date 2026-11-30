@@ -30,30 +30,31 @@ export const CAVEMAN_CHAIR: readonly string[] = [
   '...........kkkkkkk..',
 ];
 
-/** The client: suit, tie, briefcase, waving. Faces left toward the skater. */
+/** The client, dressed for the beach: backwards cap, shades, aloha shirt,
+ * board shorts, flip-flops and a corn dog. Waves at the skater. */
 export const CLIENT: readonly string[] = [
   '.....kkkkk......',
-  '....kgggggk..kk.',
-  '...kgggggggk.ksk',
-  '...kgsssssgk.ksk',
-  '...kskssksk..ksk',
+  '....kbbbbbk..kk.',
+  '..kkbbbbbbbk.ksk',
+  '...khhhhhhhk.ksk',
+  '...kskkkkkk..ksk',
   '...kssssssk..ksk',
-  '....kskkssk.knk.',
-  '.....kssssk.knk.',
-  '...kkkwrwkkknk..',
-  '..knnnwrwnnnnk..',
-  '..knnnwrwnnnk...',
-  '..knnnnrnnnnk...',
-  '..knnnnnnnnnk...',
-  '..ksknnnnnnnk...',
-  '..ksknnnnnnk....',
-  '.kkhkknnnnnk....',
-  'khhhhkknknnk....',
-  'khhhhk.knknk....',
-  'khxhhk.knknk....',
-  'kkkkkk.knknk....',
-  '.......knknk....',
-  '......kkkkkkk...',
+  '.kk.kskkssk.ksk.',
+  'kyyk.kssssk.ksk.',
+  'kyrkkkeeekkkfk..',
+  'krykeefeeyeefk..',
+  'kyrkeyeefeeek...',
+  'kxxkeeeeyefek...',
+  '.kkkefeeeeyek...',
+  '.kwksyeefeeek...',
+  '.kskseeeeyek....',
+  '..kkkrrrrrrk....',
+  '....krrrkrrk....',
+  '....kssk.ksk....',
+  '....kssk.ksk....',
+  '....kssk.ksk....',
+  '...kbbk.kbbk....',
+  '...kkkk.kkkk....',
 ];
 
 /** Lounging sea lion, a wharf regular. Doubles as a deck obstacle. */
@@ -141,4 +142,44 @@ export const COASTER_CAR: readonly string[] = [
   'krwwwwwwwrk.',
   'kkkkkkkkkkk.',
   '.kgk...kgk..',
+];
+
+/** Hollowed-log boat with two riders, for the log flume. */
+export const LOG_BOAT: readonly string[] = [
+  '...kkk....kkk....',
+  '..khhhk..kyyyk...',
+  '..ksssk..ksssk...',
+  '...kbk....krk....',
+  'kkkkkkkkkkkkkkkk.',
+  'kxhxxxxhxxxxhxxxk',
+  'kxxxxhxxxxhxxxxxk',
+  '.kkkkkkkkkkkkkkk.',
+];
+
+/** Pirate ship hull, side view: mast, black flag and a full boat of riders. */
+export const PIRATE_SHIP: readonly string[] = [
+  '....................kk..................',
+  '....................kkkkkk..............',
+  '....................kkwwkk..............',
+  '....................kkkkkk..............',
+  '....................kh..................',
+  '................kkkkkhkkkkk.............',
+  '................kwwwwhwwwwk.............',
+  '................kwwwwhwwwwk.............',
+  '................kwwwwhwwwwk.............',
+  '.................kwwwhwwwk..............',
+  '..................kkkhkkk...............',
+  '..s...s.....s...s....h.......s...s......',
+  '...kkk..kkk..kkk.....h...kkk..kkk..kkk..',
+  '..khhhkkyyykkwwwk....h..knnnkkhhhkkxxxk.',
+  '..kssskkssskksssk....h..kssskkssskksssk.',
+  '.kskrkskkbkkskeks....h..kkykkskvkskkrkk.',
+  '.kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.',
+  '.kxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxk.',
+  '.krrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrk.',
+  '..kxxyxxxxyxxxxyxxxxyxxxxyxxxxyxxxxyxk..',
+  '..khhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhk..',
+  '...khhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhk...',
+  '....khhhhhhhhhhhhhhhhhhhhhhhhhhhhhhk....',
+  '.....kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.....',
 ];

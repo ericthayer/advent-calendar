@@ -1,4 +1,4 @@
-import { announce, escapeHtml, store, unlockDateLabel } from '../app';
+import { announce, escapeHtml, quizPref, store, unlockDateLabel } from '../app';
 import { config } from '../data/config';
 import { workFor } from '../data/works';
 import { isUnlocked, nextUnlock, now } from '../lib/clock';
@@ -43,6 +43,11 @@ export class BabelTower extends HTMLElement {
     });
 
     store.subscribe(() => this.#refresh(true));
+    // Sealed doors describe themselves differently with the quiz off: relabel every storey.
+    quizPref.subscribe(() => {
+      this.#statuses.clear();
+      this.#refresh(false);
+    });
     // Timers stall in background tabs and across sleep, so look again on return.
     document.addEventListener('visibilitychange', () => !document.hidden && this.#refresh(true));
     window.addEventListener('focus', () => this.#refresh(true));
@@ -198,7 +203,8 @@ export class BabelTower extends HTMLElement {
 }
 
 function label(day: number, status: Status, title: string): string {
-  if (status === 'sealed') return `Day ${day}. Sealed until ${unlockDateLabel(day)}. Answer a question to open it early.`;
+  if (status === 'sealed')
+    return `Day ${day}. Sealed until ${unlockDateLabel(day)}. ${quizPref.on ? 'Answer a question to open it early.' : 'Open it early.'}`;
   const question = status === 'answered' ? 'Question answered.' : 'Question not answered yet.';
   return `Day ${day}, open. ${title}. ${question}`;
 }

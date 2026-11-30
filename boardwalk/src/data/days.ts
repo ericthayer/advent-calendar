@@ -15,7 +15,11 @@ export type Landmark = 'ferris-wheel' | 'sky-glider';
 export interface DayEntry {
   day: number;
   kind: BoothKind;
-  /** 'sky-glider' booths become chairlift towers; 'ferris-wheel' is the finale. */
+  /**
+   * 'ferris-wheel' marks the finale booth, drawn as the pirate ship. Ride set
+   * piece positions (Sky Glider towers included) live in config.santaCruz,
+   * so 'sky-glider' no longer places anything.
+   */
   landmark?: Landmark;
   /** Boardwalk sign text. */
   venue: string;
@@ -28,6 +32,7 @@ export interface DayEntry {
   /** 2–3 characters shown on the booth screen. */
   glyph: string;
   link?: { href: string; label: string };
+  extraLinks?: { href: string; label: string }[];
   slides: readonly Slide[];
 }
 
@@ -51,6 +56,7 @@ export const DAYS: readonly DayEntry[] = projects.days.map((shared) => {
     color: entry.accent,
     glyph: entry.glyph,
     ...(entry.link ? { link: entry.link } : {}),
+    ...(entry.link && entry.extraLinks?.length ? { extraLinks: entry.extraLinks } : {}),
     slides: entry.story.map((part) => ({
       heading: part.heading,
       body: part.body,

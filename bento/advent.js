@@ -12,6 +12,8 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const pad = (n) => String(n).padStart(2, "0");
   const byDay = (list) => Object.fromEntries(list.map((x) => [x.day, x]));
+  // Escape text that goes inside an HTML attribute (alt text and titles can hold quotes).
+  const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const proj = byDay(P), quiz = byDay(T);
 
   // ---------- clock (MST, fixed UTC−7 in December) ----------
@@ -51,7 +53,18 @@
 
   // ---------- generated art: door thumbnails always use it; the detail view shows project.image when set ----------
   function rng(seed) { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
-  const shot = (p, alt = "") => p.image ? `<img src="${p.image}" alt="${alt}" loading="lazy">` : art(p);
+  // A missing or broken image falls back to the generated art (see fallbackToArt below).
+  const shot = (p, alt = "") => p.image ? `<img src="${esc(p.image)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="1600" height="900" data-day="${p.day}">` : art(p);
+  function fallbackToArt(e) {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.dataset.day) return;
+    const tpl = document.createElement("template");
+    tpl.innerHTML = art(proj[+img.dataset.day]);
+    const svg = tpl.content.firstElementChild;
+    // The image carried the description; keep it on the art so screen readers still hear it.
+    if (img.alt) { svg.removeAttribute("aria-hidden"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", img.alt); }
+    img.replaceWith(svg);
+  }
   function art(p) {
     const [bg, a, l, s] = p.palette, r = rng(p.day * 17), W = 640, H = 360;
     let g = "";
@@ -156,7 +169,7 @@
       <div class="inside">
         <div class="art">${art(p)}</div>
         <span class="day-tag">${dayLabel(d)}</span>
-        <span class="quiz-dot" aria-hidden="true"></span>
+        <span class="quiz-dot quiz-only" aria-hidden="true"></span>
         <div class="meta"><small>${p.kind}${p.when ? " · " + p.when : ""}</small><b>${p.title}</b></div>
       </div>
       <div class="leaf" aria-hidden="true">
@@ -185,7 +198,8 @@
     btn.setAttribute("aria-label",
       st === "open" ? `${longDay(d)}: ${p.title}. ${a ? "Question answered." : "Question not answered yet."} Open full screen.`
       : st === "ready" ? `${longDay(d)} is ready. Open the door.`
-      : `${longDay(d)}, locked. Answer a Laws of UX question to open it early.`);
+      : quizOn ? `${longDay(d)}, locked. Answer a Laws of UX question to open it early.`
+      : `${longDay(d)}, locked until its date. Open it early.`);
   }
   const paintDoors = () => { for (let d = 1; d <= C.days; d++) paintDoor(d); };
 
@@ -207,53 +221,39 @@
     const st = stateOf(d);
     if (st === "open") return openTheater(d);
     if (st === "ready") { await openDoor(d); return openTheater(d); }
-    const answered = await askQuiz(d, "skip");
+    const answered = quizOn ? await askQuiz(d, "skip") : true;
     if (answered) { doorEl(d).scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); await openDoor(d); openTheater(d); }
   }
 
-  // ---------- trivia dialog ----------
-  const qd = $("#quiz"), qf = $("#quiz-form"), qOpts = $("#quiz-options"), qRes = $("#quiz-result"), qSubmit = $("#quiz-submit");
-  let qState = null;
-  function askQuiz(d, mode) {
-    const q = quiz[d];
-    qState = { d, mode, answered: false };
-    $("#quiz-pill").lastElementChild.textContent = `${dayLabel(d)} · ${q.law}`;
-    $("#quiz-title").textContent = mode === "skip" ? `Open ${longDay(d)} early` : `${longDay(d)}'s law`;
-    $("#quiz-why").textContent = mode === "skip"
-      ? `This door opens on its own ${weekday(d)} at 12:00am ${C.tzLabel}. Answer one question to open it now. Any answer counts toward the reward.`
-      : "Any answer counts toward your free year of Univia.";
-    $("#quiz-q").textContent = q.q;
-    $$(".opt", qOpts).forEach((o) => o.remove());
-    q.options.forEach((text, i) => {
-      const id = `opt-${d}-${i}`;
-      qOpts.insertAdjacentHTML("beforeend", `<label class="opt" for="${id}"><input type="radio" name="opt" id="${id}" value="${i}"><span>${text}</span></label>`);
-    });
-    qRes.hidden = true; qRes.className = "result";
-    qSubmit.textContent = "Submit answer";
-    qd.showModal();
-    if (animate) gsap.from(qf, { y: 24, opacity: 0, scale: .97, duration: .5, ease: "power3.out" });
-    return new Promise((resolve) => (qState.resolve = resolve));
+  // ---------- quiz on/off (per browser). Off: locked doors open early without a question ----------
+  let quizOn = B.store.get("quiz", true) !== false;
+  const quizToggle = $("#quiz-toggle");
+  function applyQuiz() {
+    document.documentElement.dataset.quiz = quizOn ? "on" : "off";
+    quizToggle.setAttribute("aria-checked", String(quizOn));
   }
-  qf.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const { d, mode } = qState, q = quiz[d];
-    if (qState.answered) { qd.close(); return; }
-    const picked = qf.querySelector("input[name=opt]:checked");
-    if (!picked) { qRes.hidden = false; qRes.className = "result"; qRes.innerHTML = "<b>Pick an answer first.</b><span>Any answer counts.</span>"; return; }
-    const choice = +picked.value, correct = choice === q.answer;
-    answers[d] = { choice, correct }; save();
-    qState.answered = true;
-    $$("input[name=opt]", qOpts).forEach((i) => (i.disabled = true));
-    $$(".opt", qOpts).forEach((o, i) => { if (i === q.answer) o.classList.add("right"); else if (i === choice) o.classList.add("wrong"); });
-    qRes.hidden = false; qRes.className = "result" + (correct ? " good" : "");
-    qRes.innerHTML = `<b>${correct ? "Correct." : "Not quite, but it counts."}</b><span>${answeredCount()} of 24 answered. <a href="${q.url}" target="_blank" rel="noopener">Read about ${q.law} ↗</a></span>`;
-    qSubmit.textContent = mode === "skip" ? `Open ${longDay(d)}` : "Done";
-    qSubmit.focus();
-    if (animate) gsap.from(qRes, { y: 8, opacity: 0, duration: .35, ease: "power2.out" });
-    paintProgress(); paintDoor(d); refreshSlide(d);
+  quizToggle.addEventListener("click", () => { quizOn = !quizOn; B.store.set("quiz", quizOn); applyQuiz(); paintDoors(); });
+  applyQuiz();
+
+  // ---------- trivia dialog (quiz.js) ----------
+  const qd = $("#quiz");
+  const quizDialog = window.AtlasQuiz.create({
+    root: qd, questions: quiz, gsap, animate,
+    copy: {
+      pill: (d, q) => `${dayLabel(d)} · ${q.law}`,
+      title: (d, mode) => (mode === "skip" ? `Open ${longDay(d)} early` : `${longDay(d)}'s law`),
+      hint: (d, mode) => mode === "skip"
+        ? `This door opens on its own ${weekday(d)} at 12:00am ${C.tzLabel}. Answer one question to open it now. Right or wrong, it counts toward the reward.`
+        : "Right or wrong, any answer counts toward your free year of Univia.",
+      done: (d, mode) => (mode === "skip" ? `Open ${longDay(d)}` : "Done"),
+    },
+    onAnswer: (d, result) => {
+      answers[d] = result; save();
+      paintProgress(); paintDoor(d); refreshSlide(d);
+      return answeredCount();
+    },
   });
-  $$("[data-close]", qd).forEach((b) => b.addEventListener("click", () => qd.close()));
-  qd.addEventListener("close", () => { if (qState?.resolve) { const r = qState.resolve; qState.resolve = null; r(qState.answered); } });
+  const askQuiz = (d, mode) => quizDialog.ask(d, mode);
 
   $("#next-q").addEventListener("click", () => {
     const d = Array.from({ length: C.days }, (_, i) => i + 1).find((x) => !answers[x]);
@@ -269,14 +269,16 @@
   let list = [], idx = 0;
   function slideHTML(d) {
     const p = proj[d], q = quiz[d], a = answers[d];
-    const visit = p.href ? `<a class="btn btn-ghost" href="${p.href}" target="_blank" rel="noopener">Visit ${new URL(p.href).hostname} <svg width="14" height="14"><use href="#i-arrow"/></svg></a>` : "";
-    return `<article class="slide" data-day="${d}" aria-roledescription="slide" aria-label="${longDay(d)}: ${p.title}">
+    const visitLink = (href, text) => `<a class="btn btn-ghost" href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}<span class="sr-only"> (opens in a new tab)</span> <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>`;
+    const visit = p.links ? `<div class="visits">${p.links.map((l) => visitLink(l.href, l.label)).join("")}</div>`
+      : p.href ? visitLink(p.href, `Visit ${new URL(p.href).hostname}`) : "";
+    return `<article class="slide" data-day="${d}" aria-roledescription="slide" aria-label="${esc(`${longDay(d)}: ${p.title}`)}">
       <div class="frame">${shot(p, p.imageAlt || `Screenshot of ${p.title}`)}<span class="shine"></span></div>
       <div class="copy">
         <div><span class="k">${dayLabel(d)} · ${p.kind}${p.when ? " · " + p.when : ""}${p.client ? " · Client work" : ""}</span><h2>${p.title}</h2><p>${p.summary}</p>
           <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div></div>
         <div class="side">${visit}
-          <div class="inline-quiz${a ? " done" : ""}">${a
+          <div class="inline-quiz quiz-only${a ? " done" : ""}">${a
             ? `<p><b>${a.correct ? "You got" : "You answered"} ${q.law}.</b> <a href="${q.url}" target="_blank" rel="noopener" style="color:var(--amber)">Read more ↗</a></p>`
             : `<p>Today's law: <b>${q.law}</b>. Answer its question to count it toward your free year of Univia.</p><button class="btn btn-amber" type="button" data-ask="${d}">Answer the question</button>`}
           </div>
@@ -289,6 +291,7 @@
     if (!s) return;
     const fresh = document.createElement("div"); fresh.innerHTML = slideHTML(d);
     s.querySelector(".side").replaceWith(fresh.querySelector(".side"));
+    if (s.getAttribute("aria-current") !== "true") $$("a, button", s).forEach((el) => (el.tabIndex = -1));
   }
   function buildTheater() {
     list = [...opened].sort((a, b) => a - b);
@@ -299,7 +302,16 @@
   function setIndex(i, { instant = false } = {}) {
     idx = Math.max(0, Math.min(list.length - 1, i));
     const slides = $$(".slide", track), d = list[idx];
-    slides.forEach((s, k) => s.setAttribute("aria-current", String(k === idx)));
+    slides.forEach((s, k) => {
+      const current = k === idx;
+      s.setAttribute("aria-current", String(current));
+      // Side slides are dimmed and their copy is hidden: keep their links out of the tab order
+      // and the accessibility tree, but leave them clickable so a tap still moves to that day.
+      if (current) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true");
+      $$("a, button", s).forEach((el) => (current ? el.removeAttribute("tabindex") : (el.tabIndex = -1)));
+    });
+    // Arrowing away while focus sat on the old slide's link would strand it in hidden content.
+    if (document.activeElement?.closest(".slide[aria-hidden='true']")) $("#theater-close").focus();
     $$("button", dots).forEach((b, k) => b.setAttribute("aria-current", String(k === idx)));
     const x = -(slides[idx].offsetLeft - slides[0].offsetLeft);
     if (animate && !instant) {
@@ -333,14 +345,26 @@
       $("#theater-close").focus();
     });
   }
+  let closing = false;
   function closeTheater() {
+    if (closing || !th.open) return;
+    closing = true;
     const d = list[idx], door = doorEl(d);
     door.scrollIntoView({ block: "center" });
-    withTransition(() => { th.close(); document.documentElement.style.overflow = ""; }, { from: frameOf(d), to: door.querySelector(".inside .art") })
-      .then(() => door.querySelector("button").focus());
+    withTransition(() => th.close(), { from: frameOf(d), to: door.querySelector(".inside .art") })
+      .then(() => door.querySelector("button").focus())
+      .finally(() => (closing = false));
   }
+  // Every close, including one the browser forces on a repeated Escape, unlocks the page
+  // scroll and puts focus back on the door that was showing.
+  th.addEventListener("close", () => {
+    document.documentElement.style.overflow = "";
+    if (!closing) doorEl(list[idx]).querySelector("button").focus();
+  });
   $("#theater-close").addEventListener("click", closeTheater);
   th.addEventListener("cancel", (e) => { e.preventDefault(); closeTheater(); });
+  track.addEventListener("error", fallbackToArt, true);
+  ambient.addEventListener("error", fallbackToArt, true);
   $("#prev").addEventListener("click", () => setIndex(idx - 1));
   $("#next").addEventListener("click", () => setIndex(idx + 1));
   dots.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) setIndex(list.indexOf(+b.dataset.go)); });

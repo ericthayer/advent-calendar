@@ -2,6 +2,7 @@ import { config } from '../config.js';
 import { DAYS } from '../data/days.js';
 import { h, pad2 } from '../lib/dom.js';
 import { EGGS } from '../lib/eggs.js';
+import { quizPref } from '../lib/quiz-pref.js';
 import { store } from '../lib/store.js';
 import { msUntilNextMidnight, skyPhase, unlockedThrough } from '../lib/time.js';
 import './bw-hud.js';
@@ -72,6 +73,12 @@ export class BwApp extends HTMLElement {
       const egg = EGGS.find((x) => x.id === e.detail.id);
       if (egg && store.findEgg(egg.id)) this.#hud.toast(`Easter egg ${store.eggCount}/${EGGS.length}: ${egg.found}`);
     });
+    const applyQuiz = (on: boolean): void => void (document.documentElement.dataset.quiz = on ? 'on' : 'off');
+    applyQuiz(quizPref.on);
+    quizPref.subscribe((on) => {
+      applyQuiz(on);
+      void this.#world.refresh();
+    });
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) this.#tick();
     });
@@ -106,7 +113,8 @@ export class BwApp extends HTMLElement {
       await this.#world.glideTo(day);
       await this.#world.player.ollie();
       if (!store.isOpen(day)) {
-        const outcome = await this.#trivia.ask(day, 'gate');
+        // Quiz off: the booth opens early without a question.
+        const outcome = quizPref.on ? await this.#trivia.ask(day, 'gate') : { answered: true, proceed: true };
         if (!outcome.answered) return;
         store.unlockEarly(day);
         await this.#world.refresh({ animate: true });

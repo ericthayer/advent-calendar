@@ -1,8 +1,12 @@
 import { config } from './data/config';
+import { createQuizPref } from './lib/quiz-pref';
 import { createStore } from './lib/store';
 
 /** The visitor's progress, shared by every component. */
 export const store = createStore();
+
+/** Whether the visitor wants the Laws of UX quiz (see lib/quiz-pref). */
+export const quizPref = createQuizPref();
 
 /** Says something to screen-reader users without moving focus. */
 export function announce(message: string): void {

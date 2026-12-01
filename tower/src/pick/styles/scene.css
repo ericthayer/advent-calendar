@@ -12,8 +12,10 @@
   translate: -50% -50%;
   border-radius: 50%;
   background:
+    var(--brushwork),
     url('../art/wallpaper.svg') center / 26cqi auto,
     radial-gradient(circle at 42% 30%, #2f6b4a, var(--evergreen) 55%, var(--evergreen-deep));
+  background-blend-mode: soft-light, normal, normal;
   filter: url('#brush');
 }
 

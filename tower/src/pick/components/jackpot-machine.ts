@@ -19,6 +19,17 @@ const REEL_TIMING = [
 
 const reducedMotion = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** Where each coin of the payout comes to rest: x and y in cqi from the tray, then its spin. */
+const PAYOUT = [
+  [-33, 6.5, -40], [-22, 8.5, 25], [-12, 6, -15], [-3, 9, 50], [7, 6.5, -30], [17, 8.5, 20], [28, 6, -55], [37, 8, 35], [-27, 3.5, 10], [22, 3.5, -20],
+] as const;
+
+const payout = (): string =>
+  PAYOUT.map(
+    ([x, y, turn], index) =>
+      `<span class="coin${index % 4 === 3 ? ' coin--mint' : ''}" style="--x:${x}cqi;--y:${y}cqi;--turn:${turn}deg;--i:${index}"></span>`,
+  ).join('');
+
 const bulbs = (): string => Array.from({ length: BULBS }, (_, index) => `<span style="--i:${index}"></span>`).join('');
 
 const prop = (name: string, url: string, width: number, height: number): string =>
@@ -47,6 +58,7 @@ template.innerHTML = `
       </div>
     </div>
     <div class="machine__base" aria-hidden="true"></div>
+    <div class="machine__payout" aria-hidden="true">${payout()}</div>
     ${prop('tree', treeUrl, 420, 640)}${prop('gifts', giftsUrl, 460, 320)}${prop('dog', dogUrl, 300, 360)}
     <div class="lever" aria-hidden="true">
       <span class="lever__mount"></span>

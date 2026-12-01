@@ -15,6 +15,8 @@
   // Escape text that goes inside an HTML attribute (alt text and titles can hold quotes).
   const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const proj = byDay(P), quiz = byDay(T);
+  // Easter eggs and the door 4 birthday page (eggs.js, birthday.js). Optional: no-ops if missing.
+  const eggs = window.AtlasEggs || { init() {}, afterDoorOpen: () => Promise.resolve(), birthday: () => Promise.resolve() };
 
   // ---------- clock (MST, fixed UTC−7 in December) ----------
   const params = new URLSearchParams(location.search);
@@ -220,9 +222,9 @@
   async function onDoor(d) {
     const st = stateOf(d);
     if (st === "open") return openTheater(d);
-    if (st === "ready") { await openDoor(d); return openTheater(d); }
+    if (st === "ready") { await openDoor(d); await eggs.afterDoorOpen(d); return openTheater(d); }
     const answered = quizOn ? await askQuiz(d, "skip") : true;
-    if (answered) { doorEl(d).scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); await openDoor(d); openTheater(d); }
+    if (answered) { doorEl(d).scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); await openDoor(d); await eggs.afterDoorOpen(d); openTheater(d); }
   }
 
   // ---------- quiz on/off (per browser). Off: locked doors open early without a question ----------
@@ -276,6 +278,7 @@
       : p.href ? [visitLink(p.href, `Visit ${new URL(p.href).hostname}`)] : [];
     if (p.repo) visits.push(visitLink(p.repo.href, p.repo.label));
     if (p.audio) visits.push(AtlasListen.html(p.audio, esc));
+    if (window.AtlasBirthday && d === AtlasBirthday.day) visits.push(`<button class="btn btn-amber" type="button" data-bday>Birthday bonus</button>`);
     const visit = visits.length > 1 ? `<div class="visits">${visits.join("")}</div>` : visits.join("");
     return `<article class="slide" data-day="${d}" aria-roledescription="slide" aria-label="${esc(`${longDay(d)}: ${p.title}`)}">
       <div class="frame">${shot(p, p.imageAlt || `Screenshot of ${p.title}`)}<span class="shine"></span></div>
@@ -403,6 +406,8 @@
       more.firstChild.textContent = open ? "Less" : "More";
       return;
     }
+    const bday = e.target.closest("[data-bday]");
+    if (bday) return eggs.birthday(bday);
     const listen = e.target.closest("[data-listen]");
     if (listen) return AtlasListen.toggle(listen);
     const s = e.target.closest(".slide");
@@ -453,6 +458,7 @@
     await new Promise((r) => setTimeout(r, reduced ? 0 : 500));
     await openDoor(d);
     B.toast(message);
+    await eggs.afterDoorOpen(d);
   }
   function tick() {
     paintClock(); paintDial();
@@ -463,6 +469,11 @@
 
   // ---------- boot ----------
   paintClock(); paintDial(); paintDoors(); paintProgress();
+  eggs.init({
+    store: B.store,
+    isOpen: (d) => opened.has(d),
+    isBirthday: () => { const t = mst(now()); return t.getUTCMonth() === C.month - 1 && t.getUTCDate() === (window.AtlasBirthday?.day ?? 0); },
+  });
   B.spotlight(".door");
   B.magnetic(".btn-amber", .18);
   B.reveal(".reveal");

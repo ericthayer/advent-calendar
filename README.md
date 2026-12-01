@@ -10,6 +10,22 @@ Three advent calendar designs for December 2026, all showing the same 24 project
 
 Doors open at midnight Mountain Standard Time (UTC−7), December 1–24, 2026.
 
+## The front door: a slot machine that picks a calendar
+
+A fresh visit to the Tower's address opens **The Merry Jackpot** at `/pick/`: a slot machine built as a glass ornament hanging on a Christmas tree, whose three reels show the three calendars. **Spin** draws one at random and stops every reel on it; the three gift tags beside it are the direct way in. It ships with the Tower site (`tower/pick/index.html`, code in `tower/src/pick/`), so there is no fourth Netlify site and the Tower keeps its address.
+
+| Visit | What opens |
+|---|---|
+| The bare address, first load in a tab | The slot machine (`/pick/`) |
+| A link to a story (`/#day-7`) or any query (`/?now=…`, `/?sunrise`) | The Tower |
+| The Tower again in the same tab, after picking it | The Tower |
+| The installed app | The Tower |
+| `/pick/` | The slot machine, always |
+
+The rule is a few lines of inline script at the top of `tower/index.html`. The slot machine remembers the last calendar a visitor opened (`advent-pick:choice` in `localStorage`) and marks it on a return visit. Names, links and blurbs live in `tower/src/pick/experiences.ts`; `pick/index.html` repeats them as plain links so the page works without JavaScript, and a test keeps the two in step. To refresh the reel pictures, screenshot each site at 800×1000 and save 360×450 WebPs to `tower/src/pick/img/`. The tree backdrop and the bough are drawn by `tower/scripts/pick-art.mjs`; run `npm run pick-art` in `tower/` to repaint them.
+
+With reduced motion on, the reels do not spin: the result appears at once. The result is announced through a live region, and the lever is a pointer shortcut for the Spin button.
+
 ## One set of projects
 
 Every app reads [`shared/projects.json`](shared/projects.json). The list and its copy come from the Atlas calendar's draft of fall 2026 work. Change a title, link or tag there and all three pick it up on their next build.
@@ -72,7 +88,7 @@ The data changes a few times before launch and then stays fixed for the month. A
 ## Run locally
 
 ```bash
-npm --prefix tower ci && npm --prefix tower run dev        # http://localhost:5183
+npm --prefix tower ci && npm --prefix tower run dev        # http://localhost:5183 (slot machine first; /?now=… or /#day-1 goes straight to the Tower)
 ```
 
 ```bash

@@ -1,0 +1,43 @@
+/* The tree behind everything, and the bough the ornament hangs from. Painted by scripts/pick-art.mjs. */
+
+/* Pinned to the window: the page scrolls over the tree, so one picture fits any page height. */
+.cover::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: -1;
+  background: var(--night) url('../img/backdrop-tall.webp') center / cover no-repeat;
+}
+
+@media (min-width: 66rem) {
+  .cover::before {
+    background-image: url('../img/backdrop.webp');
+  }
+}
+
+/* A pocket of shade behind the words, so they read over lights and needles. */
+.intro::before {
+  content: '';
+  position: absolute;
+  inset: -1.5rem -2.5rem;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(5 16 11 / 0.88) 55%, rgb(5 16 11 / 0));
+}
+
+/* One frosted limb reaching in from the right. The twine is tied around it. */
+.machine::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--machine) * -0.19);
+  top: calc(var(--machine) * -0.27);
+  width: calc(var(--machine) * 1.6);
+  aspect-ratio: 1300 / 640;
+  z-index: 2;
+  pointer-events: none;
+  background: url('../img/bough.webp') center / 100% 100% no-repeat;
+  /* Its far end falls out of focus into the tree. */
+  mask-image: linear-gradient(90deg, #000 60%, transparent 97%);
+  filter: drop-shadow(0 0.6rem 0.8rem rgb(0 0 0 / 0.5));
+}

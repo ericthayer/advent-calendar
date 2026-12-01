@@ -24,11 +24,13 @@ function serviceWorker(): Plugin {
         .map((file) => relative('public', file))
         // No dotfiles, video or audio: they are fetched when played, not at install.
         .filter((file) => !file.split(/[\\/]/).some((part) => part.startsWith('.')) && !/\.(mp4|webm|mov|mp3|m4a|ogg|md)$/i.test(file));
-      const precache = ['./', ...built, ...copied];
+      // The two pages are listed by address; Vite adds their HTML after this hook runs.
+      const precache = ['./', 'pick/', ...built, ...copied];
       const template = readFileSync('sw-template.js', 'utf8');
       const version = createHash('sha256')
         .update(template)
         .update(readFileSync('index.html'))
+        .update(readFileSync('pick/index.html'))
         .update(precache.join('|'))
         .update(copied.map((file) => readFileSync(join('public', file))).join(''))
         .digest('hex')
@@ -44,5 +46,9 @@ function serviceWorker(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [serviceWorker()],
-  build: { target: 'es2022' },
+  build: {
+    target: 'es2022',
+    // Two pages: the Tower at the root and the slot machine that picks a calendar at /pick/.
+    rollupOptions: { input: { main: 'index.html', pick: 'pick/index.html' } },
+  },
 });

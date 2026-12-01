@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>The Merry Jackpot: pick your advent calendar</title>
+    <meta
+      name="description"
+      content="Three advent calendars for one year of design and code. Spin the slot machine for a surprise, or pick your own."
+    />
+    <meta name="theme-color" content="#0b2217" />
+    <!-- The bough is the largest thing painted, and the page only learns it needs it once the script runs. -->
+    <link rel="preload" as="image" type="image/webp" href="/src/pick/img/bough.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href="/src/pick/img/backdrop-tall.webp" media="(max-width: 65.99rem)" />
+    <link rel="preload" as="image" type="image/webp" href="/src/pick/img/backdrop.webp" media="(min-width: 66rem)" />
+    <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
+  </head>
+  <body>
+    <main class="cover">
+      <div class="stage">
+        <div class="intro">
+          <header class="masthead">
+            <p class="masthead__note">December 2026 <span aria-hidden="true">·</span> Three calendars, one lever</p>
+            <h1 class="masthead__title">The Merry Jackpot</h1>
+          </header>
+          <p class="lede">
+            Eric Thayer made three advent calendars for one year of design and code. Same twenty-four projects, three
+            ways in. Spin for a surprise, or pick your own.
+          </p>
+        </div>
+
+        <jackpot-machine>
+          <nav class="picks" aria-labelledby="picks-title">
+            <h2 class="picks__title" id="picks-title">Or pick your own</h2>
+            <ul class="picks__list">
+              <li>
+                <a class="tag" data-pick="tower" href="../">
+                  <img class="tag__thumb" src="/src/pick/img/tower.webp" alt="" width="360" height="450" />
+                  <span class="tag__name">The Tower</span>
+                  <span class="tag__blurb">A Tower of Babel in pen and ink. One story opens each night.</span>
+                </a>
+              </li>
+              <li>
+                <a class="tag" data-pick="boardwalk" href="https://advent-design-boardwalk.netlify.app/">
+                  <img class="tag__thumb" src="/src/pick/img/boardwalk.webp" alt="" width="360" height="450" />
+                  <span class="tag__name">Boardwalk ’26</span>
+                  <span class="tag__blurb">An 8-bit skate down the Santa Cruz boardwalk, one booth a day.</span>
+                </a>
+              </li>
+              <li>
+                <a class="tag" data-pick="atlas" href="https://advent-design-atlas.netlify.app/">
+                  <img class="tag__thumb" src="/src/pick/img/atlas.webp" alt="" width="360" height="450" />
+                  <span class="tag__name">Atlas</span>
+                  <span class="tag__blurb">A calm bento wall of twenty-four doors.</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </jackpot-machine>
+      </div>
+
+      <footer class="colophon">
+        <p>Eric Thayer, 2026. A new project opens every night at midnight Mountain Time, December 1 to 24.</p>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/pick/main.ts"></script>
+  </body>
+</html>

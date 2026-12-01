@@ -12,6 +12,25 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <script>
+      // The front door. A fresh visit to this address starts at the slot machine in /pick/, where the
+      // visitor chooses one of the three calendars. The Tower opens directly for a link to a story
+      // (#day-7), any query (?now=, ?sunrise), the installed app, and anyone already past the slot
+      // machine in this tab. The key is ENTERED_KEY in src/pick/choice.ts. Runs before first paint.
+      (function () {
+        try {
+          var key = 'advent-pick:entered';
+          var from = document.referrer ? new URL(document.referrer) : null;
+          var fromPick = !!from && from.origin === location.origin && /\/pick\/(index\.html)?$/.test(from.pathname);
+          var direct =
+            location.hash || location.search || fromPick || sessionStorage.getItem(key) || matchMedia('(display-mode: standalone)').matches;
+          if (direct) sessionStorage.setItem(key, '1');
+          else location.replace('./pick/');
+        } catch (error) {
+          // Storage blocked: stay on the Tower rather than risk a redirect loop.
+        }
+      })();
+    </script>
   </head>
   <body>
     <climb-ledger></climb-ledger>

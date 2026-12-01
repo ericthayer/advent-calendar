@@ -1,0 +1,104 @@
+/* The chrome lever with its red ball. Decorative: the Spin button is the control. */
+
+@property --pull {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.lever {
+  --pull: 0deg;
+  --reach: 27cqi;
+  position: absolute;
+  left: calc(100% - 0.6cqi);
+  top: 58cqi;
+  width: 7cqi;
+  height: 13cqi;
+  cursor: pointer;
+}
+
+.lever__mount {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5.4cqi;
+  border-radius: 0 2.6cqi 2.6cqi 0;
+  background: var(--chrome);
+  box-shadow: inset 0 0 0 0.35cqi rgb(0 0 0 / 0.35), 0.6cqi 1cqi 1.6cqi rgb(0 0 0 / 0.5);
+}
+
+/* Seen from the front, a lever pulled toward you gets shorter, passes level, then points down. */
+.lever__arm {
+  position: absolute;
+  left: 2.4cqi;
+  bottom: 6.5cqi;
+  width: 2.6cqi;
+  height: var(--reach);
+  transform-origin: 50% 100%;
+  rotate: 9deg;
+}
+
+.lever__rod {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  transform-origin: 50% 100%;
+  scale: 1 cos(var(--pull));
+  background: linear-gradient(90deg, #6d6a63 0%, #f6f4ee 28%, #fffefa 40%, #a9a69d 62%, #4f4c46 100%);
+  box-shadow: 0 0 0 0.25cqi rgb(0 0 0 / 0.4);
+}
+
+.lever__knob {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 10cqi;
+  aspect-ratio: 1;
+  translate: -50% calc(-50% + (1 - cos(var(--pull))) * var(--reach));
+  scale: calc(1 + sin(var(--pull)) * 0.2);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 70% 78%, rgb(255 200 110 / 0.45), transparent 32%),
+    radial-gradient(circle at 34% 28%, #ffd3cc 0%, var(--red-lit) 22%, var(--red) 55%, var(--red-deep) 88%, #2c0305 100%);
+  box-shadow: 0 1cqi 2cqi rgb(0 0 0 / 0.55);
+}
+
+.lever__knob::after {
+  content: '';
+  position: absolute;
+  left: 20%;
+  top: 14%;
+  width: 34%;
+  height: 20%;
+  border-radius: 50%;
+  rotate: -32deg;
+  background: rgb(255 255 255 / 0.8);
+  filter: blur(0.3cqi);
+}
+
+.machine[data-state='spinning'] .lever {
+  animation: pull 900ms cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+@keyframes pull {
+  0% {
+    --pull: 0deg;
+  }
+  38% {
+    --pull: 128deg;
+  }
+  52% {
+    --pull: 128deg;
+  }
+  80% {
+    --pull: -9deg;
+  }
+  100% {
+    --pull: 0deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .machine[data-state='spinning'] .lever {
+    animation: none;
+  }
+}

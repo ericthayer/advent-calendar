@@ -1,0 +1,330 @@
+@font-face {
+  font-family: 'Molle';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../node_modules/@fontsource/molle/files/molle-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Bowlby One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../node_modules/@fontsource/bowlby-one/files/bowlby-one-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../../node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+:root {
+  /* A glass ornament on a lit tree at night: deep greens, lacquer red, gold and chrome. */
+  --night: #07160f;
+  --night-soft: #0d2419;
+  --cream: #fbf1da;
+  --cream-lit: #fffaf0;
+  --red: #c4161c;
+  --red-lit: #ee3a35;
+  --red-deep: #6d0a0d;
+  --green: #1f4a36;
+  --green-deep: #12301f;
+  --gold: #e3ab37;
+  --gold-lit: #ffe7a0;
+  --gold-deep: #9a6a12;
+  --ink: #24130c;
+  --chrome: linear-gradient(180deg, #fffefa 0%, #e2e2de 13%, #a3a39d 40%, #55554f 50%, #efeadd 57%, #c3beb2 80%, #7c766b 100%);
+
+  /* Sign-painter's brush script, show-card capitals, and a Futura-style text face. No serifs. */
+  --script: 'Molle', 'Brush Script MT', cursive;
+  --card: 'Bowlby One', 'Arial Black', 'Helvetica Neue', sans-serif;
+  --text: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--night);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: var(--cream);
+  font: 500 1.0625rem/1.5 var(--text);
+  background: var(--night);
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold-lit);
+  outline-offset: 3px;
+}
+
+/* --- The page -------------------------------------------------------------- */
+
+.cover {
+  container: cover / inline-size;
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0 clamp(1rem, 3.5vw, 2.75rem) max(1rem, env(safe-area-inset-bottom));
+  overflow: clip;
+  isolation: isolate;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  row-gap: clamp(1rem, 4cqi, 1.75rem);
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+  --machine: min(88cqi, 25rem);
+}
+
+.intro {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  row-gap: 0.75rem;
+  max-width: 34rem;
+  text-align: center;
+}
+
+.masthead {
+  display: grid;
+  justify-items: inherit;
+}
+
+.masthead__note {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-lit);
+}
+
+.masthead__title {
+  font: italic 400 clamp(2.1rem, 11cqi, 4.25rem) / 1 var(--script);
+  color: var(--cream-lit);
+  padding: 0.12em 0.08em 0.1em;
+  text-shadow: 0.04em 0.05em 0 var(--red), 0 0 0.6em rgb(0 0 0 / 0.6);
+  white-space: nowrap;
+}
+
+.lede {
+  font-size: clamp(1.0625rem, 2.2cqi, 1.1875rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.colophon {
+  position: relative;
+  z-index: 2;
+  justify-self: center;
+  margin-top: 1.5rem;
+  padding: 0.4rem 1.1rem;
+  font-size: 0.9375rem;
+  text-align: center;
+  border-radius: 1.2rem;
+  background: rgb(5 16 11 / 0.78);
+}
+
+jackpot-machine {
+  display: contents;
+}
+
+/* Room for the bough above the ornament and the falling coins below it. */
+.machine {
+  margin-block: calc(var(--machine) * 0.22) calc(var(--machine) * 0.05);
+}
+
+/* --- Gift tags: the direct way in ----------------------------------------- */
+
+.picks {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 30rem);
+}
+
+.picks__title {
+  font: italic 400 clamp(1.75rem, 6cqi, 2.25rem) / 1.1 var(--script);
+  color: var(--cream-lit);
+  text-align: center;
+  text-shadow: 0.04em 0.05em 0 var(--red), 0 0 0.6em rgb(0 0 0 / 0.6);
+  margin-bottom: 0.75rem;
+}
+
+.picks__list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+/* A gift tag: a punched hole on the left, the calendar's picture, its name. */
+.tag {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.85rem;
+  align-items: center;
+  align-content: center;
+  min-height: 5.25rem;
+  padding: 0.6rem 1rem 0.6rem 2.3rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(180deg, var(--cream-lit), var(--cream));
+  border: 2px solid var(--gold);
+  border-radius: 1.4rem 0.5rem 0.5rem 1.4rem;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.5);
+  transition: translate 160ms ease-out;
+}
+
+.tag::after {
+  content: '';
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: var(--night-soft);
+  box-shadow: 0 0 0 3px var(--gold);
+}
+
+.tag__thumb {
+  grid-row: 1 / -1;
+  width: 3.4rem;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  border-radius: 0.2rem;
+}
+
+.tag__name {
+  align-self: end;
+  font: 400 1.1875rem/1.15 var(--card);
+  color: var(--red);
+}
+
+.tag__blurb {
+  align-self: start;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.tag__last {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.5rem;
+  padding: 0.05rem 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--cream-lit);
+  background: var(--green);
+  border-radius: 99px;
+}
+
+.is-last .tag__name {
+  padding-right: 6.5rem;
+}
+
+@media (hover: hover) {
+  .tag:hover {
+    translate: 0.35rem 0;
+  }
+}
+
+.tag:focus-visible {
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--night), 0 0 0 6px var(--gold-lit);
+}
+
+/* --- Wide pages: the words on the left, the ornament hanging on the right --- */
+
+@container cover (min-width: 62rem) {
+  .stage {
+    --machine: clamp(17rem, min(33cqi, 47vh), 30rem);
+    grid-template-columns: minmax(20rem, 29rem) auto;
+    grid-template-rows: 1fr auto auto 1.2fr;
+    justify-content: center;
+    justify-items: stretch;
+    column-gap: clamp(3rem, 9cqi, 9rem);
+    row-gap: 1.5rem;
+    padding-top: 0;
+  }
+
+  .intro {
+    grid-column: 1;
+    grid-row: 2;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .masthead__note {
+    font-size: 0.9375rem;
+    letter-spacing: 0.12em;
+  }
+
+  .masthead__title {
+    font-size: clamp(3.75rem, 6cqi, 5.5rem);
+    line-height: 0.95;
+    white-space: normal;
+    margin-left: -0.08em;
+  }
+
+  .picks {
+    grid-column: 1;
+    grid-row: 3;
+    width: auto;
+  }
+
+  .picks__title {
+    text-align: left;
+  }
+
+  .machine {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: start;
+    margin-block: calc(var(--machine) * 0.09) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag {
+    transition: none;
+  }
+}

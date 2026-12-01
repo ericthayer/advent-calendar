@@ -22,17 +22,25 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+const ROOT = new URL('./', self.location.href).pathname;
+
+/** Each page is precached under one URL: the Tower as './', the slot machine as 'pick/'. */
+function pageFor(url) {
+  return /^pick(\/(index\.html)?)?$/.test(url.pathname.slice(ROOT.length)) ? 'pick/' : './';
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
-  if (new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
 
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
       // ignoreVary: a host that sends "Vary: Origin" must not make the cached
       // copy miss just because the page asks with different headers.
-      const cached = await cache.match(request.mode === 'navigate' ? './' : request, { ignoreVary: true });
+      const cached = await cache.match(request.mode === 'navigate' ? pageFor(url) : request, { ignoreVary: true });
       if (cached) return cached;
       try {
         const response = await fetch(request);

@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "pick-art": "node scripts/pick-art.mjs",
     "sync": "node ../shared/sync.mjs src/data/projects.generated.ts --shots=public/shots --audio=public/audio",
     "predev": "npm run sync",
     "prebuild": "npm run sync",
@@ -17,6 +18,8 @@
   "dependencies": {
     "@fontsource-variable/jost": "^5.3.0",
     "@fontsource/bodoni-moda": "^5.3.0",
+    "@fontsource/bowlby-one": "^5.3.0",
+    "@fontsource/molle": "^5.3.0",
     "gsap": "^3.15.1"
   },
   "devDependencies": {

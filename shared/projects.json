@@ -449,281 +449,411 @@
     },
     {
       "day": 8,
-      "slug": "claude-atlas",
-      "title": "Claude Atlas",
-      "tagline": "A calm bento dashboard of my own Claude usage.",
-      "summary": "A calm bento dashboard of my own Claude usage: an orbit of workspaces, a ticked usage dial, a draggable session globe and an idea generator.",
+      "slug": "master-ai-prompting",
+      "title": "Master AI Prompting",
+      "tagline": "A field guide to writing prompts that work.",
+      "summary": "A field guide to writing prompts that work: the Persona, Task, Format and Context framework, the three C’s, and copyable precision phrases.",
       "role": "Design + build",
-      "when": "October 2026",
+      "when": "Fall 2026",
       "tags": [
-        "Data viz",
-        "Canvas",
-        "Bento grid"
+        "AI prompting",
+        "Education"
       ],
-      "link": null,
+      "link": {
+        "href": "https://design-great-prompts.netlify.app/",
+        "label": "Visit design-great-prompts.netlify.app"
+      },
+      "repo": {
+        "href": "https://github.com/ericthayer/prompt-engineering",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
-          "heading": "Reading the stars",
-          "body": "A calm bento dashboard of my own Claude usage."
+          "heading": "The reading",
+          "body": "A field guide to writing prompts that work."
         },
         {
-          "heading": "The chart",
-          "body": "An orbit of workspaces, a ticked usage dial and a draggable session globe."
+          "heading": "The spread",
+          "body": "Persona, Task, Format and Context, plus the three C’s."
         },
         {
           "heading": "The fortune",
-          "body": "Plus an idea generator."
+          "body": "Precision phrases you can copy straight into a chat."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-08.webp",
+          "alt": "Master AI Prompting: the design-great-prompts.netlify.app home page"
+        }
+      },
       "accent": "#3CBCFC",
-      "glyph": "ATL",
+      "glyph": "MAP",
       "boardwalk": {
         "kind": "tent",
-        "venue": "Atlas Observatory"
+        "venue": "Prompt Parlor"
       },
       "atlas": {
-        "kind": "Dashboard",
-        "when": "Oct",
-        "motif": "orbit",
+        "kind": "Guide",
+        "when": "Fall",
+        "motif": "type",
         "palette": [
-          "#d9d6cc",
-          "#f0490d",
-          "#1f5bff",
-          "#0e0e0c"
+          "#0a0b11",
+          "#f2f2f4",
+          "#8b7cf6",
+          "#32313c"
         ]
       }
     },
     {
       "day": 9,
-      "slug": "claude-ledger",
-      "title": "Claude Ledger",
-      "tagline": "The same Claude data as gapless color blocks.",
-      "summary": "The Claude Atlas data, redrawn as gapless color blocks and oversized serif numerals, with a pausable ticker of shipped work.",
+      "slug": "agentic-orchestrator",
+      "title": "Agentic Orchestrator",
+      "tagline": "A spec-driven starter for AI coding agents.",
+      "summary": "A Vite and React 19 starter where nine rule files and a spec for every component tell your coding agent how to build, before it writes a line.",
       "role": "Design + build",
-      "when": "October 2026",
+      "when": "Fall 2026",
       "tags": [
-        "Editorial",
-        "Variable fonts"
+        "AI tooling",
+        "React 19",
+        "Specs"
       ],
-      "link": null,
+      "link": {
+        "href": "https://agentic-orchestrator.netlify.app/",
+        "label": "Visit agentic-orchestrator.netlify.app"
+      },
+      "repo": {
+        "href": "https://github.com/ericthayer/agentic-orchestrator",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "The climb",
-          "body": "The same usage data as Claude Atlas, redrawn as gapless color blocks."
+          "body": "A Vite and React 19 starter for teams that build with coding agents."
         },
         {
           "heading": "The view",
-          "body": "Oversized serif numerals carry the numbers."
+          "body": "Nine rule files and a spec beside every component."
         },
         {
           "heading": "The loop",
-          "body": "A pausable ticker of shipped work."
+          "body": "Your agent starts with the team’s standards already loaded."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-09.webp",
+          "alt": "Agentic Orchestrator: the agentic-orchestrator.netlify.app home page"
+        },
+        "gallery": [
+          {
+            "src": "shots/day-09.webp",
+            "alt": "Agentic Orchestrator: the agentic-orchestrator.netlify.app home page"
+          },
+          {
+            "src": "shots/day-09-2.webp",
+            "alt": "Agentic Orchestrator: the agentic-orchestrator.netlify.app home page, scrolled one screen down"
+          },
+          {
+            "src": "shots/day-09-3.webp",
+            "alt": "Agentic Orchestrator: the agentic-orchestrator.netlify.app home page, scrolled 2 screens down"
+          }
+        ]
+      },
       "accent": "#F8B800",
-      "glyph": "LDG",
+      "glyph": "AO",
       "boardwalk": {
         "kind": "ride",
-        "venue": "Ledger Lift",
+        "venue": "Spec Lift",
         "landmark": "sky-glider"
       },
       "atlas": {
-        "kind": "Dashboard",
-        "when": "Oct",
-        "motif": "blocks",
+        "kind": "Template",
+        "when": "Fall",
+        "motif": "nodes",
         "palette": [
-          "#000000",
-          "#ffd12e",
-          "#5bc5ea",
-          "#f2664a"
+          "#0a0d15",
+          "#f2f2ee",
+          "#f5b93a",
+          "#3d8bff"
         ]
       }
     },
     {
       "day": 10,
-      "slug": "claude-studio",
-      "title": "Claude Studio",
-      "tagline": "A product-style take on the Claude dashboard.",
-      "summary": "A product-style take on the Claude Atlas data: sliding tabs that filter the grid with view transitions, switches, a usage gauge and a skills carousel.",
+      "slug": "slab16",
+      "title": "SLAB/16",
+      "tagline": "A 16-pad sampling groovebox in the browser.",
+      "summary": "A 16-pad sampler and sequencer that runs in the browser: load or record samples, chop them and build beats with Web Audio.",
       "role": "Design + build",
-      "when": "October 2026",
+      "when": "Fall 2026",
       "tags": [
-        "View Transitions",
-        "Product UI"
+        "Web Audio",
+        "Music"
       ],
-      "link": null,
+      "link": {
+        "href": "https://slab16.netlify.app/",
+        "label": "Visit slab16.netlify.app"
+      },
+      "repo": {
+        "href": "https://github.com/ericthayer/slab16",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "First sip",
-          "body": "A product-style take on the same Claude data."
+          "body": "A 16-pad sampler and sequencer that runs in the browser."
         },
         {
           "heading": "The fizz",
-          "body": "Sliding tabs filter the grid with view transitions."
+          "body": "Load or record samples, then chop them."
         },
         {
           "heading": "Refill",
-          "body": "Switches, a usage gauge and a skills carousel."
+          "body": "Build beats, all in Web Audio."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-10.webp",
+          "alt": "SLAB/16: the slab16.netlify.app home page"
+        },
+        "gallery": [
+          {
+            "src": "shots/day-10.webp",
+            "alt": "SLAB/16: the slab16.netlify.app home page"
+          },
+          {
+            "src": "shots/day-10-2.webp",
+            "alt": "SLAB/16: the slab16.netlify.app home page in dark mode"
+          },
+          {
+            "src": "shots/day-10-3.webp",
+            "alt": "SLAB/16: the Keyboard view on slab16.netlify.app"
+          }
+        ]
+      },
       "accent": "#6844FC",
-      "glyph": "STU",
+      "glyph": "S16",
       "boardwalk": {
         "kind": "snack",
-        "venue": "Studio Sodas"
+        "venue": "Sample Shack"
       },
       "atlas": {
-        "kind": "Dashboard",
-        "when": "Oct",
-        "motif": "gauge",
+        "kind": "Instrument",
+        "when": "Fall",
+        "motif": "cells",
         "palette": [
-          "#f4f4f2",
-          "#6a4dff",
-          "#131313",
-          "#d6f84c"
+          "#d9d6cc",
+          "#0e0e0e",
+          "#f0490d",
+          "#3b6fd8"
         ]
       }
     },
     {
       "day": 11,
-      "slug": "bento-skills",
-      "title": "Bento skills",
-      "tagline": "Three dashboards turned into three reusable Claude skills.",
-      "summary": "Turned the three dashboards into three reusable Claude skills, each with a style sheet, a data-agnostic interaction core and its own rules of the look.",
-      "role": "Author",
-      "when": "October 2026",
+      "slug": "motion-ui",
+      "title": "Motion UI",
+      "tagline": "A field guide to the View Transitions API.",
+      "summary": "VT/LAB, a field guide to the View Transitions API: ten interactive experiments with real browser transitions, accessible patterns and copyable code.",
+      "role": "Design + build",
+      "when": "Fall 2026",
       "tags": [
-        "AI tooling",
-        "Design systems"
+        "View Transitions",
+        "Motion",
+        "CSS"
       ],
-      "link": null,
+      "link": {
+        "href": "https://motion-ui.netlify.app/",
+        "label": "Visit motion-ui.netlify.app"
+      },
+      "repo": {
+        "href": "https://github.com/ericthayer/view-transitions",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "Boarding",
-          "body": "The Atlas, Ledger and Studio dashboards, turned into three reusable Claude skills."
+          "body": "VT/LAB, a hands-on field guide to the View Transitions API."
         },
         {
           "heading": "The ride",
-          "body": "Each skill has a style sheet and a data-agnostic interaction core."
+          "body": "Ten interactive experiments with real browser transitions."
         },
         {
           "heading": "The view",
-          "body": "Each one also carries its own rules of the look."
+          "body": "Accessible patterns and code you can copy."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-11.webp",
+          "alt": "Motion UI: the motion-ui.netlify.app home page"
+        },
+        "gallery": [
+          {
+            "src": "shots/day-11.webp",
+            "alt": "Motion UI: the motion-ui.netlify.app home page"
+          },
+          {
+            "src": "shots/day-11-2.webp",
+            "alt": "Motion UI: the motion-ui.netlify.app home page, scrolled one screen down"
+          },
+          {
+            "src": "shots/day-11-3.webp",
+            "alt": "Motion UI: the motion-ui.netlify.app home page, scrolled 2 screens down"
+          }
+        ]
+      },
       "accent": "#00A800",
-      "glyph": "SKL",
+      "glyph": "VT",
       "boardwalk": {
         "kind": "ride",
-        "venue": "Skill Lift",
+        "venue": "Transition Glider",
         "landmark": "sky-glider"
       },
       "atlas": {
-        "kind": "Claude skills",
-        "when": "Oct",
-        "motif": "cells",
+        "kind": "Playground",
+        "when": "Fall",
+        "motif": "layers",
         "palette": [
-          "#1d1d1c",
-          "#ffd12e",
-          "#d9d6cc",
-          "#6a4dff"
+          "#0d1712",
+          "#e9efe6",
+          "#e5322d",
+          "#5c5f58"
         ]
       }
     },
     {
       "day": 12,
-      "slug": "yofolio-ledger",
-      "title": "Yofolio Ledger",
-      "tagline": "A project dashboard for Yofolio.",
-      "summary": "A project dashboard for Yofolio: 153 commits, Lighthouse scores of 98 to 100, and the README roadmap as a checklist.",
+      "slug": "solving-ux",
+      "title": "Solving UX",
+      "tagline": "Enterprise UI problems, audited and solved.",
+      "summary": "A pattern library of audited enterprise UI problems and their accessible, reusable React solutions, with an audit worksheet.",
       "role": "Design + build",
-      "when": "October 2026",
+      "when": "Fall 2026",
       "tags": [
-        "Vite",
-        "Lighthouse"
+        "Accessibility",
+        "React",
+        "Patterns"
       ],
-      "link": null,
+      "link": {
+        "href": "https://solving-ux.netlify.app/",
+        "label": "Visit solving-ux.netlify.app"
+      },
+      "repo": {
+        "href": "https://github.com/ericthayer/solving-ux",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "Score",
-          "body": "153 commits on one project dashboard."
+          "body": "Audited enterprise UI problems, one pattern at a time."
         },
         {
           "heading": "Leaderboard",
-          "body": "Lighthouse scores of 98 to 100."
+          "body": "Each one solved with an accessible, reusable React component."
         },
         {
           "heading": "Next level",
-          "body": "The README roadmap as a checklist."
+          "body": "An audit worksheet to run on your own product."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-12.webp",
+          "alt": "Solving UX: the solving-ux.netlify.app home page"
+        },
+        "gallery": [
+          {
+            "src": "shots/day-12.webp",
+            "alt": "Solving UX: the solving-ux.netlify.app home page"
+          },
+          {
+            "src": "shots/day-12-2.webp",
+            "alt": "Solving UX: the solving-ux.netlify.app home page, scrolled one screen down"
+          },
+          {
+            "src": "shots/day-12-3.webp",
+            "alt": "Solving UX: the solving-ux.netlify.app home page, scrolled 2 screens down"
+          }
+        ]
+      },
       "accent": "#0058F8",
-      "glyph": "YL",
+      "glyph": "UX",
       "boardwalk": {
         "kind": "arcade",
-        "venue": "Commit Counter"
+        "venue": "Pattern Arcade"
       },
       "atlas": {
-        "kind": "Dashboard",
-        "when": "Oct",
-        "motif": "bars",
+        "kind": "Pattern library",
+        "when": "Fall",
+        "motif": "grid",
         "palette": [
-          "#000000",
-          "#ffd12e",
-          "#c3c95a",
-          "#5bc5ea"
+          "#f6f6f4",
+          "#141414",
+          "#2e8b57",
+          "#d3d6d4"
         ]
       }
     },
     {
       "day": 13,
-      "slug": "white-label-brand-kit",
-      "title": "White-label brand kit",
-      "tagline": "Client interview to tokens, boards and developer handoff.",
-      "summary": "A white-label presentation template that opens with a one-topic-at-a-time client interview. The approved spec drives tokens, a design system, brand boards and Home concepts, then hands off specs and sample components for React, Vue, Angular or vanilla TS.",
-      "role": "System design",
-      "when": "October 2026",
+      "slug": "devlog",
+      "title": "DevLog",
+      "tagline": "A publishing app for design case studies.",
+      "summary": "DEVSIGNER LOG, a publishing app for case studies with sign-in and roles: publishers create and edit, readers see what is published.",
+      "role": "Design + build",
+      "when": "Fall 2026",
       "tags": [
-        "Design systems",
-        "Tokens",
-        "Brand"
+        "Web app",
+        "Auth",
+        "Publishing"
       ],
-      "link": null,
+      "link": {
+        "href": "https://thayer-devlog.netlify.app/",
+        "label": "Visit thayer-devlog.netlify.app"
+      },
+      "repo": {
+        "href": "https://github.com/ericthayer/devlog",
+        "label": "Source on GitHub"
+      },
       "story": [
         {
           "heading": "The reading",
-          "body": "A white-label presentation template that opens with a one-topic-at-a-time client interview."
+          "body": "DEVSIGNER LOG, a home for design case studies."
         },
         {
           "heading": "The build",
-          "body": "The approved spec drives tokens, a design system, brand boards and Home concepts, gated by a passing verify."
+          "body": "Sign in with email, Google or GitHub."
         },
         {
           "heading": "The handoff",
-          "body": "Pick React, Vue, Angular or vanilla TS and get specs, component maps and sample components."
+          "body": "Publishers write and edit, readers see what is published."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-13.webp",
+          "alt": "DevLog: the sign-in page on thayer-devlog.netlify.app"
+        }
+      },
       "accent": "#F8B800",
-      "glyph": "BK",
+      "glyph": "DL",
       "boardwalk": {
         "kind": "tent",
-        "venue": "Brand Kit Tent"
+        "venue": "Case File Tent"
       },
       "atlas": {
-        "kind": "Brand kit",
-        "when": "Oct",
-        "motif": "type",
+        "kind": "Web app",
+        "when": "Fall",
+        "motif": "timeline",
         "palette": [
-          "#f3efe4",
-          "#e4572e",
-          "#1b1b1b",
-          "#d8d1c2"
+          "#ffffff",
+          "#141414",
+          "#f2c230",
+          "#666666"
         ]
       }
     },
@@ -1099,7 +1229,10 @@
         "Web Components",
         "TypeScript"
       ],
-      "link": null,
+      "link": {
+        "href": "https://claude.ai/artifact/9SKAeDw2oHGRHzvB14vQ8L",
+        "label": "Open Rundown Studio"
+      },
       "repo": {
         "href": "https://github.com/ericthayer/rundown-studio",
         "label": "Source on GitHub"
@@ -1188,7 +1321,7 @@
       "slug": "token-map",
       "title": "Token Map",
       "tagline": "Two visual directions for mapping a design-token system.",
-      "summary": "Two visual directions for mapping a design-token system: Schematic Paper and Signal Room.",
+      "summary": "Two visual directions for mapping a design-token system: Signal Room and Schematic Paper.",
       "role": "Design + build",
       "when": "October 2026",
       "tags": [
@@ -1196,13 +1329,13 @@
         "Art direction"
       ],
       "link": {
-        "href": "https://token-map.netlify.app/schematic-paper.html",
-        "label": "Visit Schematic Paper"
+        "href": "https://token-map.netlify.app/signal-room.html",
+        "label": "Visit Signal Room"
       },
       "extraLinks": [
         {
-          "href": "https://token-map.netlify.app/signal-room.html",
-          "label": "Visit Signal Room"
+          "href": "https://token-map.netlify.app/schematic-paper.html",
+          "label": "Visit Schematic Paper"
         }
       ],
       "repo": {
@@ -1216,26 +1349,22 @@
         },
         {
           "heading": "Two routes",
-          "body": "Schematic Paper and Signal Room."
+          "body": "Signal Room and Schematic Paper."
         }
       ],
       "media": {
         "hero": {
           "src": "shots/day-21.webp",
-          "alt": "Token Map: the token-map.netlify.app home page"
+          "alt": "Token Map: the Signal Room"
         },
         "gallery": [
           {
             "src": "shots/day-21.webp",
-            "alt": "Token Map: the token-map.netlify.app home page"
-          },
-          {
-            "src": "shots/day-21-2.webp",
             "alt": "Token Map: the Signal Room"
           },
           {
-            "src": "shots/day-21-3.webp",
-            "alt": "Token Map: the Help and keyboard shortcuts panel open on token-map.netlify.app"
+            "src": "shots/day-21-2.webp",
+            "alt": "Token Map: the Schematic Paper"
           }
         ]
       },
@@ -1259,90 +1388,146 @@
     },
     {
       "day": 22,
-      "slug": "agentup",
-      "title": "AgentUp",
-      "tagline": "A plan, a dashboard and a draft app built around a FeatureBento.",
-      "summary": "A plan, a dashboard and a draft Vite and React app built around a FeatureBento component.",
-      "role": "Prototype",
-      "when": "October 2026",
+      "slug": "freesun",
+      "title": "FreeSun",
+      "tagline": "A flight deck for a hot air balloon crew.",
+      "summary": "A crew flight deck for a Colorado hot air balloon club: a simulated flight over Chatfield State Park, field weather, the crew roster and a flight log, in three versions.",
+      "role": "Design + build",
+      "when": "Fall 2026",
       "tags": [
-        "React",
-        "Vite"
+        "Maps",
+        "Data viz",
+        "Web Components"
       ],
-      "link": null,
+      "link": {
+        "href": "https://claude.ai/artifact/37bY6549igosQDJkncjSfS",
+        "label": "Open the v3 flight deck"
+      },
+      "extraLinks": [
+        {
+          "href": "https://freesun-flight-deck.netlify.app/hudoverlay.html",
+          "label": "Visit v2, HudOverlay"
+        },
+        {
+          "href": "https://freesun-flight-deck.netlify.app/maptracker.html",
+          "label": "Visit v1, MapTracker"
+        }
+      ],
       "story": [
         {
           "heading": "The climb",
-          "body": "AgentUp started as a plan and a dashboard."
+          "body": "A flight deck for a hot air balloon crew at Chatfield State Park."
         },
         {
           "heading": "The drop",
-          "body": "Then a draft Vite and React app built around a FeatureBento component."
+          "body": "A simulated flight, field weather, the crew roster and a flight log, in three versions."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-22.webp",
+          "alt": "FreeSun: the v3 flight deck"
+        },
+        "gallery": [
+          {
+            "src": "shots/day-22.webp",
+            "alt": "FreeSun: the v3 flight deck"
+          },
+          {
+            "src": "shots/day-22-2.webp",
+            "alt": "FreeSun: v2, the HudOverlay concept"
+          },
+          {
+            "src": "shots/day-22-3.webp",
+            "alt": "FreeSun: v1, the MapTracker concept"
+          }
+        ]
+      },
       "accent": "#F83800",
-      "glyph": "AU",
+      "glyph": "FS",
       "boardwalk": {
         "kind": "ride",
-        "venue": "Agent Coaster",
+        "venue": "Sunrise Flight",
         "landmark": "sky-glider"
       },
       "atlas": {
-        "kind": "Prototype",
-        "when": "Oct",
-        "motif": "cells",
+        "kind": "Flight tracker",
+        "when": "Fall",
+        "motif": "rings",
         "palette": [
-          "#0b0b0a",
-          "#f7a928",
-          "#f1f0ec",
-          "#1f5bff"
+          "#e3e5d8",
+          "#16242a",
+          "#c4700a",
+          "#a8ccd3"
         ]
       }
     },
     {
       "day": 23,
-      "slug": "semantic-release-skill",
-      "title": "semantic-release skill",
-      "tagline": "A Claude skill that sets up semantic-release.",
-      "summary": "A Claude skill that sets up semantic-release with squash merges and pull-request title linting, benchmarked over a first iteration.",
-      "role": "Author",
-      "when": "October 2026",
+      "slug": "alpenglow",
+      "title": "Alpenglow",
+      "tagline": "A portfolio redesign over a WebGL ridge field.",
+      "summary": "Portfolio redesign v1: a horizontal rail of work over a WebGL mountain ridge field, with one set of color tokens driving both the page and the shader.",
+      "role": "Design + build",
+      "when": "Fall 2026",
       "tags": [
-        "CI/CD",
-        "AI tooling"
+        "Portfolio",
+        "WebGL",
+        "Art direction"
       ],
-      "link": null,
+      "link": {
+        "href": "https://claude.ai/artifact/9XcLMLguJSynmivwj2bH5f",
+        "label": "Open the Alpenglow concept"
+      },
       "story": [
         {
           "heading": "The reading",
-          "body": "A Claude skill that sets up semantic-release."
+          "body": "Portfolio redesign v1, set over a WebGL mountain ridge field."
         },
         {
           "heading": "The spread",
-          "body": "Squash merges and pull-request title linting."
+          "body": "Work runs along a horizontal rail you scroll, drag or step through."
         },
         {
           "heading": "The fortune",
-          "body": "Benchmarked over a first iteration."
+          "body": "One set of color tokens drives both the page and the shader."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-23.webp",
+          "alt": "Alpenglow: the portfolio intro over the ridge field"
+        },
+        "gallery": [
+          {
+            "src": "shots/day-23.webp",
+            "alt": "Alpenglow: the portfolio intro over the ridge field"
+          },
+          {
+            "src": "shots/day-23-2.webp",
+            "alt": "Alpenglow: the portfolio intro in light mode"
+          },
+          {
+            "src": "shots/day-23-3.webp",
+            "alt": "Alpenglow: the Contact panel"
+          }
+        ]
+      },
       "accent": "#3CBCFC",
-      "glyph": "SR",
+      "glyph": "AG",
       "boardwalk": {
         "kind": "tent",
-        "venue": "Release Reader"
+        "venue": "Alpenglow Lodge"
       },
       "atlas": {
-        "kind": "Claude skill",
-        "when": "Oct",
-        "motif": "rows",
+        "kind": "Portfolio concept",
+        "when": "Fall",
+        "motif": "waves",
         "palette": [
-          "#0e0e0c",
-          "#c3c95a",
-          "#f4f2ea",
-          "#5bc5ea"
+          "#0b0e14",
+          "#e8edf4",
+          "#ff7a4f",
+          "#3e5674"
         ]
       }
     },

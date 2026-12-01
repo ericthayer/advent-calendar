@@ -69,8 +69,14 @@ html.egg-wire a { color: #00e !important; text-decoration: underline !important;
 .bday-also li:not(:last-child)::after { content: "/"; margin: 0 14px; color: var(--b-rule); }
 .bday-also span { font-family: var(--mono); font-size: .72rem; color: var(--b-ink-2); }
 .bday-otd .b-note { margin-top: 12px; font-size: .78rem; }
-/* Eric's line art: white strokes on transparent, sitting on the poster's orange */
-.bday-art { display: block; width: 100%; height: auto; margin-top: clamp(20px, 3vw, 32px); }
+/* Eric's line art of Jeff Bridges: white strokes on transparent. On wide screens it sits centered
+   under the list and runs off the bottom of the page, behind the footer line. */
+.bday-art { display: block; width: min(100%, 420px); height: auto; margin: clamp(24px, 4vw, 48px) auto 0; pointer-events: none; }
+@media (min-width: 861px) {
+  .bday-art { width: min(64%, 460px); margin-bottom: calc(-1 * (clamp(32px, 5vw, 64px) + max(32px, env(safe-area-inset-bottom)) + 3rem)); }
+  .bday-foot { position: relative; z-index: 1; padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+  #bday .bday-wrap { padding-bottom: 0; }
+}
 
 .bday-facts { counter-reset: fact; }
 .bday-facts li { counter-increment: fact; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); column-gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--b-rule); }

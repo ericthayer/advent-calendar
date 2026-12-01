@@ -52,7 +52,6 @@ template.innerHTML = `
       <div class="machine__deck">
         <p class="machine__status" role="status" aria-live="polite" aria-atomic="true"></p>
         <div class="machine__actions">
-          <a class="enter" hidden></a>
           <button type="button" class="spin"><span class="spin__label">Spin</span></button>
         </div>
       </div>
@@ -84,7 +83,8 @@ export class JackpotMachine extends HTMLElement {
   #status!: HTMLElement;
   #spin!: HTMLButtonElement;
   #spinLabel!: HTMLElement;
-  #enter!: HTMLAnchorElement;
+  /** The way in to the calendar that was drawn. Made on the first result: a link with nowhere to go is not a link. */
+  #enter: HTMLAnchorElement | null = null;
   #drawn: ExperienceId | null = null;
   #built = false;
 
@@ -99,7 +99,6 @@ export class JackpotMachine extends HTMLElement {
     this.#status = this.querySelector<HTMLElement>('.machine__status')!;
     this.#spin = this.querySelector<HTMLButtonElement>('.spin')!;
     this.#spinLabel = this.querySelector<HTMLElement>('.spin__label')!;
-    this.#enter = this.querySelector<HTMLAnchorElement>('.enter')!;
 
     this.#reels.forEach((reel, index) => {
       const experience = experiences[index % experiences.length];
@@ -122,7 +121,7 @@ export class JackpotMachine extends HTMLElement {
     this.#drawn = winner.id;
     this.#setState('spinning');
     // The last result's link keeps its place but cannot be used while the reels turn.
-    this.#enter.inert = true;
+    if (this.#enter) this.#enter.inert = true;
     this.#spin.setAttribute('aria-disabled', 'true');
     this.#reelGroup.setAttribute('aria-label', 'The reels are spinning.');
     // Sighted visitors watch the reels; the live region stays quiet until there is a result.
@@ -141,16 +140,20 @@ export class JackpotMachine extends HTMLElement {
     this.#setState('won');
     this.#describeReels();
     this.#status.textContent = `Three of a kind. You drew ${winner.name}.`;
-    this.#enter.href = winner.href;
-    this.#enter.dataset.pick = winner.id;
-    this.#enter.textContent = `Open ${winner.name}`;
-    this.#enter.hidden = false;
-    this.#enter.inert = false;
+    const enter = this.#enter ?? document.createElement('a');
+    enter.className = 'enter';
+    enter.href = winner.href;
+    enter.dataset.pick = winner.id;
+    enter.textContent = `Open ${winner.name}`;
+    enter.inert = false;
+    // Above Spin again, and before it in the tab order.
+    if (!this.#enter) this.#spin.before(enter);
+    this.#enter = enter;
     this.#machine.dataset.drawn = winner.id;
     this.#spinLabel.textContent = 'Spin again';
     this.#spin.removeAttribute('aria-disabled');
     // Whoever pressed Spin lands on the way in; Spin again is the next stop.
-    if (document.activeElement === this.#spin) this.#enter.focus({ preventScroll: true });
+    if (document.activeElement === this.#spin) enter.focus({ preventScroll: true });
   }
 
   #setState(state: State): void {

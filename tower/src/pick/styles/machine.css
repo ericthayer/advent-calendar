@@ -242,10 +242,6 @@
   box-shadow: inset 0 0.5cqi 0 rgb(255 255 255 / 0.25), 0 1.4cqi 0 var(--cocoa);
 }
 
-.enter[hidden] {
-  display: none;
-}
-
 .enter[inert] {
   visibility: hidden;
 }

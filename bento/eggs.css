@@ -69,11 +69,11 @@ html.egg-wire a { color: #00e !important; text-decoration: underline !important;
 .bday-also li:not(:last-child)::after { content: "/"; margin: 0 14px; color: var(--b-rule); }
 .bday-also span { font-family: var(--mono); font-size: .72rem; color: var(--b-ink-2); }
 .bday-otd .b-note { margin-top: 12px; font-size: .78rem; }
-/* Eric's line art of Jeff Bridges: white strokes on transparent. On wide screens it sits centered
-   under the list and runs off the bottom of the page, behind the footer line. */
-.bday-art { display: block; width: min(100%, 420px); height: auto; margin: clamp(24px, 4vw, 48px) auto 0; pointer-events: none; }
+/* Eric's line art of Jeff Bridges: white strokes on transparent at 50% opacity. On wide screens it sits
+   at the right of the column under the list, clear of the footer text, and runs off the bottom of the page, behind the footer line. */
+.bday-art { display: block; width: min(100%, 420px); height: auto; margin: clamp(24px, 4vw, 48px) auto 0; opacity: .5; pointer-events: none; }
 @media (min-width: 861px) {
-  .bday-art { width: min(64%, 460px); margin-bottom: calc(-1 * (clamp(32px, 5vw, 64px) + max(32px, env(safe-area-inset-bottom)) + 3rem)); }
+  .bday-art { width: min(64%, 460px); margin-right: 0; margin-bottom: calc(-1 * (clamp(32px, 5vw, 64px) + max(32px, env(safe-area-inset-bottom)) + 3rem)); }
   .bday-foot { position: relative; z-index: 1; padding-bottom: max(32px, env(safe-area-inset-bottom)); }
   #bday .bday-wrap { padding-bottom: 0; }
 }

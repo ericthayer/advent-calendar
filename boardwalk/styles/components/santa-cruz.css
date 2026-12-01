@@ -89,12 +89,12 @@
 }
 
 /* --- Colonnade at the end of the boardwalk ------------------------- */
-/* Seen from the boardwalk facing the ocean, so the art is mirrored: arcade
+/* Seen from the boardwalk facing the ocean: arcade
    on the left, domed tower on the right. Anchored to the end of the track
    and clipped there, so its right edge bleeds off screen at the last booth. */
 .bw-colonnade {
   --bleed: calc(64px * var(--booth-scale, 1));
-  --colonnade-w: calc(var(--colonnade-cells) * 4px * var(--booth-scale, 1));
+  --colonnade-w: calc(var(--colonnade-base-w) * var(--booth-scale, 1));
 
   position: absolute;
   bottom: var(--deck-h);
@@ -103,11 +103,12 @@
   overflow: hidden;
   pointer-events: none;
 
-  & svg {
+  & img {
     display: block;
     width: var(--colonnade-w);
     height: auto;
-    scale: -1 1;
+    max-width: none;
+    image-rendering: pixelated;
   }
 }
 
@@ -165,10 +166,9 @@
     left: -8px;
     top: 40px;
     width: 68px;
-    height: 14px;
-    background: var(--c-gray);
-    border: 3px solid var(--c-black);
-    clip-path: polygon(0 100%, 12% 30%, 30% 0, 70% 0, 88% 40%, 100% 100%);
+    height: 20px;
+    background: url('./art/lighthouse-point.png') center / 100% 100% no-repeat;
+    image-rendering: pixelated;
   }
 }
 

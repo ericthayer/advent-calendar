@@ -4,6 +4,7 @@ import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { skaterAtlas } from './skater-art.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const dist = join(root, 'dist');
@@ -18,6 +19,12 @@ run('npx tsc -p tsconfig.sw.json');
 
 // 2. Static shell
 cpSync(join(root, 'public'), dist, { recursive: true });
+
+// Original skater artwork, coloured at build time for a single cacheable PNG.
+const { config } = await import('../dist/js/config.js');
+const { BOARDWALK_PALETTE } = await import('../dist/js/lib/boardwalk-palette.js');
+mkdirSync(join(dist, 'art'), { recursive: true });
+writeFileSync(join(dist, 'art/skater.png'), skaterAtlas({ ...BOARDWALK_PALETTE, ...config.player.palette }));
 
 // Preview builds allow #dec-N time travel on any host (for review links).
 if (process.env.BW_PREVIEW === '1') {

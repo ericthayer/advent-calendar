@@ -1,3 +1,4 @@
+import { PARK_PALETTE } from './park-palette.js';
 import { h } from './dom.js';
 import { pixelSvg } from './pixel.js';
 import { SURFER } from './sprites-santa-cruz.js';
@@ -45,8 +46,8 @@ export function bigWave(): HTMLElement {
   return h(
     'span',
     { class: 'bw-wave', 'aria-hidden': 'true' },
-    pixelSvg(waveGrid(), { scale: 8, className: 'bw-wave__art' }),
-    h('span', { class: 'bw-wave__surfer' }, pixelSvg(SURFER, { scale: 4 })),
+    pixelSvg(waveGrid(), { scale: 8, palette: PARK_PALETTE, className: 'bw-wave__art' }),
+    h('span', { class: 'bw-wave__surfer' }, pixelSvg(SURFER, { scale: 4, palette: PARK_PALETTE })),
     h('span', { class: 'bw-wave__shout' }, 'SURF’S UP!'),
   );
 }

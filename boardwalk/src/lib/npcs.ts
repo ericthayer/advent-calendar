@@ -3,8 +3,10 @@ import { config } from '../config.js';
 import { h } from './dom.js';
 import { reducedMotion } from './motion.js';
 import { pixelSvg } from './pixel.js';
-import { GULL, GULL_FLY, STROLLER, TRASH, WORKER } from './sprites.js';
-import { SEA_LION, SEA_LION_BARK } from './sprites-santa-cruz.js';
+import { BOARDWALK_PALETTE } from './boardwalk-palette.js';
+import { GULL, GULL_FLY, SEA_LION, SEA_LION_BARK, STROLLER, TRASH } from './obstacle-art.js';
+import { PARK_PALETTE } from './park-palette.js';
+import { WORKER } from './sprites.js';
 
 export type NpcKind = 'trash' | 'gull' | 'worker' | 'stroller' | 'sealion';
 
@@ -43,8 +45,6 @@ const FILLERS: readonly NpcKind[] = ['trash', 'gull', 'worker', 'stroller'];
 const COUNT = 10;
 const LINES: Readonly<Record<NpcKind, string>> = { trash: 'CLANG!', gull: 'SQUAWK!', worker: 'HEY! WATCH IT!', stroller: 'WHOA!', sealion: 'ARF! ARF!' };
 const HALF: Readonly<Record<NpcKind, number>> = { trash: 18, gull: 16, worker: 28, stroller: 24, sealion: 22 };
-/** People match the skater's pixel size (4); props and animals stay at 3. */
-const SCALE: Readonly<Record<NpcKind, number>> = { trash: 3, gull: 3, worker: 4, stroller: 3, sealion: 3 };
 const SPRITES: Readonly<Record<NpcKind, readonly (readonly string[])[]>> = {
   trash: [TRASH],
   gull: [GULL, GULL_FLY],
@@ -108,7 +108,11 @@ export class Npcs {
   }
 
   #add(kind: NpcKind, slot: number): void {
-    const frames = SPRITES[kind].map((grid, i) => pixelSvg(grid, { scale: SCALE[kind], className: i === 0 ? 'bw-npc__frame' : 'bw-npc__frame is-off' }));
+    const frames = SPRITES[kind].map((grid, i) => pixelSvg(grid, {
+      scale: 2,
+      palette: kind === 'worker' ? PARK_PALETTE : BOARDWALK_PALETTE,
+      className: i === 0 ? 'bw-npc__frame' : 'bw-npc__frame is-off',
+    }));
     const sprite = h('span', { class: 'bw-npc__sprite' }, ...frames);
     const bubble = h('span', { class: 'bw-npc__bubble' }, LINES[kind]);
     const el = h('span', { class: `bw-npc bw-npc--${kind}` }, bubble, sprite);

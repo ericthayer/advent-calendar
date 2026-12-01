@@ -1,8 +1,9 @@
+import { PARK_PALETTE } from './park-palette.js';
 import { h } from './dom.js';
 import { mulberry32 } from './motion.js';
 import { pixelSvg } from './pixel.js';
 import { CLOUD, GLIDER_CHAIR, MOON, PALM, SUN } from './sprites.js';
-import { CAVEMAN_CHAIR, LIGHTHOUSE, SURFER_WAIT } from './sprites-santa-cruz.js';
+import { CAVEMAN_CHAIR, LIGHTHOUSE, SAILBOAT, SURFER_WAIT } from './sprites-santa-cruz.js';
 import { capitola, wharf } from './wharf.js';
 
 export interface Layer {
@@ -29,7 +30,7 @@ export function buildScenery(worldWidth: number, viewport: number): Layer[] {
 
   const clouds = layer('clouds', 0.12, span(0.12));
   for (let x = 40; x < span(0.12); x += 240 + rand() * 280) {
-    const cloud = h('span', { class: 'bw-scenery__cloud' }, pixelSvg(CLOUD, { scale: rand() > 0.5 ? 6 : 4 }));
+    const cloud = h('span', { class: 'bw-scenery__cloud' }, pixelSvg(CLOUD, { scale: rand() > 0.5 ? 3 : 2, palette: PARK_PALETTE }));
     clouds.el.append(place(cloud, { '--x': `${Math.round(x)}px`, '--y': `${Math.round(4 + rand() * 22)}%` }));
   }
 
@@ -41,14 +42,14 @@ export function buildScenery(worldWidth: number, viewport: number): Layer[] {
   sea.el.append(capitola(endX + viewport * 0.04, viewport * 0.36));
   sea.el.append(wharf(endX + viewport * 0.44, viewport * 0.56 + 48));
   for (let x = 640; x < endX + viewport * 0.36; x += 1100 + rand() * 700) {
-    const boat = h('span', { class: 'bw-scenery__boat' });
+    const boat = h('span', { class: 'bw-scenery__boat' }, pixelSvg(SAILBOAT, { scale: 2, palette: PARK_PALETTE }));
     sea.el.append(place(boat, { '--x': `${Math.round(x)}px` }));
   }
   sea.el.append(lighthousePoint(Math.round(viewport * 0.72)));
 
   const palms = layer('palms', 0.6, span(0.6));
   for (let x = 120; x < span(0.6); x += 360 + rand() * 340) {
-    const palm = h('span', { class: 'bw-scenery__palm' }, pixelSvg(PALM, { scale: 6 }));
+    const palm = h('span', { class: 'bw-scenery__palm' }, pixelSvg(PALM, { scale: 3, palette: PARK_PALETTE }));
     palms.el.append(place(palm, { '--x': `${Math.round(x)}px` }));
   }
 
@@ -64,9 +65,9 @@ function lighthousePoint(x: number): HTMLElement {
     h(
       'span',
       { class: 'bw-scenery__point' },
-      h('span', { class: 'bw-scenery__lighthouse' }, pixelSvg(LIGHTHOUSE, { scale: 3 })),
-      h('span', { class: 'bw-scenery__surfer' }, pixelSvg(SURFER_WAIT, { scale: 2 })),
-      h('span', { class: 'bw-scenery__surfer bw-scenery__surfer--2' }, pixelSvg(SURFER_WAIT, { scale: 2 })),
+      h('span', { class: 'bw-scenery__lighthouse' }, pixelSvg(LIGHTHOUSE, { scale: 1.5, palette: PARK_PALETTE })),
+      h('span', { class: 'bw-scenery__surfer' }, pixelSvg(SURFER_WAIT, { scale: 1, palette: PARK_PALETTE })),
+      h('span', { class: 'bw-scenery__surfer bw-scenery__surfer--2' }, pixelSvg(SURFER_WAIT, { scale: 1, palette: PARK_PALETTE })),
     ),
     { '--x': `${x}px` },
   );
@@ -77,8 +78,8 @@ export function buildSky(): HTMLElement {
     'div',
     { class: 'bw-sky', 'aria-hidden': 'true' },
     h('span', { class: 'bw-sky__stars' }),
-    h('span', { class: 'bw-sky__sun' }, pixelSvg(SUN, { scale: 6 })),
-    h('span', { class: 'bw-sky__moon' }, pixelSvg(MOON, { scale: 6 })),
+    h('span', { class: 'bw-sky__sun' }, pixelSvg(SUN, { scale: 3, palette: PARK_PALETTE })),
+    h('span', { class: 'bw-sky__moon' }, pixelSvg(MOON, { scale: 3, palette: PARK_PALETTE })),
   );
 }
 
@@ -111,7 +112,7 @@ export function skyGlider(towers: readonly number[], onCaveman?: () => void): HT
       const color = CHAIR_COLORS[(k + (line === 'back' ? 2 : 0)) % CHAIR_COLORS.length] ?? '#F83800';
       /* Two cavemen ride: one heading out, one on his way back */
       const caveman = (line === 'out' && k === 1) || (line === 'back' && k === Math.floor(perLine / 2));
-      const chair = caveman ? cavemanChair(onCaveman, line === 'back' ? '#F83800' : '#F8B800') : h('span', { class: 'bw-glider__chair' }, pixelSvg(GLIDER_CHAIR, { scale: 3, palette: { c: color } }));
+      const chair = caveman ? cavemanChair(onCaveman, line === 'back' ? '#F83800' : '#F8B800') : h('span', { class: 'bw-glider__chair' }, pixelSvg(GLIDER_CHAIR, { scale: 1.5, palette: { ...PARK_PALETTE, c: color } }));
       chair.style.setProperty('--p', (k / perLine).toFixed(4));
       cable.append(chair);
     }
@@ -126,7 +127,7 @@ function cavemanChair(onTap?: () => void, color = '#F8B800'): HTMLElement {
     'span',
     { class: 'bw-glider__chair bw-glider__chair--caveman' },
     h('span', { class: 'bw-caveman__bubble' }, 'OOGA!'),
-    pixelSvg(CAVEMAN_CHAIR, { scale: 3, palette: { c: color } }),
+    pixelSvg(CAVEMAN_CHAIR, { scale: 1.5, palette: { ...PARK_PALETTE, c: color } }),
   );
   if (onTap) {
     const hit = h('button', { type: 'button', class: 'bw-caveman__hit', tabindex: -1 });

@@ -1,5 +1,6 @@
 import { h } from './dom.js';
 import { grid } from './grid.js';
+import { PARK_PALETTE } from './park-palette.js';
 import { pixelSvg } from './pixel.js';
 
 /**
@@ -34,6 +35,10 @@ function wharfArt(width: number): string[] {
     if (x0 + w >= width) continue;
     const base = deck + 2;
     g.rect(x0, base, x0 + w, base + ht - 1, wall);
+    for (let x = x0 + 3; x < x0 + w - 2; x += 6) {
+      g.rect(x, base + 2, x + 2, base + 4, 'g');
+      g.set(x, base + 4, 'o');
+    }
     g.rect(x0 + Math.floor(w / 2) - 1, base, x0 + Math.floor(w / 2), base + 2, 'k');
     for (let i = 0; i <= 1; i += 1) g.rect(x0 - 1 + i, base + ht + i, x0 + w + 1 - i, base + ht + i, roof);
   }
@@ -42,7 +47,9 @@ function wharfArt(width: number): string[] {
   g.rect(0, rail + 1, width - 1, rail + 1, 'x');
   for (let x = 70; x < width; x += 80) {
     g.rect(x, rail + 1, x, rail + 6, 'k');
+    g.rect(x - 1, rail + 6, x + 1, rail + 8, 'n');
     g.set(x, rail + 7, 'y');
+    g.set(x, rail + 9, 'h');
   }
   return g.rows();
 }
@@ -68,7 +75,7 @@ export function wharf(x: number, widthPx: number): HTMLElement {
   const el = h(
     'span',
     { class: 'bw-scenery__wharf' },
-    pixelSvg(wharfArt(cells), { scale: CELL }),
+    pixelSvg(wharfArt(cells), { scale: CELL, palette: PARK_PALETTE }),
   );
   el.style.setProperty('--x', `${Math.round(x)}px`);
   el.style.setProperty('--wharf-h', `${H * CELL}px`);
@@ -77,7 +84,7 @@ export function wharf(x: number, widthPx: number): HTMLElement {
 }
 
 export function capitola(x: number, widthPx: number): HTMLElement {
-  const el = h('span', { class: 'bw-scenery__capitola' }, pixelSvg(capitolaArt(Math.ceil(widthPx / 2)), { scale: 2 }));
+  const el = h('span', { class: 'bw-scenery__capitola' }, pixelSvg(capitolaArt(Math.ceil(widthPx / 2)), { scale: 2, palette: PARK_PALETTE }));
   el.style.setProperty('--x', `${Math.round(x)}px`);
   return el;
 }

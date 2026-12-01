@@ -1,6 +1,8 @@
 bw-booth {
-  --awning-a: var(--c-red);
-  --awning-b: var(--c-white);
+  /* Six 112 × 120 cells, painted at 2×. Both the facade and its moving
+     shutter use this registration, so the shop display lines up when closed. */
+  --facade-x: 0px;
+  --facade-image: url('./art/shopfronts.png');
 
   position: absolute;
   bottom: var(--deck-h);
@@ -10,18 +12,22 @@ bw-booth {
   scale: var(--booth-scale, 1);
   transform-origin: left bottom;
 
-  &[data-kind='snack'] { --awning-a: var(--c-pink); }
-  &[data-kind='game'] { --awning-a: var(--c-yellow); --awning-b: var(--c-red); }
-  &[data-kind='arcade'] { --awning-a: var(--c-blue); --awning-b: var(--c-black); }
-  &[data-kind='ride'] { --awning-a: var(--c-sky); --awning-b: var(--c-white); }
-  &[data-kind='tent'] { --awning-a: var(--c-purple); --awning-b: var(--c-yellow); }
+  &[data-kind='snack'] { --facade-x: -224px; }
+  &[data-kind='game'] { --facade-x: -448px; }
+  &[data-kind='arcade'] { --facade-x: -672px; }
+  &[data-kind='ride'] { --facade-x: -896px; }
+  &[data-kind='tent'] { --facade-x: -1120px; }
 }
 
 .bw-booth__hit {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
+  /* Prize, gap, crown, sign, lintel, display window, counter. */
+  grid-template-rows: 48px 4px 50px 48px 12px 88px 42px;
+  justify-items: center;
   align-items: center;
+  isolation: isolate;
   width: 100%;
   padding: 0;
   font: inherit;
@@ -30,6 +36,17 @@ bw-booth {
   background: none;
   border: 0;
   cursor: pointer;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    height: 240px;
+    background: var(--facade-image) var(--facade-x) bottom / 1344px 240px no-repeat;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
 
   &:focus-visible {
     outline: 4px solid var(--c-yellow);
@@ -40,7 +57,7 @@ bw-booth {
 .bw-booth__prize {
   display: block;
   height: 48px;
-  margin-bottom: 4px;
+  grid-row: 1;
 
   & svg {
     display: block;
@@ -55,78 +72,22 @@ bw-booth {
   }
 }
 
-/* --- Roofs ---------------------------------------------------------- */
-.bw-booth__roof {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 36px;
-  background: repeating-linear-gradient(90deg, var(--awning-a) 0 28px, var(--awning-b) 28px 56px);
-  border: 4px solid var(--c-black);
-
-  /* Scalloped valance */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 100% 0 auto;
-    height: 14px;
-    background:
-      radial-gradient(circle at 14px 0, var(--awning-a) 13px, transparent 13.5px) 0 0 / 56px 14px repeat-x,
-      radial-gradient(circle at 14px 0, var(--awning-b) 13px, transparent 13.5px) 28px 0 / 56px 14px repeat-x;
-    filter: drop-shadow(0 4px 0 var(--c-black));
-  }
-}
-
-bw-booth[data-kind='tent'] .bw-booth__roof {
-  height: 60px;
-  background: repeating-linear-gradient(90deg, var(--awning-a) 0 20px, var(--awning-b) 20px 40px);
-  border: 0;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-
-  &::after {
-    display: none;
-  }
-}
-
-bw-booth[data-kind='arcade'] .bw-booth__roof {
-  height: 40px;
-  background:
-    radial-gradient(circle, var(--c-yellow) 0 4px, transparent 4.5px) 0 50% / 20px 20px repeat-x,
-    var(--c-black);
-  border-color: var(--c-blue);
-
-  &::after {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: bw-bulbs 1.4s steps(1) infinite;
-  }
-}
-
-/* --- Sign ----------------------------------------------------------- */
+/* Live venue lettering sits inside the painted fascia. */
 .bw-booth__sign {
   position: relative;
-  z-index: 1;
+  grid-row: 4;
+  top: 3px;
   display: grid;
-  gap: 5px;
-  min-width: 168px;
-  max-width: 204px;
-  margin-top: 16px;
-  padding: 8px 10px;
-  background: var(--c-black);
-  border: 4px solid var(--c-white);
-  box-shadow: var(--shadow-step);
+  align-content: center;
+  gap: 3px;
+  width: 176px;
+  min-height: 38px;
+  padding: 2px 4px;
   transition: translate 0.15s steps(2);
 }
 
-bw-booth[data-kind='tent'] .bw-booth__sign,
-bw-booth[data-kind='arcade'] .bw-booth__sign {
-  margin-top: 6px;
-}
-
 .bw-booth__hit:hover .bw-booth__sign {
-  translate: 0 -3px;
+  translate: 0 -1px;
 }
 
 .bw-booth__date {
@@ -145,28 +106,24 @@ bw-booth[data-kind='arcade'] .bw-booth__sign {
 .bw-booth__window {
   position: relative;
   display: block;
-  width: 184px;
-  height: 96px;
-  margin-top: 14px;
+  grid-row: 6;
+  width: 176px;
+  height: 88px;
   overflow: hidden;
   background: var(--c-black);
-  border: 4px solid var(--c-black);
-  box-shadow:
-    0 0 0 8px var(--c-wood),
-    0 0 0 12px var(--c-black);
 }
 
 .bw-booth__screen {
   position: absolute;
-  inset: 4px;
+  inset: 0;
   display: grid;
   place-content: center;
   gap: 6px;
   padding: 4px;
   color: var(--c-white);
-  background:
-    radial-gradient(circle at 1px 1px, rgb(0 0 0 / 0.22) 1px, transparent 1.5px) 0 0 / 4px 4px,
-    var(--booth-accent);
+  isolation: isolate;
+  background: var(--facade-image) calc(var(--facade-x) - 24px) -110px / 1344px 240px no-repeat;
+  image-rendering: pixelated;
   text-shadow:
     2px 0 var(--c-black),
     -2px 0 var(--c-black),
@@ -175,12 +132,30 @@ bw-booth[data-kind='arcade'] .bw-booth__sign {
     2px 2px var(--c-black);
 }
 
+.bw-booth__screen::before,
+.bw-booth__shutter::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 4px;
+  width: 44px;
+  height: 60px;
+  z-index: -1;
+  background: url('./art/window-displays.png') var(--display-x) 0 / 1056px 60px no-repeat;
+  pointer-events: none;
+}
+
 .bw-booth__glyph {
+  justify-self: center;
+  padding: 2px 4px;
+  background: var(--booth-accent);
   font: 400 22px/1 var(--font-display);
 }
 
 .bw-booth__mini {
-  max-width: 156px;
+  max-width: 92px;
+  padding: 2px 4px;
+  background: #292a40;
   font: 700 12px/1.1 var(--font-ui);
   text-transform: uppercase;
 }
@@ -192,8 +167,10 @@ bw-booth[data-kind='arcade'] .bw-booth__sign {
   place-content: center;
   justify-items: center;
   gap: 6px;
-  background: repeating-linear-gradient(180deg, var(--c-silver) 0 8px, var(--c-gray) 8px 10px);
-  border-bottom: 6px solid var(--c-gray);
+  isolation: isolate;
+  /* Interior crop of the same storefront cell, starting at (12, 55). */
+  background: var(--facade-image) calc(var(--facade-x) - 24px) -110px / 1344px 240px no-repeat;
+  image-rendering: pixelated;
 }
 
 .bw-booth__shutter-label {
@@ -204,13 +181,23 @@ bw-booth[data-kind='arcade'] .bw-booth__sign {
   border: 2px solid var(--c-black);
 }
 
-.bw-booth__counter {
-  display: block;
-  width: 216px;
-  height: 28px;
-  margin-top: 12px;
-  background: linear-gradient(var(--c-white) 0 6px, var(--c-black) 6px 10px, var(--c-wood) 10px);
-  border: 4px solid var(--c-black);
+/* The arcade's original twinkle uses the painted marquee bulbs. */
+@media (prefers-reduced-motion: no-preference) {
+  bw-booth[data-kind='arcade'] .bw-booth__hit::after {
+    content: '';
+    position: absolute;
+    top: 100px;
+    left: 12px;
+    width: 202px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, #fff1ce 0 2px, transparent 2px 28px);
+    pointer-events: none;
+    animation: bw-marquee 1.4s steps(1) infinite;
+  }
+}
+
+@keyframes bw-marquee {
+  50% { background-position-x: 14px; }
 }
 
 /* --- Status chrome -------------------------------------------------- */
@@ -270,11 +257,6 @@ bw-booth[near] .bw-booth__bubble,
 .bw-booth__hit:focus-visible .bw-booth__bubble {
   opacity: 1;
 }
-
-bw-booth:not([open]) .bw-booth__roof {
-  filter: saturate(0.7) brightness(0.92);
-}
-
 
 /* Soft shadow behind each shop that fades out, to separate it from the
    rides and crowd behind. Lives in the booth's own stacking context. */

@@ -1,7 +1,7 @@
 {
   "name": "boardwalk-26",
   "version": "1.0.0",
-  "description": "Boardwalk 26 \u2014 an 8-bit advent calendar of a year in design and development.",
+  "description": "Boardwalk 26 — an 8-bit advent calendar of a year in design and development.",
   "scripts": {
     "sync": "node ../shared/sync.mjs src/data/projects.generated.ts --shots=public/shots --audio=public/audio",
     "prebuild": "npm run sync",
@@ -12,6 +12,7 @@
     "icons": "python3 scripts/icons.py"
   },
   "devDependencies": {
+    "pngjs": "^7.0.0",
     "typescript": "^5.9.3"
   },
   "dependencies": {

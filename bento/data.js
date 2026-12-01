@@ -49,15 +49,15 @@ window.ADVENT = {
       body: "Jeff Bridges, The Dude in The Big Lebowski (1998), was born December 4, 1949. The Dude abides. So does Eric.",
       bowling: "Fitting, too: this fall Eric built Frame Keeper, a scorekeeper for league night, lanes and all. Door 17.",
       // Kandinsky's December 4 is Old Style (Julian); Britannica gives "December 4 [December 16, New Style], 1866".
-      // Crazy Horse's birth date was never recorded; historians put the year at about 1840 (NPS, Wikipedia).
+      // Same order as the line art: Bridges, Kandinsky, Jay-Z, Tomei.
       also: [
-        { name: "Crazy Horse", year: "c. 1840" },
         { name: "Wassily Kandinsky", year: "1866" },
         { name: "Jay-Z", year: "1969" },
+        { name: "Marisa Tomei", year: "1964" },
       ],
-      alsoNote: "Kandinsky's December 4 is by the Julian calendar Russia used then. Crazy Horse's exact birth date was never recorded.",
+      alsoNote: "Kandinsky's December 4 is by the Julian calendar Russia used then.",
       // Line art from Eric (Dec 1 2026), recolored white on transparent.
-      art: { src: "img/born-dec-04.png", width: 1349, height: 593, alt: "Line drawings of Jeff Bridges, Wassily Kandinsky, Jay-Z and Crazy Horse, each signed with a name." },
+      art: { src: "img/born-dec-04.png", width: 1349, height: 593, alt: "Line drawings of Jeff Bridges, Wassily Kandinsky, Jay-Z and Marisa Tomei, each signed with a name." },
     },
   },
 

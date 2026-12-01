@@ -149,11 +149,59 @@
 }
 
 .slide__actions {
+  container: actions / inline-size;
+  justify-self: stretch;
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.slide__links,
+.slide__quiz-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
-  margin-top: 0.4rem;
+}
+
+.lbl-short {
+  display: none;
+}
+
+/* Narrow actions: one row of short links, one row for the quiz. The long
+   words stay in the accessible name. */
+@container actions (max-width: 36rem) {
+  .lbl-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .lbl-short {
+    display: inline;
+  }
+
+  .slide__links,
+  .slide__quiz-row {
+    flex-wrap: nowrap;
+  }
+
+  .slide__links > * {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0.6rem;
+  }
+
+  .slide__answer {
+    flex: 1 1 auto;
+  }
+
+  .slide__quiz {
+    flex: none;
+  }
 }
 
 .show .button {
@@ -176,6 +224,7 @@
 }
 
 .slide__visit svg {
+  flex: none;
   width: 1em;
   height: 1em;
   fill: none;

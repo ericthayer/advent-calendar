@@ -9,6 +9,10 @@
       content="Three advent calendars for one year of design and code. Spin the slot machine for a surprise, or pick your own."
     />
     <meta name="theme-color" content="#0b2217" />
+    <!-- The bough is the largest thing painted, and the page only learns it needs it once the script runs. -->
+    <link rel="preload" as="image" type="image/webp" href="/src/pick/img/bough.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href="/src/pick/img/backdrop-tall.webp" media="(max-width: 65.99rem)" />
+    <link rel="preload" as="image" type="image/webp" href="/src/pick/img/backdrop.webp" media="(min-width: 66rem)" />
     <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
   </head>
@@ -32,21 +36,21 @@
             <ul class="picks__list">
               <li>
                 <a class="tag" data-pick="tower" href="../">
-                  <img class="tag__thumb" src="/src/pick/img/tower.webp" alt="" width="560" height="700" />
+                  <img class="tag__thumb" src="/src/pick/img/tower.webp" alt="" width="360" height="450" />
                   <span class="tag__name">The Tower</span>
                   <span class="tag__blurb">A Tower of Babel in pen and ink. One story opens each night.</span>
                 </a>
               </li>
               <li>
                 <a class="tag" data-pick="boardwalk" href="https://advent-design-boardwalk.netlify.app/">
-                  <img class="tag__thumb" src="/src/pick/img/boardwalk.webp" alt="" width="560" height="700" />
+                  <img class="tag__thumb" src="/src/pick/img/boardwalk.webp" alt="" width="360" height="450" />
                   <span class="tag__name">Boardwalk ’26</span>
                   <span class="tag__blurb">An 8-bit skate down the Santa Cruz boardwalk, one booth a day.</span>
                 </a>
               </li>
               <li>
                 <a class="tag" data-pick="atlas" href="https://advent-design-atlas.netlify.app/">
-                  <img class="tag__thumb" src="/src/pick/img/atlas.webp" alt="" width="560" height="700" />
+                  <img class="tag__thumb" src="/src/pick/img/atlas.webp" alt="" width="360" height="450" />
                   <span class="tag__name">Atlas</span>
                   <span class="tag__blurb">A calm bento wall of twenty-four doors.</span>
                 </a>

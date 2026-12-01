@@ -11,7 +11,7 @@
 .machine__swing {
   position: relative;
   padding-top: 40cqi;
-  transform-origin: 48cqi 14cqi;
+  transform-origin: 48cqi 9cqi;
 }
 
 .machine[data-state='spinning'] .machine__swing {
@@ -52,7 +52,8 @@
 .machine__twine {
   position: absolute;
   left: -0.5cqi;
-  top: 12cqi;
+  /* The top end is tucked under the bough's needles. */
+  top: 6cqi;
   bottom: 9.6cqi;
   width: 1cqi;
   border-radius: 99px;

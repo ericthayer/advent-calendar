@@ -28,8 +28,8 @@ function calendarTile(id: ExperienceId): HTMLElement {
   image.src = experience.thumb;
   // The reels are named as a group by the machine, so each picture is decorative.
   image.alt = '';
-  image.width = 560;
-  image.height = 700;
+  image.width = 360;
+  image.height = 450;
   image.decoding = 'async';
   tile.append(image);
   return tile;

@@ -174,7 +174,7 @@ const jobs = [
   ['backdrop.webp', backdrop(2000, 1300, 7, { quiet: [[0.02, 0.2, 0.34, 0.62], [0.33, 0.12, 0.36, 0.84]], ornaments: [[0.045, 0.2, 78, GOLD], [0.93, 0.58, 86, RED], [0.985, 0.86, 62, RED], [0.86, 0.93, 44, GOLD], [0.05, 0.95, 70, RED]] }), 68],
   // Phones: text on top, the ornament in the middle.
   ['backdrop-tall.webp', backdrop(1000, 2000, 19, { quiet: [[0.08, 0.02, 0.84, 0.2], [0.06, 0.2, 0.88, 0.5], [0.04, 0.7, 0.92, 0.26]], ornaments: [[0.0, 0.3, 80, GOLD], [1.0, 0.62, 86, RED]] }), 64],
-  ['bough.webp', hangingBough(1300, 640), 54, 1040],
+  ['bough.webp', hangingBough(1300, 640), 46, 920],
 ];
 
 for (const [name, svg, quality, width] of jobs) {

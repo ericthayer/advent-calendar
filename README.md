@@ -22,7 +22,7 @@ A fresh visit to the Tower's address opens **The Merry Jackpot** at `/pick/`: a 
 | The installed app | The Tower |
 | `/pick/` | The slot machine, always |
 
-The rule is a few lines of inline script at the top of `tower/index.html`. The slot machine remembers the last calendar a visitor opened (`advent-pick:choice` in `localStorage`) and marks it on a return visit. Names, links and blurbs live in `tower/src/pick/experiences.ts`; `pick/index.html` repeats them as plain links so the page works without JavaScript, and a test keeps the two in step. To refresh the reel pictures, screenshot each site at 800×1000 and save 560×700 WebPs to `tower/src/pick/img/`. The tree backdrop and the bough are drawn by `tower/scripts/pick-art.mjs`; run `npm run pick-art` in `tower/` to repaint them.
+The rule is a few lines of inline script at the top of `tower/index.html`. The slot machine remembers the last calendar a visitor opened (`advent-pick:choice` in `localStorage`) and marks it on a return visit. Names, links and blurbs live in `tower/src/pick/experiences.ts`; `pick/index.html` repeats them as plain links so the page works without JavaScript, and a test keeps the two in step. To refresh the reel pictures, screenshot each site at 800×1000 and save 360×450 WebPs to `tower/src/pick/img/`. The tree backdrop and the bough are drawn by `tower/scripts/pick-art.mjs`; run `npm run pick-art` in `tower/` to repaint them.
 
 With reduced motion on, the reels do not spin: the result appears at once. The result is announced through a live region, and the lever is a pointer shortcut for the Spin button.
 

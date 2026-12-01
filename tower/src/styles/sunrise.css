@@ -10,7 +10,7 @@
 
 :root {
   --summit-height: max(60vh, 380px);
-  /* Risen, the sun fills the sky over the summit, with room above for the replay button. */
+  /* Risen, the sun fills the sky over the summit, with room above it to breathe. */
   --sun-size: min(clamp(280px, 58vw, 540px), var(--summit-height) - var(--sun-headroom));
   --sun-headroom: 6.5rem;
   /* It stands on the plinth at the top of the tower. */
@@ -21,7 +21,7 @@
     #ffc9a3 0 57deg, transparent 0 63deg, #d9a6e6 0 66deg, transparent 0 72deg;
 }
 
-/* On phones the replay button also has to clear the progress counter above it. */
+/* On phones the sun also has to clear the toolbar pinned above it. */
 @media (max-width: 640px) {
   :root {
     --sun-headroom: 9.75rem;
@@ -83,16 +83,6 @@ babel-tower[data-sunlit]:not([data-sunrise]) .summit .cloud {
   }
 }
 
-.sunrise-replay {
-  position: absolute;
-  bottom: calc(var(--sun-foot) + var(--sun-size) + 0.5rem);
-  left: 50%;
-  z-index: 3;
-  translate: -50% 0;
-  box-shadow: 4px 4px 0 var(--ink);
-  white-space: nowrap;
-}
-
 /* --- Rays of colour down the tower --------------------------------------- */
 
 .tower-rays {
@@ -120,13 +110,10 @@ babel-tower[data-sunlit] .tower-rays {
   display: block;
 }
 
-/* .button sets a display, which would otherwise beat the hidden attribute. */
-.sunrise-replay[hidden] {
-  display: none;
-}
-
-babel-tower[data-sunrise] .sunrise-replay {
-  visibility: hidden;
+/* Easter egg: while the sun is up early, its face can be tapped to put it back (main.ts). */
+babel-tower[data-sun-early]:not([data-sunrise]) .sun__disc {
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 /* While it plays: colour over the whole page, coming from the sun. */

@@ -37,7 +37,9 @@ export class BabelTower extends HTMLElement {
     this.#draw();
 
     this.addEventListener('click', (event) => {
-      if ((event.target as Element).closest('.sunrise-replay')) return void this.sunrise();
+      // Easter egg: while the sun is up early, tapping it puts it back.
+      if (this.hasAttribute('data-sun-early') && (event.target as Element).closest('.sun__disc'))
+        return void this.dispatchEvent(new CustomEvent('sun-reset', { bubbles: true }));
       const door = (event.target as Element).closest<HTMLButtonElement>('.door');
       if (!door) return;
       const day = Number(door.dataset.day);
@@ -140,6 +142,7 @@ export class BabelTower extends HTMLElement {
       if (!reached) this.setSunlit(false);
       else if (animate) this.dispatchEvent(new CustomEvent('sun-reached', { bubbles: true }));
     }
+    this.#syncSunActions();
 
     this.#schedule();
   }
@@ -152,16 +155,24 @@ export class BabelTower extends HTMLElement {
   setSunlit(lit: boolean): void {
     this.#sunrise?.skip();
     setSunlit(this, lit);
-    this.querySelector<HTMLElement>('.sunrise-replay')!.hidden = !lit;
+    this.#syncSunActions();
+  }
+
+  /** The sun can be tapped back down only while it is up early: after day 24 there is nothing to undo. */
+  #syncSunActions(): void {
+    this.toggleAttribute('data-sun-early', this.hasAttribute('data-sunlit') && !isUnlocked(config.days, now()));
   }
 
   /** The day 24 reward: sun up, colour, and back down past everyone. Resolves when it is over or skipped. */
   sunrise(): Promise<void> {
     if (this.#sunrise) return this.#sunrise.done;
-    this.querySelector<HTMLElement>('.sunrise-replay')!.hidden = false;
     const sunrise = playSunrise(this);
     this.#sunrise = sunrise;
-    return sunrise.done.finally(() => (this.#sunrise = null));
+    this.#syncSunActions();
+    return sunrise.done.finally(() => {
+      this.#sunrise = null;
+      this.#syncSunActions();
+    });
   }
 
   #template(): string {
@@ -213,7 +224,6 @@ export class BabelTower extends HTMLElement {
         <div class="summit__plinth" aria-hidden="true"></div>
         <div class="summit__sun" aria-hidden="true">${sunSvg()}</div>
         ${cover}
-        <button class="button sunrise-replay" type="button" hidden>Watch the sun shine again</button>
       </div>
       <div class="tower-rays" aria-hidden="true"></div>
       ${peopleSprite()}${storeyDefs()}

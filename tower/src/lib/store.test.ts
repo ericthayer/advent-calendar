@@ -88,4 +88,24 @@ describe('store', () => {
     expect(store.isOpen(9, before)).toBe(false);
     expect(createStore(storage).answeredCount()).toBe(0);
   });
+
+  it('reseals one storey and forgets its answer, leaving the rest', () => {
+    const storage = memoryStorage();
+    const store = createStore(storage);
+    store.openEarly(9);
+    store.answer('hick', 1);
+    store.openEarly(24);
+    store.answer('last', 2);
+    const listener = vi.fn();
+    store.subscribe(listener);
+    store.reseal(24, 'last');
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(store.isOpen(24, before)).toBe(false);
+    expect(store.answerFor('last')).toBeUndefined();
+    expect(store.isOpen(9, before)).toBe(true);
+    expect(store.answerFor('hick')).toBe(1);
+    expect(createStore(storage).isOpen(24, before)).toBe(false);
+    store.reseal(24, 'last');
+    expect(listener).toHaveBeenCalledTimes(1);
+  });
 });

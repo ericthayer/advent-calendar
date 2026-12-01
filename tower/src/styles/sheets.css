@@ -136,21 +136,34 @@
   visibility: hidden;
 }
 
-/* Phones: the replay keeps its icon and gives its words to screen readers. */
+/* Phones: a shorter word beside the icon. Each width's name matches what it shows. */
+.sun-replay__short {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .sun-replay {
-    width: 2.75rem;
-    justify-content: center;
-    padding: 0;
+    padding-inline: 0.7rem;
   }
 
-  .sun-replay__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .sun-replay__long {
+    display: none;
+  }
+
+  .sun-replay__short {
+    display: inline;
+  }
+}
+
+/* The narrowest phones: both controls tighten up so they never touch. */
+@media (max-width: 360px) {
+  .sun-replay {
+    gap: 0.35rem;
+    padding-inline: 0.5rem;
+  }
+
+  .ledger__toggle {
+    padding-inline: 0.55rem;
   }
 }
 

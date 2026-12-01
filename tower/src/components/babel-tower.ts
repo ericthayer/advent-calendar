@@ -37,7 +37,9 @@ export class BabelTower extends HTMLElement {
     this.#draw();
 
     this.addEventListener('click', (event) => {
-      if ((event.target as Element).closest('.sunrise-reset')) return void this.dispatchEvent(new CustomEvent('sun-reset', { bubbles: true }));
+      // Easter egg: while the sun is up early, tapping it puts it back.
+      if (this.hasAttribute('data-sun-early') && (event.target as Element).closest('.sun__disc'))
+        return void this.dispatchEvent(new CustomEvent('sun-reset', { bubbles: true }));
       const door = (event.target as Element).closest<HTMLButtonElement>('.door');
       if (!door) return;
       const day = Number(door.dataset.day);
@@ -156,10 +158,9 @@ export class BabelTower extends HTMLElement {
     this.#syncSunActions();
   }
 
-  /** The reset under the sun shows only while the sun is up early: after day 24 there is nothing to undo. */
+  /** The sun can be tapped back down only while it is up early: after day 24 there is nothing to undo. */
   #syncSunActions(): void {
-    const early = this.hasAttribute('data-sunlit') && !isUnlocked(config.days, now());
-    this.querySelector<HTMLElement>('.sunrise-reset')!.hidden = !early;
+    this.toggleAttribute('data-sun-early', this.hasAttribute('data-sunlit') && !isUnlocked(config.days, now()));
   }
 
   /** The day 24 reward: sun up, colour, and back down past everyone. Resolves when it is over or skipped. */
@@ -222,22 +223,12 @@ export class BabelTower extends HTMLElement {
       <div class="summit">
         <div class="summit__plinth" aria-hidden="true"></div>
         <div class="summit__sun" aria-hidden="true">${sunSvg()}</div>
-        ${resetHtml()}
         ${cover}
       </div>
       <div class="tower-rays" aria-hidden="true"></div>
       ${peopleSprite()}${storeyDefs()}
       <div class="sky" aria-hidden="true">${sky}</div>`;
   }
-}
-
-/** Floats under the sun on the summit platform while it is up early, to put it back and reseal day 24. */
-function resetHtml(): string {
-  return `<button class="sunrise-reset" type="button" hidden aria-describedby="sunrise-reset-note">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4h4" /></svg>
-    Reset the sun
-    <span class="visually-hidden" id="sunrise-reset-note">Seals day ${config.days} again until it opens.</span>
-  </button>`;
 }
 
 function label(day: number, status: Status, title: string): string {

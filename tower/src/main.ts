@@ -124,7 +124,7 @@ function forgetSunrise(): void {
   }
 }
 
-// Skipped ahead to day 24, or here by ?sunrise: put the sun back behind its cloud and reseal day 24,
+// Easter egg, from tapping the sun. Skipped ahead to day 24, or here by ?sunrise: put the sun back behind its cloud and reseal day 24,
 // so the reward plays in full when day 24 really comes. Earlier storeys stay as they are.
 tower.addEventListener('sun-reset', () => {
   sunriseDue = false;
@@ -138,8 +138,6 @@ tower.addEventListener('sun-reset', () => {
   store.reseal(config.days, workFor(config.days).questionId);
   tower.setSunlit(false);
   announce(`The sun is back behind the cloud. Day ${config.days} is sealed again.`);
-  // The reset sat on this door, so focus stays where the visitor was.
-  tower.doorFor(config.days)?.focus({ preventScroll: true });
 });
 
 // Starting over forgets the sunrise too, so it plays again when day 24 is reached a second time.

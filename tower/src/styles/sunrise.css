@@ -110,71 +110,10 @@ babel-tower[data-sunlit] .tower-rays {
   display: block;
 }
 
-/* .button sets a display, which would otherwise beat the hidden attribute. */
-/* Under the sun, at the foot of the summit platform: while the sun is up early, it puts it back. */
-.sunrise-reset {
-  position: absolute;
-  z-index: 3;
-  bottom: 0;
-  left: 50%;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2.25rem;
-  padding: 0.25rem 0.8rem;
-  /* Hangs half over the platform edge; script never animates this element. */
-  translate: -50% 50%;
-  border: var(--line);
-  border-radius: 100vmax;
-  background: var(--paper-lit);
-  box-shadow: 3px 3px 0 var(--ink);
-  color: var(--ink);
-  font-size: 0.875rem;
-  font-weight: 500;
-  white-space: nowrap;
+/* Easter egg: while the sun is up early, its face can be tapped to put it back (main.ts). */
+babel-tower[data-sun-early]:not([data-sunrise]) .sun__disc {
+  pointer-events: auto;
   cursor: pointer;
-  transition:
-    background-color 0.15s,
-    color 0.15s;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .sunrise-reset:not([hidden]) {
-    animation: sunrise-reset-hover 3.2s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes sunrise-reset-hover {
-  to {
-    translate: -50% calc(50% - 4px);
-  }
-}
-
-.sunrise-reset:hover {
-  background: var(--ink);
-  color: var(--paper-lit);
-}
-
-.sunrise-reset:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
-
-.sunrise-reset svg {
-  width: 1rem;
-  height: 1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: square;
-}
-
-.sunrise-reset[hidden] {
-  display: none;
-}
-
-babel-tower[data-sunrise] .sunrise-reset {
-  visibility: hidden;
 }
 
 /* While it plays: colour over the whole page, coming from the sun. */

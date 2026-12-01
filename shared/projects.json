@@ -64,11 +64,11 @@
           },
           {
             "src": "shots/day-01-2.webp",
-            "alt": "Univia: the univia.help home page in dark mode"
+            "alt": "Univia: the Run accessibility audit view on univia.help"
           },
           {
             "src": "shots/day-01-3.webp",
-            "alt": "Univia: the Run accessibility audit view on univia.help"
+            "alt": "Univia: the Analyze demand letters view on univia.help"
           }
         ]
       },
@@ -205,11 +205,11 @@
           },
           {
             "src": "shots/day-03-2.webp",
-            "alt": "Solving UX: the solving-ux.netlify.app home page, scrolled one screen down"
+            "alt": "Solving UX: the Pagination, load more and infinite scroll page on solving-ux.netlify.app"
           },
           {
             "src": "shots/day-03-3.webp",
-            "alt": "Solving UX: the solving-ux.netlify.app home page, scrolled 2 screens down"
+            "alt": "Solving UX: the Command palette pattern"
           }
         ]
       },
@@ -278,11 +278,11 @@
           },
           {
             "src": "shots/day-04-2.webp",
-            "alt": "Agentic Orchestrator: the agentic-orchestrator.netlify.app home page, scrolled one screen down"
+            "alt": "Agentic Orchestrator: the Method page on agentic-orchestrator.netlify.app"
           },
           {
             "src": "shots/day-04-3.webp",
-            "alt": "Agentic Orchestrator: the agentic-orchestrator.netlify.app home page, scrolled 2 screens down"
+            "alt": "Agentic Orchestrator: the Case study page on agentic-orchestrator.netlify.app"
           }
         ]
       },
@@ -403,7 +403,7 @@
           },
           {
             "src": "shots/day-06-2.webp",
-            "alt": "SLAB/16: the slab16.netlify.app home page in dark mode"
+            "alt": "SLAB/16: the Sampler view on slab16.netlify.app"
           },
           {
             "src": "shots/day-06-3.webp",
@@ -535,11 +535,11 @@
           },
           {
             "src": "shots/day-08-2.webp",
-            "alt": "Motion UI: the motion-ui.netlify.app home page, scrolled one screen down"
+            "alt": "Motion UI: the Grid ↔ list experiment in the playground"
           },
           {
             "src": "shots/day-08-3.webp",
-            "alt": "Motion UI: the motion-ui.netlify.app home page, scrolled 2 screens down"
+            "alt": "Motion UI: the Gallery swap experiment in the playground"
           }
         ]
       },
@@ -599,7 +599,21 @@
         "hero": {
           "src": "shots/day-09.webp",
           "alt": "Master AI Prompting: the design-great-prompts.netlify.app home page"
-        }
+        },
+        "gallery": [
+          {
+            "src": "shots/day-09.webp",
+            "alt": "Master AI Prompting: the design-great-prompts.netlify.app home page"
+          },
+          {
+            "src": "shots/day-09-2.webp",
+            "alt": "Master AI Prompting: the prompting framework"
+          },
+          {
+            "src": "shots/day-09-3.webp",
+            "alt": "Master AI Prompting: an example prompt further down the page"
+          }
+        ]
       },
       "accent": "#F8B800",
       "glyph": "MAP",
@@ -808,11 +822,11 @@
           },
           {
             "src": "shots/day-12-2.webp",
-            "alt": "Top Heavy Tees: the top-heavy-tees.netlify.app home page, scrolled one screen down"
+            "alt": "Top Heavy Tees: the Shirts page on top-heavy-tees.netlify.app"
           },
           {
             "src": "shots/day-12-3.webp",
-            "alt": "Top Heavy Tees: the top-heavy-tees.netlify.app home page, scrolled 2 screens down"
+            "alt": "Top Heavy Tees: the Design studio page on top-heavy-tees.netlify.app"
           }
         ]
       },
@@ -947,11 +961,11 @@
           },
           {
             "src": "shots/day-14-2.webp",
-            "alt": "DMNS Redesign: the concept-review.netlify.app home page, scrolled one screen down"
+            "alt": "DMNS Redesign: the Walk into wonder → page on concept-review.netlify.app"
           },
           {
             "src": "shots/day-14-3.webp",
-            "alt": "DMNS Redesign: the concept-review.netlify.app home page, scrolled 2 screens down"
+            "alt": "DMNS Redesign: the Follow your curiosity → page on concept-review.netlify.app"
           }
         ]
       },
@@ -1026,11 +1040,11 @@
           },
           {
             "src": "shots/day-15-2.webp",
-            "alt": "Slack Water: the brand guide"
+            "alt": "Slack Water: the Slack Water app"
           },
           {
             "src": "shots/day-15-3.webp",
-            "alt": "Slack Water: the app-slack-water.netlify.app home page in dark mode"
+            "alt": "Slack Water: the app-slack-water.netlify.app home page, scrolled one screen down"
           }
         ]
       },
@@ -1101,11 +1115,11 @@
           },
           {
             "src": "shots/day-16-2.webp",
-            "alt": "CoBank Design System: the cobank.design home page, scrolled one screen down"
+            "alt": "CoBank Design System: the State of Agrikit"
           },
           {
             "src": "shots/day-16-3.webp",
-            "alt": "CoBank Design System: the cobank.design home page, scrolled 2 screens down"
+            "alt": "CoBank Design System: the Foundations page on cobank.design"
           }
         ]
       },
@@ -1164,20 +1178,20 @@
       "media": {
         "hero": {
           "src": "shots/day-17.webp",
-          "alt": "Career Timeline: the work.ethayer.design home page"
+          "alt": "Design Timeline: the work.ethayer.design home page"
         },
         "gallery": [
           {
             "src": "shots/day-17.webp",
-            "alt": "Career Timeline: the work.ethayer.design home page"
+            "alt": "Design Timeline: the work.ethayer.design home page"
           },
           {
             "src": "shots/day-17-2.webp",
-            "alt": "Career Timeline: the work.ethayer.design home page, scrolled one screen down"
+            "alt": "Design Timeline: the Experience page on work.ethayer.design"
           },
           {
             "src": "shots/day-17-3.webp",
-            "alt": "Career Timeline: the work.ethayer.design home page, scrolled 2 screens down"
+            "alt": "Design Timeline: the Résumé page on work.ethayer.design"
           }
         ]
       },
@@ -1241,11 +1255,11 @@
           },
           {
             "src": "shots/day-18-2.webp",
-            "alt": "Top 5: the top5ive.netlify.app home page in dark mode"
+            "alt": "Top 5: the Surprise me view on top5ive.netlify.app"
           },
           {
             "src": "shots/day-18-3.webp",
-            "alt": "Top 5: the Surprise me view on top5ive.netlify.app"
+            "alt": "Top 5: the Surprise me panel open on top5ive.netlify.app"
           }
         ]
       },
@@ -1310,11 +1324,11 @@
           },
           {
             "src": "shots/day-19-2.webp",
-            "alt": "Frontend Academy: the masterd3v.netlify.app home page in dark mode"
+            "alt": "Frontend Academy: the Search lessons panel open on masterd3v.netlify.app"
           },
           {
             "src": "shots/day-19-3.webp",
-            "alt": "Frontend Academy: the Search lessons panel open on masterd3v.netlify.app"
+            "alt": "Frontend Academy: the HTML is structure lesson"
           }
         ]
       },
@@ -1379,7 +1393,7 @@
           },
           {
             "src": "shots/day-20-2.webp",
-            "alt": "Mend: the mend-webmcp.netlify.app home page in dark mode"
+            "alt": "Mend: the flood recovery demo case"
           }
         ]
       },
@@ -1439,20 +1453,20 @@
       "media": {
         "hero": {
           "src": "shots/day-21.webp",
-          "alt": "Lit Fiber: the integrity-infrastructure.netlify.app home page"
+          "alt": "Integrity Infrastructure: the integrity-infrastructure.netlify.app home page"
         },
         "gallery": [
           {
             "src": "shots/day-21.webp",
-            "alt": "Lit Fiber: the integrity-infrastructure.netlify.app home page"
+            "alt": "Integrity Infrastructure: the integrity-infrastructure.netlify.app home page"
           },
           {
             "src": "shots/day-21-2.webp",
-            "alt": "Lit Fiber: the integrity-infrastructure.netlify.app home page, scrolled one screen down"
+            "alt": "Integrity Infrastructure: the Services page on integrity-infrastructure.netlify.app"
           },
           {
             "src": "shots/day-21-3.webp",
-            "alt": "Lit Fiber: the integrity-infrastructure.netlify.app home page, scrolled 2 screens down"
+            "alt": "Integrity Infrastructure: the About page on integrity-infrastructure.netlify.app"
           }
         ]
       },
@@ -1600,11 +1614,11 @@
           },
           {
             "src": "shots/day-23-2.webp",
-            "alt": "Frame Keeper: the frame-keeper.netlify.app home page in dark mode"
+            "alt": "Frame Keeper: the Leaders view on frame-keeper.netlify.app"
           },
           {
             "src": "shots/day-23-3.webp",
-            "alt": "Frame Keeper: the Leaders view on frame-keeper.netlify.app"
+            "alt": "Frame Keeper: scoring a game on the pin pad"
           }
         ]
       },
@@ -1669,11 +1683,11 @@
           },
           {
             "src": "shots/day-24-2.webp",
-            "alt": "ethayer.design: the ethayer.design home page, scrolled one screen down"
+            "alt": "ethayer.design: the Hire Me page on ethayer.design"
           },
           {
             "src": "shots/day-24-3.webp",
-            "alt": "ethayer.design: the ethayer.design home page, scrolled 2 screens down"
+            "alt": "ethayer.design: the portfolio of delivered work"
           }
         ]
       },

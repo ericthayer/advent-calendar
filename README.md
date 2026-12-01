@@ -65,6 +65,8 @@ Re-run it after a project's site changes, then commit `shared/shots/` and `proje
 
 **Recorded summaries.** Drop a short recording at `shared/audio/day-NN.mp3` (`.m4a`, `.ogg` and `.webm` also work) and that day's detail view gets a **Listen to summary** toggle next to its links, on all three calendars. No JSON edit is needed: `sync.mjs` sets the day's `audio.src` and copies `shared/audio/` into each app. Keep it 30–90 seconds, mono, 64–96 kbps (about 0.5–1 MB a minute). Recordings stream on demand and are not precached for offline use.
 
+**Quiz certificate.** Answering all 24 Laws of UX questions earns a certificate of completion stamped with a random UUID, on all three calendars. The visitor downloads it (PNG), emails it to `hello@univia.help`, or shares it, and the ID is their proof: one redemption per ID, honored December 1–31, 2026. The code lives once in `shared/certificate/` (`core.ts` for the ID, text and email, `render.ts` for the canvas drawing, `panel.ts` for the buttons) and `sync.mjs --certificate=<dir>` copies it into each app: TypeScript for Tower and Boardwalk, type-stripped JS for Atlas. The ID is kept in `localStorage` under `advent-2026:certificate`, so it stays the same on every visit and survives **Start over**. Add `?certificate` to any calendar's URL to preview it with a sample ID that is never honored.
+
 ### Why a JSON file and not Netlify DB
 
 The data changes a few times before launch and then stays fixed for the month. A file in the repo is versioned, reviewable in a PR, and needs no runtime calls or credentials. If the projects ever need editing without a deploy, move the same JSON to Netlify Blobs or Netlify DB and have each adapter fetch it. The adapters are the only code that would change.

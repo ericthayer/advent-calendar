@@ -149,7 +149,8 @@
     const won = n >= C.days, claim = $("#claim"), card = $("#reward");
     claim.setAttribute("aria-disabled", String(!won));
     claim.tabIndex = won ? 0 : -1;
-    $("#claim-label").textContent = won ? `Claim your free year of ${C.reward.name}` : `${C.days - n} to go`;
+    if (won) claim.setAttribute("role", "button"); else claim.removeAttribute("role");
+    $("#claim-label").textContent = won ? "Get your certificate" : `${C.days - n} to go`;
     $("#next-q").hidden = won;
     if (won && !card.classList.contains("is-won")) {
       card.classList.add("is-won");
@@ -158,6 +159,19 @@
     }
     $("#reward-fine").textContent = `${right} correct so far. Progress is saved in this browser.`;
   }
+
+  // ---------- certificate (loaded on demand) ----------
+  const showCertificate = (preview) => {
+    const right = Object.values(answers).filter((a) => a.correct).length;
+    import("./certificate-dialog.js").then((m) => m.openCertificate({ correct: preview ? 21 : right, preview }));
+  };
+  $("#claim").addEventListener("click", (e) => {
+    if (answeredCount() < C.days) return;
+    e.preventDefault();
+    showCertificate(false);
+  });
+  // ?certificate previews it (the real one once all 24 are answered).
+  if (new URLSearchParams(location.search).has("certificate")) showCertificate(answeredCount() < C.days);
 
   // ---------- door wall ----------
   const FEATURES = new Set([1, 19, 24]); // big 2×2 doors; the other shapes are pinned in advent.css

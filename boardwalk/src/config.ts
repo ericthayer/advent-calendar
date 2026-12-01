@@ -39,10 +39,10 @@ export const config = {
   reward: {
     product: 'Univia',
     url: 'https://univia.help',
-    /** TODO before launch: point at a server endpoint that issues single-use codes. */
-    claimUrl: 'https://univia.help/',
     offer: 'one year of a paid Univia plan, free',
   },
+  /** Printed on the quiz certificate (shared/certificate/). */
+  siteUrl: 'https://advent-design-boardwalk.netlify.app',
   storageKey: 'bw26:v1',
 } as const;
 

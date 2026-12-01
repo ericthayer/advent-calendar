@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360">
+  <defs>
+    <filter id="b" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="2"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+  </defs>
+  <g filter="url(#b)" stroke="#3b2416" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="140" cy="342" rx="120" ry="12" fill="#3b2416" opacity=".28" stroke="none"/>
+    <!-- Tail, mid-wag -->
+    <path class="tail" d="M52 286c-28-16-40-50-30-82 10 22 26 44 50 56z" fill="#a8672f"/>
+    <path d="M24 208c-2 10 0 20 4 30l10-12z" fill="#fbf1da" stroke-width="3"/>
+    <!-- Haunch and back -->
+    <path d="M48 300c-14-46 4-104 52-128 34-16 70-10 86 16 12 20 10 60 2 112-2 18-10 36-22 40H74c-14 0-22-18-26-40z" fill="#a8672f"/>
+    <path d="M58 250c10-44 40-70 78-76-30 22-44 60-40 110-20 2-34-10-38-34z" fill="#3b2416" opacity=".55" stroke="none"/>
+    <!-- Chest and belly, cream -->
+    <path d="M150 190c26-8 44 6 48 30 4 30 0 78-10 118h-52c-6-52-8-116 14-148z" fill="#fbf1da"/>
+    <!-- Hind foot -->
+    <path d="M70 318c20-10 60-10 78 4 8 8 4 20-8 20H78c-14 0-20-14-8-24z" fill="#fbf1da"/>
+    <!-- Front leg -->
+    <path d="M168 236c-2 30-2 62 0 90-4 8 0 16 10 16h26c12 0 14-12 6-18-2-30 0-60 2-86z" fill="#fbf1da"/>
+    <path d="M186 330v10M198 330v10" fill="none" stroke-width="3"/>
+    <!-- Collar -->
+    <path d="M140 176c22 14 46 12 64-2l6 16c-22 16-52 18-78 2z" fill="#b3231f"/>
+    <circle cx="184" cy="200" r="9" fill="#e8b23d"/>
+    <!-- Head, tipped up toward the reels -->
+    <path d="M118 126c-8-36 16-70 56-74 22-2 40 6 52 20l44-10c12-2 20 8 16 20l-10 24c-4 10-14 16-26 16l-30 2c-12 22-34 34-58 32-22-2-40-20-44-50z" fill="#fbf1da"/>
+    <path d="M118 126c-8-36 16-70 56-74 16-2 30 2 42 10-10 16-28 26-50 28-10 22-10 46 2 66-26-2-46-12-50-30z" fill="#a8672f"/>
+    <!-- Ear -->
+    <path d="M132 76c-30 6-48 34-46 70 2 26 14 46 30 44 16-2 22-24 24-50 2-22 6-44-8-64z" fill="#6b3f22"/>
+    <path d="M110 100c-8 16-10 36-6 54" fill="none" stroke="#3b2416" stroke-width="3" opacity=".6"/>
+    <!-- Nose, mouth, eye, brow -->
+    <ellipse cx="282" cy="72" rx="13" ry="11" fill="#3b2416"/>
+    <path d="M270 96c-10 10-26 14-42 12" fill="none" stroke-width="3.5"/>
+    <path d="M250 104c0 14 8 22 18 20 8-2 10-12 4-24z" fill="#d93a2b" stroke-width="3"/>
+    <circle cx="204" cy="80" r="7.5" fill="#3b2416" stroke="none"/>
+    <circle cx="206.500" cy="77.500" r="2.400" fill="#fff" stroke="none"/>
+    <path d="M192 62c8-8 20-8 28-2" fill="none" stroke-width="4"/>
+    <!-- Santa hat, flopped back -->
+    <path d="M122 80c-4-40 30-72 74-66-40 0-74-6-96 26-14 20-16 44-8 62 4-12 14-20 30-22z" fill="#d93a2b"/>
+    <path d="M100 40c-18 20-22 44-14 62" fill="none" stroke="#7d1512" stroke-width="5" opacity=".6"/>
+    <path d="M116 88c20-22 60-36 96-30l6-16c-42-10-88 6-112 34z" fill="#fbf1da"/>
+    <circle cx="90" cy="108" r="17" fill="#fbf1da"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Tone-on-tone sprig wallpaper. Two sprigs, offset, so the repeat reads as a half-drop. -->
+  <g fill="none" stroke="#3f7d5a" stroke-width="2.4" stroke-linecap="round" opacity=".55">
+    <path d="M30 44V18M30 34l-9-8M30 34l9-8M30 26l-7-6M30 26l7-6"/>
+    <path d="M90 104V78M90 94l-9-8M90 94l9-8M90 86l-7-6M90 86l7-6"/>
+  </g>
+  <g fill="#c9a24a" opacity=".5">
+    <circle cx="30" cy="14" r="2.6"/><circle cx="90" cy="74" r="2.6"/>
+    <circle cx="90" cy="24" r="1.6"/><circle cx="30" cy="84" r="1.6"/>
+  </g>
+</svg>

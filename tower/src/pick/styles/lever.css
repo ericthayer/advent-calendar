@@ -1,0 +1,105 @@
+/* The candy-cane lever, and Santa's arm on it. Decorative: the Spin button is the control. */
+
+@property --pull {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.lever {
+  --rest: 14deg;
+  --pull: 0deg;
+  position: absolute;
+  left: 100%;
+  top: 44cqi;
+  width: 7cqi;
+  height: 16cqi;
+  cursor: pointer;
+}
+
+.lever__mount {
+  position: absolute;
+  inset: 0 auto 0 -0.6cqi;
+  width: 7cqi;
+  border: 0.6cqi solid var(--cocoa);
+  border-radius: 0 3cqi 3cqi 0;
+  background: linear-gradient(180deg, #fffdf6 0%, #d9cfbd 22%, #8d8170 50%, #f4ecdc 58%, #a99d89 100%);
+}
+
+.lever__arm {
+  position: absolute;
+  left: 1.2cqi;
+  bottom: 8cqi;
+  width: 4.2cqi;
+  height: 36cqi;
+  transform-origin: 50% 100%;
+  rotate: calc(var(--rest) + var(--pull));
+}
+
+.lever__cane {
+  position: absolute;
+  inset: 0;
+  border: 0.5cqi solid var(--cocoa);
+  border-radius: 99px;
+  background: repeating-linear-gradient(-38deg, var(--paper-lit) 0 2.2cqi, var(--poppy) 2.2cqi 4.4cqi);
+  box-shadow: inset -1cqi 0 0 rgb(0 0 0 / 0.14);
+}
+
+.lever__knob {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 10cqi;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 0.6cqi solid var(--cocoa);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff3c4, var(--gilt) 45%, var(--gilt-deep) 90%);
+}
+
+/* The mitten grips the knob and stays level while the lever swings. */
+.lever__santa {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 66cqi;
+  /* The knob sits at (52, 100) of the 420 x 200 drawing. */
+  translate: calc(-52 / 420 * 100%) -50%;
+  transform-origin: calc(52 / 420 * 100%) 50%;
+  rotate: calc((var(--rest) + var(--pull)) * -1 + 6deg);
+  pointer-events: none;
+}
+
+.santa {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.machine[data-state='spinning'] .lever {
+  animation: pull 900ms cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+@keyframes pull {
+  0% {
+    --pull: 0deg;
+  }
+  38% {
+    --pull: 74deg;
+  }
+  52% {
+    --pull: 74deg;
+  }
+  78% {
+    --pull: -5deg;
+  }
+  100% {
+    --pull: 0deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .machine[data-state='spinning'] .lever {
+    animation: none;
+  }
+}

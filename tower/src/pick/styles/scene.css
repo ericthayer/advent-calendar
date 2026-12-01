@@ -1,0 +1,76 @@
+/* The painted setting: an evergreen roundel behind the machine, a rug under it, a tree and gifts beside it. */
+
+/* A cover-style vignette: one big brushed circle of wallpaper green. */
+.machine::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  top: 50%;
+  width: 142cqi;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    url('../art/wallpaper.svg') center / 26cqi auto,
+    radial-gradient(circle at 42% 30%, #2f6b4a, var(--evergreen) 55%, var(--evergreen-deep));
+  filter: url('#brush');
+}
+
+/* A braided rug grounds the cabinet. */
+.machine::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -7cqi;
+  width: 150cqi;
+  height: 22cqi;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    ellipse at center,
+    var(--cranberry) 0 8%,
+    var(--paper-lit) 8% 11%,
+    var(--gilt-deep) 11% 17%,
+    var(--paper-lit) 17% 20%,
+    var(--cranberry-deep) 20% 28%
+  );
+  box-shadow: 0 0 0 0.6cqi var(--cocoa), 0 2cqi 0 rgb(59 36 22 / 0.3);
+}
+
+.prop {
+  position: absolute;
+  pointer-events: none;
+  height: auto;
+  max-width: none;
+}
+
+/* Behind the cabinet's right shoulder, under Santa's sleeve. */
+.prop--tree {
+  z-index: -1;
+  left: 104cqi;
+  bottom: -3cqi;
+  width: 62cqi;
+}
+
+.prop--gifts {
+  left: 118cqi;
+  bottom: -9cqi;
+  width: 44cqi;
+}
+
+/* Front left, watching the reels. */
+.prop--dog {
+  left: -25cqi;
+  bottom: -8cqi;
+  width: 31cqi;
+}
+
+@container cover (max-width: 30rem) {
+  .prop--dog {
+    left: -5cqi;
+    bottom: -10cqi;
+    width: 27cqi;
+  }
+}

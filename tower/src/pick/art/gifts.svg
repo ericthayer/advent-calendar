@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320">
+  <defs>
+    <filter id="b" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="5"/>
+      <feDisplacementMap in="SourceGraphic" scale="5"/>
+    </filter>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="5.5" fill="#fbf1da"/><circle cx="26" cy="26" r="5.5" fill="#fbf1da"/></pattern>
+    <pattern id="stripes" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="13" height="26" fill="#fbf1da"/></pattern>
+  </defs>
+  <g filter="url(#b)" stroke="#3b2416" stroke-width="4" stroke-linejoin="round">
+    <ellipse cx="230" cy="300" rx="215" ry="14" fill="#3b2416" opacity=".28" stroke="none"/>
+    <!-- Big green box with dots -->
+    <rect x="40" y="140" width="200" height="160" fill="#1f4a36"/>
+    <rect x="40" y="140" width="200" height="160" fill="url(#dots)" stroke="none" opacity=".9"/>
+    <path d="M240 140v160" stroke="none"/>
+    <rect x="122" y="140" width="36" height="160" fill="#d93a2b"/>
+    <rect x="30" y="118" width="220" height="34" fill="#2f6b4a"/>
+    <rect x="122" y="118" width="36" height="34" fill="#b3231f"/>
+    <path d="M140 118c-34-44-78-34-70-8 6 16 44 14 70 8zM140 118c34-44 78-34 70-8-6 16-44 14-70 8z" fill="#d93a2b"/>
+    <circle cx="140" cy="116" r="12" fill="#b3231f"/>
+    <!-- Striped red box -->
+    <rect x="252" y="188" width="170" height="112" fill="#b3231f"/>
+    <rect x="252" y="188" width="170" height="112" fill="url(#stripes)" stroke="none" opacity=".92"/>
+    <rect x="252" y="188" width="170" height="112" fill="none"/>
+    <rect x="322" y="188" width="30" height="112" fill="#e8b23d"/>
+    <rect x="252" y="230" width="170" height="26" fill="#e8b23d"/>
+    <path d="M337 188c-26-36-62-26-54-6 6 14 34 12 54 6zM337 188c26-36 62-26 54-6-6 14-34 12-54 6z" fill="#e8b23d"/>
+    <circle cx="337" cy="186" r="10" fill="#b97f1a"/>
+    <!-- Small gold box on top -->
+    <g transform="rotate(-8 150 70)">
+      <rect x="96" y="34" width="104" height="74" fill="#e8b23d"/>
+      <rect x="138" y="34" width="20" height="74" fill="#fbf1da"/>
+      <rect x="96" y="60" width="104" height="18" fill="#fbf1da"/>
+      <path d="M148 34c-18-26-46-18-40-2 4 10 26 8 40 2zM148 34c18-26 46-18 40-2-4 10-26 8-40 2z" fill="#b3231f"/>
+    </g>
+  </g>
+  <!-- Lamp-side highlights -->
+  <g fill="none" stroke="#fff" stroke-linecap="round" opacity=".35">
+    <path d="M52 156v130" stroke-width="7"/><path d="M264 202v84" stroke-width="6"/>
+  </g>
+</svg>

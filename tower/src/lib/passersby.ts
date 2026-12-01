@@ -10,8 +10,11 @@ const INK = '#000';
 const LIT = '#f1f1ea';
 
 type Kind = 'birds' | 'balloon' | 'saucer';
-/** `head`: how far across (0 to 1) it already is when it appears, so the slow ones are seen at once. */
-type Passerby = { kind: Kind; style: string; seconds: number; head?: number; leftward?: boolean };
+/**
+ * `head`: how far across (0 to 1) it already is when it appears, so the slow ones are seen at once.
+ * `climb`: how far it rises over the whole crossing, as a share of the screen's height; negative sinks.
+ */
+type Passerby = { kind: Kind; style: string; seconds: number; head?: number; leftward?: boolean; climb?: number };
 
 /** Which storey each one waits beside, where, and how long its whole crossing takes. */
 const PASSERSBY: Record<number, Passerby[]> = {
@@ -20,9 +23,9 @@ const PASSERSBY: Record<number, Passerby[]> = {
   6: [{ kind: 'balloon', style: 'top:-40%;--w:clamp(52px,6.5vw,84px)', seconds: 150, head: 0.12 }],
   9: [
     { kind: 'balloon', style: 'top:-90%;--w:clamp(34px,4vw,50px)', seconds: 90, head: 0.05, leftward: true },
-    { kind: 'balloon', style: 'top:-10%;--w:clamp(22px,2.6vw,32px);opacity:.75', seconds: 120, head: 0.3 },
+    { kind: 'balloon', style: 'top:-10%;--w:clamp(22px,2.6vw,32px);opacity:.75', seconds: 120, head: 0.3, climb: -0.05 },
   ],
-  13: [{ kind: 'balloon', style: 'top:-70%;--w:clamp(60px,7.5vw,96px)', seconds: 170, head: 0.2, leftward: true }],
+  13: [{ kind: 'balloon', style: 'top:-70%;--w:clamp(60px,7.5vw,96px)', seconds: 170, head: 0.2, leftward: true, climb: -0.05 }],
   15: [{ kind: 'birds', style: 'top:-40%;--w:clamp(110px,13vw,170px);opacity:.8', seconds: 24, leftward: true }],
   21: [{ kind: 'saucer', style: 'top:10%;--w:clamp(64px,8vw,104px)', seconds: 13 }],
 };
@@ -82,8 +85,8 @@ const ART: Record<Kind, string> = {
 export function passersbyHtml(day: number): string {
   return (PASSERSBY[day] ?? [])
     .map(
-      ({ kind, style, seconds, head = 0, leftward = false }) =>
-        `<span class="passerby passerby--${kind}${leftward ? ' passerby--leftward' : ''}" style="${style}" data-seconds="${seconds}" data-head="${head}" aria-hidden="true">${ART[kind]}</span>`,
+      ({ kind, style, seconds, head = 0, leftward = false, climb = kind === 'balloon' ? 0.06 : 0 }) =>
+        `<span class="passerby passerby--${kind}${leftward ? ' passerby--leftward' : ''}" style="${style}" data-seconds="${seconds}" data-head="${head}" data-climb="${climb}" aria-hidden="true">${ART[kind]}</span>`,
     )
     .join('');
 }
@@ -124,8 +127,8 @@ export function animatePassersby(tower: HTMLElement): void {
       // Birds and balloons cross left to right, or right to left when marked leftward; balloons from part way across.
       const [start, end] = el.classList.contains('passerby--leftward') ? [to, from] : [from, to];
       const head = Number(el.dataset.head) || 0;
-      // Balloons also climb, barely: a few percent of the screen's height over the whole crossing.
-      const climb = el.classList.contains('passerby--balloon') ? window.innerHeight * 0.06 : 0;
+      // Balloons also climb or sink, barely: a few percent of the screen's height over the whole crossing.
+      const climb = window.innerHeight * (Number(el.dataset.climb) || 0);
       gsap.fromTo(
         el,
         { x: start + (end - start) * head, y: -climb * head },

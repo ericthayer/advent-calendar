@@ -63,29 +63,35 @@
 
 /* --- The toolbar --------------------------------------------------------- */
 
-/* The page's own controls, pinned in one block inside the top-right corner flourish
-   (base.css), clear of its curls: the sunrise replay once the sun is up, then the climb. */
-.toolbar {
+/* Pinned inside the corner flourishes (base.css), clear of their curls: the climb
+   on the right, and once the sun is up, its replay on the left. */
+.toolbar,
+.sun-replay {
   position: fixed;
   z-index: 10;
   top: max(calc(var(--corner-inset) + var(--corner-size) * var(--corner-tuck, 0.32)), env(safe-area-inset-top));
-  right: max(calc(var(--corner-inset) + var(--corner-size) * var(--corner-tuck, 0.32)), env(safe-area-inset-right));
-  display: flex;
   border: var(--line);
   background: var(--paper-lit);
   box-shadow: 4px 4px 0 var(--ink);
 }
 
-.toolbar__button,
+.toolbar {
+  right: max(calc(var(--corner-inset) + var(--corner-size) * var(--corner-tuck, 0.32)), env(safe-area-inset-right));
+  display: flex;
+}
+
+.sun-replay {
+  left: max(calc(var(--corner-inset) + var(--corner-size) * var(--corner-tuck, 0.32)), env(safe-area-inset-left));
+}
+
+.sun-replay,
 .ledger__toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
   padding: 0.35rem 0.9rem;
-  border: 0;
   border-radius: 0;
-  background: var(--paper-lit);
   color: var(--ink);
   white-space: nowrap;
   cursor: pointer;
@@ -94,27 +100,28 @@
     color 0.15s;
 }
 
-.toolbar__button + climb-ledger .ledger__toggle {
-  border-left: var(--line);
+.ledger__toggle {
+  border: 0;
+  background: var(--paper-lit);
 }
 
-.toolbar__button:hover,
+.sun-replay:hover,
 .ledger__toggle:hover {
   background: var(--ink);
   color: var(--paper-lit);
 }
 
-.toolbar__button:focus-visible,
+.sun-replay:focus-visible,
 .ledger__toggle:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
-.toolbar__button[hidden] {
+.sun-replay[hidden] {
   display: none;
 }
 
-.toolbar__icon {
+.sun-replay__icon {
   flex: none;
   width: 1.25rem;
   height: 1.25rem;
@@ -125,19 +132,19 @@
 }
 
 /* While the sunrise plays, its own Skip is the only control it needs. */
-:root:has(babel-tower[data-sunrise]) .toolbar__sun {
+:root:has(babel-tower[data-sunrise]) .sun-replay {
   visibility: hidden;
 }
 
 /* Phones: the replay keeps its icon and gives its words to screen readers. */
 @media (max-width: 640px) {
-  .toolbar__sun {
+  .sun-replay {
     width: 2.75rem;
     justify-content: center;
     padding: 0;
   }
 
-  .toolbar__label {
+  .sun-replay__label {
     position: absolute;
     width: 1px;
     height: 1px;

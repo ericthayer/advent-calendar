@@ -156,7 +156,7 @@ export class BabelTower extends HTMLElement {
     this.#syncSunActions();
   }
 
-  /** The reset on day 24's door shows only while the sun is up early: after day 24 there is nothing to undo. */
+  /** The reset under the sun shows only while the sun is up early: after day 24 there is nothing to undo. */
   #syncSunActions(): void {
     const early = this.hasAttribute('data-sunlit') && !isUnlocked(config.days, now());
     this.querySelector<HTMLElement>('.sunrise-reset')!.hidden = !early;
@@ -194,7 +194,6 @@ export class BabelTower extends HTMLElement {
             <span class="door__plaque">${day}</span>
             <svg class="door__mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
           </button>
-          ${day === config.days ? resetHtml() : ''}
         </li>`;
     }).join('');
 
@@ -223,6 +222,7 @@ export class BabelTower extends HTMLElement {
       <div class="summit">
         <div class="summit__plinth" aria-hidden="true"></div>
         <div class="summit__sun" aria-hidden="true">${sunSvg()}</div>
+        ${resetHtml()}
         ${cover}
       </div>
       <div class="tower-rays" aria-hidden="true"></div>
@@ -231,10 +231,12 @@ export class BabelTower extends HTMLElement {
   }
 }
 
-/** Sits on day 24's door while the sun is up early, to put it back and reseal the door. */
+/** Floats under the sun on the summit platform while it is up early, to put it back and reseal day 24. */
 function resetHtml(): string {
-  return `<button class="sunrise-reset" type="button" hidden aria-label="Reset the sun and seal day ${config.days} again" title="Reset the sun">
+  return `<button class="sunrise-reset" type="button" hidden aria-describedby="sunrise-reset-note">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4h4" /></svg>
+    Reset the sun
+    <span class="visually-hidden" id="sunrise-reset-note">Seals day ${config.days} again until it opens.</span>
   </button>`;
 }
 

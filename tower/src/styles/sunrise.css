@@ -111,27 +111,43 @@ babel-tower[data-sunlit] .tower-rays {
 }
 
 /* .button sets a display, which would otherwise beat the hidden attribute. */
-/* On day 24's door, where the answered tick would be: while the sun is up early, it puts it back. */
+/* Under the sun, at the foot of the summit platform: while the sun is up early, it puts it back. */
 .sunrise-reset {
   position: absolute;
   z-index: 3;
-  /* The door is 70% of the storey tall and stands on its floor; the tick sits 7% up the door. */
-  bottom: 4.9%;
+  bottom: 0;
   left: 50%;
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.8rem;
+  /* Hangs half over the platform edge; script never animates this element. */
+  translate: -50% 50%;
   border: var(--line);
-  border-radius: 50%;
+  border-radius: 100vmax;
   background: var(--paper-lit);
+  box-shadow: 3px 3px 0 var(--ink);
   color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color 0.15s,
     color 0.15s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sunrise-reset:not([hidden]) {
+    animation: sunrise-reset-hover 3.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes sunrise-reset-hover {
+  to {
+    translate: -50% calc(50% - 4px);
+  }
 }
 
 .sunrise-reset:hover {
@@ -145,8 +161,8 @@ babel-tower[data-sunlit] .tower-rays {
 }
 
 .sunrise-reset svg {
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 1rem;
+  height: 1rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 2.4;
@@ -154,11 +170,6 @@ babel-tower[data-sunlit] .tower-rays {
 }
 
 .sunrise-reset[hidden] {
-  display: none;
-}
-
-/* The reset takes the tick's place on that door. */
-.storey:has(.sunrise-reset:not([hidden])) .door__mark {
   display: none;
 }
 

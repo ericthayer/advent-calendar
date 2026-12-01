@@ -1,13 +1,11 @@
 import { gsap } from 'gsap';
 import { config } from '../config.js';
-import { giantDipper } from '../lib/dipper.js';
 import { h } from '../lib/dom.js';
 import { reducedMotion } from '../lib/motion.js';
 import { pixelSvg } from '../lib/pixel.js';
 import { PARK_PALETTE } from '../lib/park-palette.js';
-import { CLOUD } from '../lib/sprites.js';
 import { SKATE_CYCLE, skaterFrame } from '../lib/skater.js';
-import { CLIENT, LIGHTHOUSE } from '../lib/sprites-santa-cruz.js';
+import { CLIENT } from '../lib/sprites-santa-cruz.js';
 
 const SEEN_KEY = 'bw26:intro';
 const TYPE_MS = 22;
@@ -56,10 +54,9 @@ export class BwIntro extends HTMLElement {
     const scene = h(
       'div',
       { class: 'bw-intro__scene', 'aria-hidden': 'true' },
-      h('span', { class: 'bw-intro__cloud' }, pixelSvg(CLOUD, { scale: 2.5, palette: PARK_PALETTE })),
-      h('span', { class: 'bw-intro__cloud bw-intro__cloud--2' }, pixelSvg(CLOUD, { scale: 2, palette: PARK_PALETTE })),
-      h('span', { class: 'bw-intro__light' }, pixelSvg(LIGHTHOUSE, { scale: 2, palette: PARK_PALETTE })),
-      h('span', { class: 'bw-intro__dipper' }, giantDipper(3).el),
+      h('div', { class: 'bw-intro__panorama' },
+        h('img', { src: './art/intro-panorama.webp', alt: '', width: 896, height: 448, draggable: false }),
+      ),
       h('span', { class: 'bw-intro__deck' }),
       h('span', { class: 'bw-intro__client' }, h('span', { class: 'bw-intro__ask' }, '?'), pixelSvg(CLIENT, { scale: 2, palette: PARK_PALETTE })),
       this.#skater,

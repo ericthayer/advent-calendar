@@ -28,8 +28,8 @@ window.ADVENT = {
   owner: { name: "Eric Thayer", role: "UX engineer · design and development", site: "https://yofolio.design/" },
 
   // Door 4 bonus: Eric's birthday is December 4. Shown by birthday.js (see the README for triggers).
-  // Tidbits come from the projects in this calendar. Entries with "placeholder: true" render as
-  // dashed "Placeholder" cards until real copy replaces them; set "text" and drop the flag.
+  // Tidbits come from the projects in this calendar and from Eric (hometown, hobby: Nov 30 2026).
+  // An entry with "placeholder: true" renders dashed and italic, for copy that still needs Eric.
   birthday: {
     day: 4,
     name: "Eric",
@@ -40,8 +40,8 @@ window.ADVENT = {
       { label: "Mountain Time", text: "Every door here opens at his midnight, 12:00am MST." },
       { label: "Open source", text: "He keeps Yofolio, an open-source portfolio starter kit, now on Bootstrap 6." },
       { label: "Accessibility first", text: "He builds to WCAG 2.2 AA and made Univia, an accessibility app for small businesses." },
-      { label: "Placeholder", text: "Where Eric grew up, or the place he calls home.", placeholder: true },
-      { label: "Placeholder", text: "One thing off the screen: a hobby, a team, a go-to order.", placeholder: true },
+      { label: "Hometown", text: "He's from Watsonville, California, in Santa Cruz County, down the coast from the Boardwalk." },
+      { label: "Off the screen", text: "He flies hot air balloons for fun." },
     ],
     // Checked 2026-11-30 against Britannica (Bridges) and Wikipedia (Jay-Z, Tomei, Banks).
     onThisDay: {

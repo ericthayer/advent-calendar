@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "pick-art": "node scripts/pick-art.mjs",
     "sync": "node ../shared/sync.mjs src/data/projects.generated.ts --shots=public/shots --audio=public/audio",
     "predev": "npm run sync",
     "prebuild": "npm run sync",

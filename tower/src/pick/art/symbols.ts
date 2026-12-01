@@ -1,34 +1,30 @@
 /**
- * Painted ornaments that fly past between the calendars while a reel spins.
- * Decorative only: a reel never stops on one.
+ * Ornaments printed on the reels between the calendars, on the same cream
+ * drum. Decorative only: a reel never stops on one.
  */
 const svg = (body: string): string =>
-  `<svg viewBox="0 0 100 125" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">${body}</svg>`;
+  `<svg viewBox="0 0 100 125" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><g transform="translate(50 62) scale(1.32) translate(-50 -62)">${body}</g></svg>`;
 
 export const symbols: readonly string[] = [
   // Bell
-  svg(`<rect width="100" height="125" fill="#1f4a36"/>
-    <path d="M50 30c-15 0-22 12-22 30 0 12-5 18-10 23h64c-5-5-10-11-10-23 0-18-7-30-22-30z" fill="#e8b23d"/>
-    <path d="M50 30c-6 0-10 2-13 6 14-2 24 8 25 24 1 12 5 18 10 23h10c-5-5-10-11-10-23 0-18-7-30-22-30z" fill="#b97f1a"/>
-    <circle cx="50" cy="90" r="7" fill="#b3231f"/><circle cx="50" cy="26" r="5" fill="#b97f1a"/>
-    <path d="M36 44c2-5 6-8 11-9" fill="none" stroke="#ffe7a0" stroke-width="4" stroke-linecap="round"/>`),
+  svg(`<path d="M50 28c-16 0-23 13-23 31 0 13-5 19-11 24h68c-6-5-11-11-11-24 0-18-7-31-23-31z" fill="#e3ab37"/>
+    <path d="M50 28c-5 0-9 1-12 4 14 0 23 10 24 27 1 13 5 19 11 24h11c-6-5-11-11-11-24 0-18-7-31-23-31z" fill="#a8741a"/>
+    <path d="M24 78h52v8H24z" fill="#c48f24"/><circle cx="50" cy="94" r="7" fill="#b3181d"/><circle cx="50" cy="25" r="5" fill="#a8741a"/>
+    <path d="M35 46c2-6 6-9 11-10" fill="none" stroke="#fff1bd" stroke-width="4" stroke-linecap="round"/>`),
   // Holly
-  svg(`<rect width="100" height="125" fill="#fbf1da"/>
-    <path d="M48 66c-10-22-26-24-36-18 6 3 4 8 9 10-5 3-3 8 2 9-3 5 2 8 7 7 0 5 7 6 18-8z" fill="#1f4a36"/>
-    <path d="M52 66c10-22 26-24 36-18-6 3-4 8-9 10 5 3 3 8-2 9 3 5-2 8-7 7 0 5-7 6-18-8z" fill="#2f6b4a"/>
-    <circle cx="44" cy="72" r="8" fill="#b3231f"/><circle cx="57" cy="72" r="8" fill="#d93a2b"/><circle cx="50" cy="61" r="8" fill="#c22a22"/>
+  svg(`<path d="M48 66c-10-22-26-24-36-18 6 3 4 8 9 10-5 3-3 8 2 9-3 5 2 8 7 7 0 5 7 6 18-8z" fill="#17512f"/>
+    <path d="M52 66c10-22 26-24 36-18-6 3-4 8-9 10 5 3 3 8-2 9 3 5-2 8-7 7 0 5-7 6-18-8z" fill="#24693f"/>
+    <circle cx="44" cy="72" r="8" fill="#a5131a"/><circle cx="57" cy="72" r="8" fill="#d0222a"/><circle cx="50" cy="61" r="8" fill="#bd1a21"/>
     <circle cx="47" cy="58" r="2" fill="#ffd9c9"/><circle cx="54" cy="69" r="2" fill="#ffd9c9"/>`),
   // Candy cane
-  svg(`<rect width="100" height="125" fill="#b3231f"/>
-    <path d="M40 100V52c0-20 28-20 28 0v6" fill="none" stroke="#fbf1da" stroke-width="13" stroke-linecap="round"/>
-    <path d="M40 100V52c0-20 28-20 28 0v6" fill="none" stroke="#1f4a36" stroke-width="13" stroke-dasharray="7 11" stroke-linecap="butt"/>`),
+  svg(`<path d="M40 100V52c0-20 28-20 28 0v6" fill="none" stroke="#c4161c" stroke-width="14" stroke-linecap="round"/>
+    <path d="M40 100V52c0-20 28-20 28 0v6" fill="none" stroke="#fffaf0" stroke-width="14" stroke-dasharray="7 11" stroke-linecap="butt"/>`),
   // Star
-  svg(`<rect width="100" height="125" fill="#12301f"/>
-    <path d="M50 28l9 22 24 2-18 16 6 23-21-12-21 12 6-23-18-16 24-2z" fill="#e8b23d"/>
-    <path d="M50 28l9 22 24 2-18 16 6 23-21-12z" fill="#ffe7a0" opacity=".55"/>`),
+  svg(`<path d="M50 26l10 23 25 2-19 17 6 24-22-13-22 13 6-24-19-17 25-2z" fill="#e3ab37"/>
+    <path d="M50 26l10 23 25 2-19 17 6 24-22-13z" fill="#a8741a" opacity=".55"/>
+    <path d="M50 26l10 23 25 2-19 17 6 24-22-13-22 13 6-24-19-17 25-2z" fill="none" stroke="#7a5210" stroke-width="2" stroke-linejoin="round"/>`),
   // Gift
-  svg(`<rect width="100" height="125" fill="#e8b23d"/>
-    <rect x="24" y="56" width="52" height="42" fill="#b3231f"/><rect x="20" y="46" width="60" height="14" fill="#d93a2b"/>
-    <rect x="45" y="46" width="10" height="52" fill="#fbf1da"/>
-    <path d="M50 46c-14-16-26-8-18 0zM50 46c14-16 26-8 18 0z" fill="#fbf1da"/>`),
+  svg(`<rect x="24" y="56" width="52" height="42" fill="#b3181d"/><rect x="20" y="46" width="60" height="14" fill="#d0222a"/>
+    <rect x="45" y="46" width="10" height="52" fill="#e3ab37"/>
+    <path d="M50 46c-14-16-26-8-18 0zM50 46c14-16 26-8 18 0z" fill="#e3ab37"/><path d="M50 60v38" stroke="#a8741a" stroke-width="2"/>`),
 ];

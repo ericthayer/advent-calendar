@@ -8,6 +8,15 @@ export type SpinOptions = {
   readonly tiles: number;
 };
 
+/** How much of the neighboring tile shows above and below the one on the payline, as a share of a tile. */
+const PEEK = 0.26;
+
+/** Where the strip sits so tile `index` of `count` is on the payline. */
+const offset = (index: number, count: number): string => `translateY(${(-(index - PEEK) / count) * 100}%)`;
+
+/** Strip height for `count` tiles, as a share of the window (one tile plus the two peeks). */
+const stripHeight = (count: number): string => `${(count * 100) / (1 + PEEK * 2)}%`;
+
 /** Ends a hair past the stop and settles back, like a reel catching on its pawl. */
 const EASING = 'cubic-bezier(0.1, 0.6, 0.2, 1.04)';
 
@@ -60,7 +69,7 @@ export class SlotReel extends HTMLElement {
     return this.#showing;
   }
 
-  /** Puts a calendar in the window with no movement. */
+  /** Puts a calendar on the payline with no movement, an ornament peeking in above and below. */
   show(id: ExperienceId): void {
     this.#animation?.cancel();
     this.#animation = null;
@@ -68,8 +77,10 @@ export class SlotReel extends HTMLElement {
     this.dataset.show = id;
     delete this.dataset.fast;
     if (!this.#strip) return;
-    this.#strip.style.height = '100%';
-    this.#strip.replaceChildren(calendarTile(id));
+    const seat = experiences.findIndex((experience) => experience.id === id) + Number(this.dataset.reel ?? 0);
+    this.#strip.style.height = stripHeight(3);
+    this.#strip.style.transform = offset(1, 3);
+    this.#strip.replaceChildren(symbolTile(seat), calendarTile(id), symbolTile(seat + 2));
   }
 
   /** Spins down onto a calendar. Resolves when the reel has stopped. */
@@ -78,24 +89,25 @@ export class SlotReel extends HTMLElement {
     const from = this.#showing;
     if (!strip || !from) return this.show(id);
 
-    // Top to bottom: a spare tile for the overshoot, the stop, the passing tiles, what shows now.
+    // Top to bottom: the ornament above the stop, the stop, the passing tiles, what shows now, the ornament below it.
     const passing: HTMLElement[] = [];
-    const offset = experiences.findIndex((experience) => experience.id === from);
+    const seat = experiences.findIndex((experience) => experience.id === from);
     for (let step = 0; step < tiles; step++) {
-      const calendar = experiences[(offset + 1 + Math.floor(step / 2)) % experiences.length];
-      passing.push(step % 2 === 0 || !calendar ? symbolTile(step + offset) : calendarTile(calendar.id));
+      const calendar = experiences[(seat + 1 + Math.floor(step / 2)) % experiences.length];
+      passing.push(step % 2 === 0 || !calendar ? symbolTile(step + seat) : calendarTile(calendar.id));
     }
-    const all = [symbolTile(offset + 3), calendarTile(id), ...passing.reverse(), calendarTile(from)];
+    const all = [symbolTile(seat + 3), calendarTile(id), ...passing.reverse(), calendarTile(from), symbolTile(seat + 1)];
     const count = all.length;
-    strip.style.height = `${count * 100}%`;
+    strip.style.height = stripHeight(count);
     strip.replaceChildren(...all);
 
     this.dataset.fast = '';
     const blurOff = window.setTimeout(() => delete this.dataset.fast, duration * 0.62);
-    this.#animation = strip.animate(
-      [{ transform: `translateY(${(-(count - 1) / count) * 100}%)` }, { transform: `translateY(${(-1 / count) * 100}%)` }],
-      { duration, easing: EASING, fill: 'forwards' },
-    );
+    this.#animation = strip.animate([{ transform: offset(count - 2, count) }, { transform: offset(1, count) }], {
+      duration,
+      easing: EASING,
+      fill: 'forwards',
+    });
     try {
       await this.#animation.finished;
     } catch {

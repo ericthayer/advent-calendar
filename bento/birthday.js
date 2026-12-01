@@ -75,6 +75,8 @@
             el("p", { class: "b-muted", text: t.bowling }),
             label(`Also born December ${data.day}`),
             also,
+            ...(t.alsoNote ? [el("p", { class: "b-muted b-note", text: t.alsoNote })] : []),
+            ...(t.art ? [el("img", { class: "bday-art", src: t.art.src, alt: t.art.alt, width: t.art.width, height: t.art.height, loading: "lazy", decoding: "async" })] : []),
           ]),
           el("section", { class: "bday-about", "aria-labelledby": "bday-about" }, [
             label(`About ${data.name}`),

@@ -51,8 +51,10 @@ window.ADVENT = {
       also: [
         { name: "Marisa Tomei", year: 1964 },
         { name: "Jay-Z", year: 1969 },
-        { name: "Tyra Banks", year: 1973 },
+        { name: "Wassily Kandinsky", year: 1866 },
       ],
+      // Kandinsky's December 4 is Old Style (Julian); Britannica gives "December 4 [December 16, New Style], 1866".
+      alsoNote: "Kandinsky's December 4 is by the Julian calendar Russia used then.",
       // Line art of Jeff Bridges from Eric (Dec 1 2026), signature removed, recolored white on transparent.
       art: { src: "img/jeff-bridges.png", width: 680, height: 864, alt: "Line drawing of Jeff Bridges, long hair, beard and tinted glasses." },
     },

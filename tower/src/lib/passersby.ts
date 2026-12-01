@@ -57,8 +57,10 @@ const ART: Record<Kind, string> = {
     `<path d="M30 3c8 6 11 18 11 29s-3 23-6 34h2c5-12 20-22 20-37C57 15 47 3 30 3z" fill="url(#tw-hatch)" stroke="none"/>` +
     `<path d="M30 3c-8 6-11 18-11 29s3 23 6 34M30 3c8 6 11 18 11 29s-3 23-6 34M30 3v63M11 13c-2 6-2 13 0 19M49 13c2 6 2 13 0 19" stroke-width="1"/>` +
     `<path d="M5 36h50M9 44h42" stroke-width="1"/>` +
-    // Ropes and basket.
+    // Ropes, two passengers peering over the rim, and the basket in front of them.
     `<path d="M23 66l2 10M37 66l-2 10" stroke-width="1"/>` +
+    `<g fill="${INK}" stroke="none"><circle cx="27.6" cy="72" r="1.7"/><path d="M25.2 77c0-2.2 1-3.4 2.4-3.4s2.4 1.2 2.4 3.4z"/>` +
+    `<circle cx="32.6" cy="72.6" r="1.6"/><path d="M30.4 77c0-2 1-3.1 2.2-3.1s2.2 1.1 2.2 3.1z"/></g>` +
     `<path d="M24 76h12l-1.5 8h-9z" fill="${LIT}" stroke-width="1.3"/><path d="M33 76h3l-1.5 8H33z" fill="url(#tw-hatch-dense)" stroke="none"/><path d="M27 76v8M30 76v8M33 76v8" stroke-width=".8"/>` +
     `</g></svg>`,
   saucer:

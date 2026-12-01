@@ -73,7 +73,8 @@ html.egg-wire a { color: #00e !important; text-decoration: underline !important;
    at the right of the column under the list, clear of the footer text, and runs off the bottom of the page, behind the footer line. */
 .bday-art { display: block; width: min(100%, 420px); height: auto; margin: clamp(24px, 4vw, 48px) auto 0; opacity: .5; pointer-events: none; }
 @media (min-width: 861px) {
-  .bday-art { width: min(64%, 460px); margin-right: 0; margin-bottom: calc(-1 * (clamp(32px, 5vw, 64px) + max(32px, env(safe-area-inset-bottom)) + 3rem)); }
+  /* 125% from the top-left corner, without moving the layout around it */
+  .bday-art { scale: 1.25; transform-origin: 0 0; width: min(64%, 460px); margin-right: 0; margin-bottom: calc(-1 * (clamp(32px, 5vw, 64px) + max(32px, env(safe-area-inset-bottom)) + 3rem)); }
   .bday-foot { position: relative; z-index: 1; padding-bottom: max(32px, env(safe-area-inset-bottom)); }
   #bday .bday-wrap { padding-bottom: 0; }
 }

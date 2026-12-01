@@ -27,6 +27,35 @@ window.ADVENT = {
 
   owner: { name: "Eric Thayer", role: "UX engineer · design and development", site: "https://yofolio.design/" },
 
+  // Door 4 bonus: Eric's birthday is December 4. Shown by birthday.js (see the README for triggers).
+  // Tidbits come from the projects in this calendar and from Eric (hometown, hobby: Nov 30 2026).
+  // An entry with "placeholder: true" renders dashed and italic, for copy that still needs Eric.
+  birthday: {
+    day: 4,
+    name: "Eric",
+    headline: "Happy birthday, Eric.",
+    lede: "December 4 is Eric's birthday, so door 4 comes with a party. Twenty-four doors, one cake.",
+    tidbits: [
+      { label: "Behind the doors", text: "Twenty-four projects from 2026, designed and built by Eric. You're standing in one of them." },
+      { label: "Mountain Time", text: "Every door here opens at his midnight, 12:00am MST." },
+      { label: "Open source", text: "He keeps Yofolio, an open-source portfolio starter kit, now on Bootstrap 6." },
+      { label: "Accessibility first", text: "He builds to WCAG 2.2 AA and made Univia, an accessibility app for small businesses." },
+      { label: "Hometown", text: "He's from Watsonville, California, in Santa Cruz County, down the coast from the Boardwalk." },
+      { label: "Off the screen", text: "He flies hot air balloons for fun." },
+    ],
+    // Checked 2026-11-30 against Britannica (Bridges) and Wikipedia (Jay-Z, Tomei, Banks).
+    onThisDay: {
+      title: "Eric shares a birthday with The Dude.",
+      body: "Jeff Bridges, The Dude in The Big Lebowski (1998), was born December 4, 1949. The Dude abides. So does Eric.",
+      bowling: "Fitting, too: this fall Eric built Frame Keeper, a scorekeeper for league night, lanes and all. Door 17.",
+      also: [
+        { name: "Marisa Tomei", year: 1964 },
+        { name: "Jay-Z", year: 1969 },
+        { name: "Tyra Banks", year: 1973 },
+      ],
+    },
+  },
+
   // The 24 projects come from shared/projects.json, loaded before this file as
   // projects.generated.global.js (`npm run sync`). Edit that file, not this list.
   projects: window.SHARED_PROJECTS.days.map((shared) => {

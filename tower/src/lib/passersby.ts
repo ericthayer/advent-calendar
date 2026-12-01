@@ -59,8 +59,8 @@ const ART: Record<Kind, string> = {
     `<path d="M5 36h50M9 44h42" stroke-width="1"/>` +
     // Ropes, two passengers peering over the rim, and the basket in front of them.
     `<path d="M23 66l2 10M37 66l-2 10" stroke-width="1"/>` +
-    `<g fill="${INK}" stroke="none"><circle cx="27.6" cy="72" r="1.7"/><path d="M25.2 77c0-2.2 1-3.4 2.4-3.4s2.4 1.2 2.4 3.4z"/>` +
-    `<circle cx="32.6" cy="72.6" r="1.6"/><path d="M30.4 77c0-2 1-3.1 2.2-3.1s2.2 1.1 2.2 3.1z"/></g>` +
+    // Profiles facing each other: forehead, nose, chin and neck, then shoulders below the rim.
+    `<g fill="${INK}" stroke="none"><path d="M25 77C25 75 26 74.3 27.4 74.1L27.5 73.3C26.8 73.1 26.4 72.4 26.4 71.6C26.4 70.3 27.2 69.6 28.1 69.6C29.1 69.6 29.7 70.4 29.6 71.3L30.1 72L29.6 72.2C29.6 72.9 29.2 73.3 28.6 73.3L28.7 74.1C29.6 74.3 30.2 75 30.2 77Z"/><path d="M 35.2 77.6 C 35.2 75.6 34.2 74.9 32.8 74.7 L 32.7 73.9 C 33.4 73.7 33.8 73 33.8 72.2 C 33.8 70.9 33 70.2 32.1 70.2 C 31.1 70.2 30.5 71 30.6 71.9 L 30.1 72.6 L 30.6 72.8 C 30.6 73.5 31 73.9 31.6 73.9 L 31.5 74.7 C 30.6 74.9 30 75.6 30 77.6Z"/></g>` +
     `<path d="M24 76h12l-1.5 8h-9z" fill="${LIT}" stroke-width="1.3"/><path d="M33 76h3l-1.5 8H33z" fill="url(#tw-hatch-dense)" stroke="none"/><path d="M27 76v8M30 76v8M33 76v8" stroke-width=".8"/>` +
     `</g></svg>`,
   saucer:

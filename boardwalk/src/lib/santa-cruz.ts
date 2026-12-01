@@ -7,6 +7,7 @@ import { waveJammer } from './wave-jammer.js';
 import { emit, h } from './dom.js';
 import { listenForCodes, type EggDetail, type EggId } from './eggs.js';
 import { reducedMotion } from './motion.js';
+import { PARK_PALETTE } from './park-palette.js';
 import { pixelSvg } from './pixel.js';
 import { skyGlider } from './scenery.js';
 import { skyBadge, type SkyBadge } from './sky-badge.js';
@@ -55,7 +56,7 @@ export class SantaCruz {
       'span',
       { class: 'bw-client', 'aria-hidden': 'true' },
       h('span', { class: 'bw-client__bubble' }, config.santaCruz.clientLine),
-      pixelSvg(CLIENT, { scale: 4 }),
+      pixelSvg(CLIENT, { scale: 2, palette: PARK_PALETTE }),
       h('span', { class: 'bw-client__tag' }, 'CLIENT'),
     );
     this.client.style.setProperty('--o', String(config.days - 1 + config.santaCruz.clientOffset));
@@ -69,7 +70,7 @@ export class SantaCruz {
         h('p', { class: 'bw-surfer__how' }, 'Type ', h('kbd', {}, 'S U R F'), ' any time, or hit the button.'),
         h('button', { type: 'button', class: 'nes-btn bw-surfer__go', tabindex: -1, onclick: () => this.play('surf') }, 'SURF!'),
       ),
-      h('span', { class: 'bw-surfer__sprite', 'aria-hidden': 'true' }, pixelSvg(SURFER_STAND, { scale: 4 })),
+      h('span', { class: 'bw-surfer__sprite', 'aria-hidden': 'true' }, pixelSvg(SURFER_STAND, { scale: 2, palette: PARK_PALETTE })),
     );
     this.surfer.style.setProperty('--o', String(config.santaCruz.surferAt));
   }

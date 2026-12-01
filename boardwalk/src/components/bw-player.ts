@@ -1,9 +1,7 @@
 import { gsap } from 'gsap';
-import { config } from '../config.js';
 import { h } from '../lib/dom.js';
 import { reducedMotion } from '../lib/motion.js';
-import { pixelSvg } from '../lib/pixel.js';
-import { BOARD, PLAYER_CRUISE, PLAYER_PUSH, PLAYER_RIDER } from '../lib/sprites.js';
+import { SKATE_CYCLE, skaterFrame } from '../lib/skater.js';
 
 const STRIDE_MS = 150;
 /** Max gap between taps that still counts toward the same trick. */
@@ -21,7 +19,7 @@ const TRICK_NAMES: Readonly<Record<Trick, string>> = { ollie: 'Ollie!', 'shove-i
  */
 export class BwPlayer extends HTMLElement {
   #body!: HTMLElement;
-  #frames: SVGSVGElement[] = [];
+  #frames: HTMLSpanElement[] = [];
   #rig!: HTMLElement;
   #rider!: HTMLElement;
   #deck!: HTMLElement;
@@ -37,12 +35,11 @@ export class BwPlayer extends HTMLElement {
 
   connectedCallback(): void {
     if (this.#body) return;
-    const palette = config.player.palette;
-    this.#frames = [PLAYER_CRUISE, PLAYER_PUSH].map((grid, i) =>
-      pixelSvg(grid, { scale: 4, palette, className: `bw-player__frame${i === 0 ? '' : ' is-off'}` }),
+    this.#frames = SKATE_CYCLE.map((pose, i) =>
+      skaterFrame(pose, `bw-player__frame${i === 0 ? '' : ' is-off'}`),
     );
-    this.#rider = h('span', { class: 'bw-player__rider' }, pixelSvg(PLAYER_RIDER, { scale: 4, palette }));
-    this.#deck = h('span', { class: 'bw-player__deck' }, pixelSvg(BOARD, { scale: 4, palette }));
+    this.#rider = h('span', { class: 'bw-player__rider' }, skaterFrame('rider'));
+    this.#deck = h('span', { class: 'bw-player__deck' }, skaterFrame('deck'));
     this.#rig = h('span', { class: 'bw-player__rig' }, this.#rider, this.#deck);
     this.#body = h('span', { class: 'bw-player__body', 'aria-hidden': 'true' }, ...this.#frames, this.#rig);
     this.#callout = h('span', { class: 'bw-player__callout', 'aria-hidden': 'true' });
@@ -75,7 +72,7 @@ export class BwPlayer extends HTMLElement {
     this.toggleAttribute('moving', true);
     if (time - this.#lastStride > STRIDE_MS) {
       this.#lastStride = time;
-      this.#show(this.#frame === 0 ? 1 : 0);
+      this.#show((this.#frame + 1) % this.#frames.length);
     }
   }
 

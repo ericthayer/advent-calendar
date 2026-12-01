@@ -1,6 +1,8 @@
 import { config } from '../config.js';
 import { h } from './dom.js';
-import { grid, type Grid } from './grid.js';
+import { PARK_PALETTE } from './park-palette.js';
+import { paintVisitor } from './park-visitors.js';
+import { grid } from './grid.js';
 import { pixelSvg } from './pixel.js';
 
 /**
@@ -28,19 +30,6 @@ function pick<T>(list: readonly T[], r: () => number): T {
   return list[Math.floor(r() * list.length)] as T;
 }
 
-/** One figure, 3 cells wide; kids are 2 rows shorter. Returns hand height. */
-function person(g: Grid, x: number, kid: boolean, r: () => number): number {
-  const leg = kid ? 1 : 2;
-  const top = leg + (kid ? 3 : 4);
-  g.rect(x, 0, x, leg, 'n');
-  g.rect(x + 2, 0, x + 2, leg, 'n');
-  g.rect(x, leg + 1, x + 2, top, pick(SHIRTS, r));
-  g.rect(x, top + 1, x + 2, top + 2, 's');
-  g.rect(x, top + 3, x + 2, top + 3, pick(HAIR, r));
-  if (r() < 0.25) g.rect(x - 1, top + 4, x + 3, top + 4, pick(['r', 'b', 'w'] as const, r));
-  return top - 1;
-}
-
 function group(seed: number): string[] {
   const r = rand(seed + 1);
   const g = grid(W, H);
@@ -48,12 +37,16 @@ function group(seed: number): string[] {
   let x = 1 + Math.floor(r() * 3);
   for (let i = 0; i < count && x < W - 3; i += 1) {
     const kid = r() < 0.3;
-    const hand = person(g, x, kid, r);
+    const pose = kid ? 'child' : r() < 0.5 ? 'cap' : 'coat';
+    paintVisitor(g, x, pose, pick(SHIRTS, r), pick(HAIR, r), pick(['s', 'o', 'x'] as const, r));
     if (kid && r() < 0.6) {
       /* Balloon on a string, a kid's favorite souvenir */
       const top = H - 4;
-      g.rect(x + 3, hand, x + 3, top - 1, 'l');
-      g.rect(x + 2, top, x + 4, top + 2, pick(BALLOONS, r));
+      g.rect(x + 4, 4, x + 4, top, 'l');
+      const ink = pick(BALLOONS, r);
+      g.rect(x + 3, top, x + 5, top + 2, ink);
+      g.set(x + 4, top + 3, ink);
+      g.set(x + 3, top + 2, 'w');
     }
     x += 5 + Math.floor(r() * 3);
   }
@@ -70,7 +63,7 @@ export function crowd(): HTMLElement {
   const el = h('div', { class: 'bw-crowd', 'aria-hidden': 'true' });
   for (let gap = 0; gap < config.days - 1; gap += 1) {
     if (busy(gap)) continue;
-    const spot = h('span', { class: 'bw-crowd__group' }, pixelSvg(group(gap), { scale: 4 }));
+    const spot = h('span', { class: 'bw-crowd__group' }, pixelSvg(group(gap), { scale: 4, palette: PARK_PALETTE }));
     spot.style.setProperty('--g', String(gap));
     el.append(spot);
   }

@@ -4,7 +4,10 @@ import { emit, h, pad2 } from '../lib/dom.js';
 import { quizPref } from '../lib/quiz-pref.js';
 import { reducedMotion } from '../lib/motion.js';
 import { pixelSvg } from '../lib/pixel.js';
-import { ICONS, LOCK, STAR } from '../lib/sprites.js';
+import { BOARDWALK_PALETTE } from '../lib/boardwalk-palette.js';
+import { ICONS } from '../lib/booth-art.js';
+import { PARK_PALETTE } from '../lib/park-palette.js';
+import { LOCK, STAR } from '../lib/sprites.js';
 import { daysUntil } from '../lib/time.js';
 
 export interface BoothState {
@@ -46,6 +49,8 @@ export class BwBooth extends HTMLElement {
     const dd = pad2(e.day);
     this.dataset.kind = e.kind;
     this.style.setProperty('--booth-accent', e.color);
+    // Calendar-order cells in the venue merchandise strip, 22 art pixels at 2×.
+    this.style.setProperty('--display-x', `${(1 - e.day) * 44}px`);
 
     this.#screen = h(
       'span',
@@ -56,10 +61,10 @@ export class BwBooth extends HTMLElement {
     this.#shutter = h(
       'span',
       { class: 'bw-booth__shutter', 'aria-hidden': 'true' },
-      pixelSvg(LOCK, { scale: 3 }),
+      pixelSvg(LOCK, { scale: 1.5, palette: PARK_PALETTE }),
       h('span', { class: 'bw-booth__shutter-label' }, `DAY ${dd}`),
     );
-    this.#prize = h('span', { class: 'bw-booth__prize', 'aria-hidden': 'true' }, pixelSvg(ICONS[e.kind], { scale: 4 }));
+    this.#prize = h('span', { class: 'bw-booth__prize', 'aria-hidden': 'true' }, pixelSvg(ICONS[e.kind], { scale: 2, palette: BOARDWALK_PALETTE }));
     this.#flag = h('span', { class: 'bw-booth__flag', 'aria-hidden': 'true' });
     this.#bubble = h('span', { class: 'bw-booth__bubble', 'aria-hidden': 'true' }, 'ENTER ▶');
 
@@ -67,7 +72,6 @@ export class BwBooth extends HTMLElement {
       'button',
       { type: 'button', class: 'bw-booth__hit', 'data-day': e.day },
       this.#prize,
-      h('span', { class: 'bw-booth__roof', 'aria-hidden': 'true' }),
       h(
         'span',
         { class: 'bw-booth__sign' },
@@ -75,8 +79,7 @@ export class BwBooth extends HTMLElement {
         h('span', { class: 'bw-booth__venue' }, e.venue),
       ),
       h('span', { class: 'bw-booth__window' }, this.#screen, this.#shutter),
-      h('span', { class: 'bw-booth__counter', 'aria-hidden': 'true' }),
-      h('span', { class: 'bw-booth__badge', 'aria-hidden': 'true' }, pixelSvg(STAR, { scale: 2 })),
+      h('span', { class: 'bw-booth__badge', 'aria-hidden': 'true' }, pixelSvg(STAR, { scale: 1, palette: PARK_PALETTE })),
       this.#flag,
       this.#bubble,
     );

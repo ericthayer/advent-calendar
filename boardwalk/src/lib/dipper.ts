@@ -1,3 +1,4 @@
+import { PARK_PALETTE } from './park-palette.js';
 import { h } from './dom.js';
 import { reducedMotion } from './motion.js';
 import { pixelSvg } from './pixel.js';
@@ -103,9 +104,9 @@ export interface Dipper {
  * clickable marquee sits on the lift hill and calls `onSign`.
  */
 export function giantDipper(cell = 4, onSign?: () => void): Dipper {
-  const art = pixelSvg(grid(), { scale: cell, className: 'bw-dipper__art' });
+  const art = pixelSvg(grid(), { scale: cell, palette: PARK_PALETTE, className: 'bw-dipper__art' });
   const { d, crest } = railPath(cell);
-  const cars = [0, 1, 2].map(() => pixelSvg(COASTER_CAR, { scale: Math.max(2, cell - 1) }));
+  const cars = [0, 1, 2].map(() => pixelSvg(COASTER_CAR, { scale: Math.max(2, cell - 1) / 2, palette: PARK_PALETTE }));
   const train = h('span', { class: 'bw-dipper__train' }, ...cars, h('span', { class: 'bw-dipper__scream' }, 'AAAH!'));
   train.style.setProperty('offset-path', `path('${d}')`);
 

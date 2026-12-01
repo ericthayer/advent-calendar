@@ -1,3 +1,4 @@
+import { PARK_PALETTE } from './park-palette.js';
 import { h } from './dom.js';
 import { grid } from './grid.js';
 import { pixelSvg } from './pixel.js';
@@ -12,7 +13,7 @@ const RING_H = 20;
 const SEATS = 8;
 const CELL = 4;
 /** Warm tones for the ring and hub. */
-const COLORS = { z: '#F8A050', m: '#F8E8C0' } as const;
+const COLORS = { ...PARK_PALETTE, m: PARK_PALETTE.w } as const;
 
 function ring(): string[] {
   const g = grid(RING_W, RING_H);
@@ -45,12 +46,18 @@ const HUB: readonly string[] = [
 ];
 
 const SEAT: readonly string[] = [
-  '..kkk...',
-  '..ksk...',
-  'kkkbkkk.',
-  'kllllllk',
-  'kggggggk',
-  '.kkkkkk.',
+  '......hhhh......',
+  '......hhhh......',
+  '.....khhhhk.....',
+  '.....khssoo.....',
+  '.....khssoo.....',
+  'kkkk.kkssss...kk',
+  'kkkkkkrrrrk..kek',
+  'kkyyyyykkkkkkeek',
+  'kkkeeeeyyyyyeekk',
+  'kkkeeeeeeeeeeekk',
+  '..kkekkkkkkkkk..',
+  '...kkkkkkkkkk...',
 ];
 
 function pedestal(): string[] {
@@ -72,7 +79,7 @@ export function waveJammer(): HTMLElement {
   const cy = (RING_H / 2) * CELL;
   const orbit = `path('M${cx - Number(rx)} ${cy} A${rx} ${ry} 0 1 1 ${cx + Number(rx)} ${cy} A${rx} ${ry} 0 1 1 ${cx - Number(rx)} ${cy}')`;
   const seats = Array.from({ length: SEATS }, (_, i) => {
-    const seat = h('span', { class: 'bw-jammer__seat' }, pixelSvg(SEAT, { scale: 3 }));
+    const seat = h('span', { class: 'bw-jammer__seat' }, pixelSvg(SEAT, { scale: 1.5, palette: PARK_PALETTE }));
     seat.style.setProperty('offset-path', orbit);
     seat.style.setProperty('--k', String(i / SEATS));
     return seat;
@@ -80,13 +87,13 @@ export function waveJammer(): HTMLElement {
   return h(
     'div',
     { class: 'bw-jammer', 'aria-hidden': 'true' },
-    h('span', { class: 'bw-jammer__pedestal' }, pixelSvg(pedestal(), { scale: CELL })),
+    h('span', { class: 'bw-jammer__pedestal' }, pixelSvg(pedestal(), { scale: CELL, palette: PARK_PALETTE })),
     h(
       'span',
       { class: 'bw-jammer__deck' },
       pixelSvg(ring(), { scale: CELL, palette: COLORS, className: 'bw-jammer__ring' }),
       ...seats,
-      h('span', { class: 'bw-jammer__hub' }, pixelSvg(HUB, { scale: CELL })),
+      h('span', { class: 'bw-jammer__hub' }, pixelSvg(HUB, { scale: CELL, palette: PARK_PALETTE })),
     ),
     h('span', { class: 'bw-jammer__sign' }, 'WAVE JAMMER'),
   );

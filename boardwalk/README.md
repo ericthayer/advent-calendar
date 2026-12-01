@@ -28,7 +28,10 @@ Clear progress with `localStorage.removeItem('bw26:v1')`.
 | Projects, slides, links, booth type | `../shared/projects.json` (mapped in `src/data/days.ts`) |
 | Trivia questions | `src/data/trivia.ts` |
 | Dates, time zone, reward URL, player colors | `src/config.ts` |
-| Sprites (player, icons, scenery) | `src/lib/sprites.ts` |
+| Skater frames and deck (32 × 44 cells) | `scripts/skater-art.mjs` → `dist/art/skater.png` |
+| Booth prize icons | `src/lib/booth-art.ts` |
+| Boardwalk encounters | `src/lib/obstacle-art.ts` |
+| Scenery | `src/lib/sprites.ts` |
 | Santa Cruz sprites (caveman, client, sea lion, lighthouse, surfer) | `src/lib/sprites-santa-cruz.ts` |
 | Intro story lines | `src/components/bw-intro.ts` (`STORY`) |
 | Easter egg codes and toasts | `src/lib/eggs.ts` |

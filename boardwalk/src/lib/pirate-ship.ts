@@ -1,3 +1,4 @@
+import { PARK_PALETTE } from './park-palette.js';
 import { h } from './dom.js';
 import { pixelSvg, svgEl } from './pixel.js';
 import { PIRATE_SHIP } from './sprites-santa-cruz.js';
@@ -17,27 +18,27 @@ export function pirateShip(): HTMLElement {
   const front = 'M150 4 L14 260 M150 4 L286 260 M62 170 L238 170';
   const truss = 'M137 40 L163 40 M125 76 L175 76 M112 112 L188 112 M101 144 L199 144';
   frame.append(
-    svgEl('path', { d: back, stroke: '#000', 'stroke-width': 5, fill: 'none' }),
-    svgEl('path', { d: back, stroke: '#BCBCBC', 'stroke-width': 2, fill: 'none' }),
-    svgEl('path', { d: truss, stroke: '#7C7C7C', 'stroke-width': 1.5, fill: 'none' }),
-    svgEl('path', { d: front, stroke: '#000', 'stroke-width': 7, fill: 'none' }),
-    svgEl('path', { d: front, stroke: '#FCFCFC', 'stroke-width': 3, fill: 'none' }),
-    svgEl('rect', { x: 142, y: 0, width: 16, height: 10, fill: '#BCBCBC', stroke: '#000', 'stroke-width': 2 }),
+    svgEl('path', { d: back, stroke: PARK_PALETTE.k, 'stroke-width': 5, fill: 'none' }),
+    svgEl('path', { d: back, stroke: PARK_PALETTE.l, 'stroke-width': 2, fill: 'none' }),
+    svgEl('path', { d: truss, stroke: PARK_PALETTE.g, 'stroke-width': 1.5, fill: 'none' }),
+    svgEl('path', { d: front, stroke: PARK_PALETTE.k, 'stroke-width': 7, fill: 'none' }),
+    svgEl('path', { d: front, stroke: PARK_PALETTE.w, 'stroke-width': 3, fill: 'none' }),
+    svgEl('rect', { x: 142, y: 0, width: 16, height: 10, fill: PARK_PALETTE.l, stroke: PARK_PALETTE.k, 'stroke-width': 2 }),
   );
 
   const arms = svgEl('svg', { viewBox: '0 0 120 100', width: 260, height: 211, 'shape-rendering': 'crispEdges', class: 'bw-pirate__arms' });
   arms.setAttribute('aria-hidden', 'true');
   const armPath = 'M60 0 L30 92 M60 0 L90 92';
   arms.append(
-    svgEl('path', { d: armPath, stroke: '#000', 'stroke-width': 5, fill: 'none' }),
-    svgEl('path', { d: armPath, stroke: '#FCFCFC', 'stroke-width': 2, fill: 'none' }),
+    svgEl('path', { d: armPath, stroke: PARK_PALETTE.k, 'stroke-width': 5, fill: 'none' }),
+    svgEl('path', { d: armPath, stroke: PARK_PALETTE.w, 'stroke-width': 2, fill: 'none' }),
   );
 
   return h(
     'div',
     { class: 'bw-pirate', 'aria-hidden': 'true' },
     frame,
-    h('span', { class: 'bw-pirate__swing' }, arms, h('span', { class: 'bw-pirate__hull' }, pixelSvg(PIRATE_SHIP, { scale: 6 }))),
+    h('span', { class: 'bw-pirate__swing' }, arms, h('span', { class: 'bw-pirate__hull' }, pixelSvg(PIRATE_SHIP, { scale: 3, palette: PARK_PALETTE }))),
     h('span', { class: 'bw-pirate__sign' }, h('span', {}, 'PIRATE'), h('span', {}, 'SHIP')),
   );
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { IDENTITY, PAGE_INK, PAGE_PAPER, PALETTES, apply, contrast, duotone, negative, rgb } from './palettes';
+import { PAGE_INK, PAGE_PAPER, PALETTES, PLAIN, contrast, layers, rgb, shown } from './palettes';
 
 /** Every ink and paper pairing the page uses, as [text, background]. */
 const PAIRS: Array<[string, string]> = [
@@ -16,23 +16,32 @@ describe('stair palettes', () => {
 
   it('maps the page ink and paper onto exactly the palette colors', () => {
     for (const palette of PALETTES) {
-      const m = duotone(palette);
-      apply(m, rgb(PAGE_INK)).forEach((v, i) => expect(v).toBeCloseTo(rgb(palette.ink)[i]!, 5));
-      apply(m, rgb(PAGE_PAPER)).forEach((v, i) => expect(v).toBeCloseTo(rgb(palette.paper)[i]!, 5));
+      const l = layers(palette);
+      shown(l, rgb(PAGE_INK)).forEach((v, i) => expect(v).toBeCloseTo(rgb(palette.ink)[i]!, 5));
+      shown(l, rgb(PAGE_PAPER)).forEach((v, i) => expect(v).toBeCloseTo(rgb(palette.paper)[i]!, 5));
+    }
+  });
+
+  it('only ever asks a layer for a color it can paint', () => {
+    for (const palette of PALETTES) {
+      const { dodge, multiply, screen } = layers(palette);
+      for (const v of [...dodge, ...multiply, ...screen]) {
+        expect(v).toBeGreaterThanOrEqual(0);
+        expect(v).toBeLessThanOrEqual(1);
+      }
     }
   });
 
   it.each(PALETTES.map((p) => [p.name, p] as const))('%s keeps every text pairing at WCAG AA or better', (_, palette) => {
-    const m = duotone(palette);
+    const l = layers(palette);
     for (const [text, ground] of PAIRS) {
-      expect(contrast(apply(m, rgb(text)), apply(m, rgb(ground)))).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(shown(l, rgb(text)), shown(l, rgb(ground)))).toBeGreaterThanOrEqual(4.5);
     }
     // Body text clears AAA as well.
     expect(contrast(rgb(palette.ink), rgb(palette.paper))).toBeGreaterThanOrEqual(7);
   });
 
-  it('turns the default palette into a true negative for BABEL', () => {
-    const flipped = negative(IDENTITY);
-    expect(apply(flipped, [0, 0.25, 1])).toEqual([1, 0.75, 0]);
+  it('leaves the page alone with the plain layers', () => {
+    expect(shown(PLAIN, [0, 0.25, 1])).toEqual([0, 0.25, 1]);
   });
 });

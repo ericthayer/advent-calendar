@@ -37,7 +37,6 @@ export class BabelTower extends HTMLElement {
     this.#draw();
 
     this.addEventListener('click', (event) => {
-      if ((event.target as Element).closest('.sunrise-replay')) return void this.sunrise();
       if ((event.target as Element).closest('.sunrise-reset')) return void this.dispatchEvent(new CustomEvent('sun-reset', { bubbles: true }));
       const door = (event.target as Element).closest<HTMLButtonElement>('.door');
       if (!door) return;
@@ -157,11 +156,10 @@ export class BabelTower extends HTMLElement {
     this.#syncSunActions();
   }
 
-  /** Replay whenever the sun is up; reset only while it is up early, since after day 24 there is nothing to undo. */
+  /** The reset on day 24's door shows only while the sun is up early: after day 24 there is nothing to undo. */
   #syncSunActions(): void {
-    const lit = this.hasAttribute('data-sunlit');
-    this.querySelector<HTMLElement>('.sunrise-replay')!.hidden = !lit;
-    this.querySelector<HTMLElement>('.sunrise-reset')!.hidden = !(lit && !isUnlocked(config.days, now()));
+    const early = this.hasAttribute('data-sunlit') && !isUnlocked(config.days, now());
+    this.querySelector<HTMLElement>('.sunrise-reset')!.hidden = !early;
   }
 
   /** The day 24 reward: sun up, colour, and back down past everyone. Resolves when it is over or skipped. */
@@ -196,6 +194,7 @@ export class BabelTower extends HTMLElement {
             <span class="door__plaque">${day}</span>
             <svg class="door__mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
           </button>
+          ${day === config.days ? resetHtml() : ''}
         </li>`;
     }).join('');
 
@@ -225,18 +224,18 @@ export class BabelTower extends HTMLElement {
         <div class="summit__plinth" aria-hidden="true"></div>
         <div class="summit__sun" aria-hidden="true">${sunSvg()}</div>
         ${cover}
-        <div class="sunrise-actions">
-          <button class="button sunrise-replay" type="button" hidden>Watch the sun shine again</button>
-          <button class="button sunrise-reset" type="button" hidden>
-            <svg class="sunrise-reset__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" /></svg>
-            <span class="sunrise-reset__label">Reset the sun</span>
-          </button>
-        </div>
       </div>
       <div class="tower-rays" aria-hidden="true"></div>
       ${peopleSprite()}${storeyDefs()}
       <div class="sky" aria-hidden="true">${sky}</div>`;
   }
+}
+
+/** Sits on day 24's door while the sun is up early, to put it back and reseal the door. */
+function resetHtml(): string {
+  return `<button class="sunrise-reset" type="button" hidden aria-label="Reset the sun and seal day ${config.days} again" title="Reset the sun">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4h4" /></svg>
+  </button>`;
 }
 
 function label(day: number, status: Status, title: string): string {

@@ -14,7 +14,16 @@
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   </head>
   <body>
-    <climb-ledger></climb-ledger>
+    <div class="toolbar" role="group" aria-label="Your climb">
+      <button type="button" class="toolbar__button toolbar__sun" id="sun-replay" hidden>
+        <svg class="toolbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" />
+        </svg>
+        <span class="toolbar__label">Watch the sunrise again</span>
+      </button>
+      <climb-ledger></climb-ledger>
+    </div>
 
     <main class="page">
       <span class="page__corner" aria-hidden="true"></span>

@@ -10,7 +10,7 @@
 
 :root {
   --summit-height: max(60vh, 380px);
-  /* Risen, the sun fills the sky over the summit, with room above for the replay button. */
+  /* Risen, the sun fills the sky over the summit, with room above it to breathe. */
   --sun-size: min(clamp(280px, 58vw, 540px), var(--summit-height) - var(--sun-headroom));
   --sun-headroom: 6.5rem;
   /* It stands on the plinth at the top of the tower. */
@@ -21,7 +21,7 @@
     #ffc9a3 0 57deg, transparent 0 63deg, #d9a6e6 0 66deg, transparent 0 72deg;
 }
 
-/* On phones the replay button also has to clear the progress counter above it. */
+/* On phones the sun also has to clear the toolbar pinned above it. */
 @media (max-width: 640px) {
   :root {
     --sun-headroom: 9.75rem;
@@ -83,58 +83,6 @@ babel-tower[data-sunlit]:not([data-sunrise]) .summit .cloud {
   }
 }
 
-.sunrise-actions {
-  position: absolute;
-  bottom: calc(var(--sun-foot) + var(--sun-size) + 0.5rem);
-  left: 50%;
-  z-index: 3;
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem 1.25rem;
-}
-
-.sunrise-replay {
-  box-shadow: 4px 4px 0 var(--ink);
-  white-space: nowrap;
-}
-
-/* Only while the sun is up early. No shadow, so the replay stays the thing to press. */
-.sunrise-reset {
-  gap: 0.5rem;
-  white-space: nowrap;
-}
-
-.sunrise-reset__icon {
-  width: 1.1em;
-  height: 1.1em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.25;
-  stroke-linecap: square;
-}
-
-/* Phones: no room for two labels side by side, so the reset keeps its icon and its name for screen readers. */
-@media (max-width: 640px) {
-  .sunrise-actions {
-    gap: 0.5rem;
-  }
-
-  .sunrise-reset {
-    width: 2.75rem;
-    padding: 0;
-  }
-
-  .sunrise-reset__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
 /* --- Rays of colour down the tower --------------------------------------- */
 
 .tower-rays {
@@ -163,12 +111,58 @@ babel-tower[data-sunlit] .tower-rays {
 }
 
 /* .button sets a display, which would otherwise beat the hidden attribute. */
-.sunrise-replay[hidden],
+/* On day 24's door, where the answered tick would be: while the sun is up early, it puts it back. */
+.sunrise-reset {
+  position: absolute;
+  z-index: 3;
+  /* The door is 70% of the storey tall and stands on its floor; the tick sits 7% up the door. */
+  bottom: 4.9%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  translate: -50% 0;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--paper-lit);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.sunrise-reset:hover {
+  background: var(--ink);
+  color: var(--paper-lit);
+}
+
+.sunrise-reset:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.sunrise-reset svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: square;
+}
+
 .sunrise-reset[hidden] {
   display: none;
 }
 
-babel-tower[data-sunrise] .sunrise-actions {
+/* The reset takes the tick's place on that door. */
+.storey:has(.sunrise-reset:not([hidden])) .door__mark {
+  display: none;
+}
+
+babel-tower[data-sunrise] .sunrise-reset {
   visibility: hidden;
 }
 

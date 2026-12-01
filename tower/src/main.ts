@@ -101,6 +101,15 @@ async function sunriseIfDue(): Promise<boolean> {
   return true;
 }
 
+// The toolbar's replay shows whenever the sun is up; the tower owns that state.
+const sunReplay = document.querySelector<HTMLButtonElement>('#sun-replay')!;
+sunReplay.addEventListener('click', () => void tower.sunrise());
+const syncReplay = (): void => {
+  sunReplay.hidden = !tower.hasAttribute('data-sunlit');
+};
+new MutationObserver(syncReplay).observe(tower, { attributes: true, attributeFilter: ['data-sunlit'] });
+syncReplay();
+
 tower.addEventListener('sun-reached', () => {
   if (sunriseSeen()) return tower.setSunlit(true);
   sunriseDue = true;
@@ -129,6 +138,7 @@ tower.addEventListener('sun-reset', () => {
   store.reseal(config.days, workFor(config.days).questionId);
   tower.setSunlit(false);
   announce(`The sun is back behind the cloud. Day ${config.days} is sealed again.`);
+  // The reset sat on this door, so focus stays where the visitor was.
   tower.doorFor(config.days)?.focus({ preventScroll: true });
 });
 

@@ -74,6 +74,11 @@
   background: #1c1c1a;
 }
 
+/* A dragged picture would lift off instead of swiping to the next day. */
+.slide__hero img {
+  -webkit-user-drag: none;
+}
+
 .slide__hero > * {
   display: block;
   width: 100%;
@@ -263,10 +268,20 @@
     padding-top: max(1rem, env(safe-area-inset-top));
   }
 
+  /* The track scrolls sideways only and each slide scrolls down on its own.
+     A track that scrolled both ways let iOS Safari pan it freely in any
+     direction instead of snapping from day to day. */
   .slide {
     align-content: start;
-    max-height: none;
+    grid-auto-rows: max-content;
+    max-height: 100%;
     overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+  }
+
+  .slide::-webkit-scrollbar {
+    display: none;
   }
 
   .slide__info {
@@ -274,10 +289,6 @@
     margin: 0;
     padding: 1rem 0.25rem;
     background: none;
-  }
-
-  .show__track {
-    overflow-y: auto;
   }
 }
 

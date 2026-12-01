@@ -17,7 +17,8 @@ export function listenButton(src: string, className: string): HTMLButtonElement 
     'button',
     { type: 'button', class: className, 'data-listen': src, 'aria-pressed': 'false', onclick: (event: Event) => toggle(event.currentTarget as HTMLElement) },
     h('span', { class: 'bw-listen__glyph', 'aria-hidden': 'true' }, '▶ '),
-    'Listen to summary',
+    // Narrow showcases show the short label; the full one stays the accessible name.
+    h('span', {}, h('span', { class: 'bw-label-full' }, 'Listen to summary'), h('span', { class: 'bw-label-short', 'aria-hidden': 'true' }, 'Listen')),
   );
 }
 

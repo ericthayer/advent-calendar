@@ -9,6 +9,13 @@ import { store } from '../lib/store.js';
 
 const HERO = 'bw-hero';
 
+/** One-word label for narrow showcases ("Visit univia.help" → "Visit"). */
+function shortLabel(label: string): string {
+  if (/^visit\b/i.test(label)) return 'Visit';
+  if (/github/i.test(label)) return 'GitHub';
+  return label;
+}
+
 /** Fullscreen "top shelf" showcase that morphs out of the booth screen. */
 export class BwShowcase extends HTMLElement {
   #dialog!: HTMLDialogElement;
@@ -163,7 +170,13 @@ export class BwShowcase extends HTMLElement {
       'footer',
       { class: 'bw-showcase__foot' },
       ...[...(e.link ? [e.link, ...(e.extraLinks ?? [])] : []), ...(e.repo ? [e.repo] : [])].map((link, i) =>
-        h('a', { class: i === 0 ? 'nes-btn nes-btn--primary' : 'nes-btn', href: link.href, target: '_blank', rel: 'noopener' }, link.label, h('span', { class: 'visually-hidden' }, ' (opens in a new tab)'), ' ↗'),
+        h(
+          'a',
+          { class: i === 0 ? 'nes-btn nes-btn--primary' : 'nes-btn', href: link.href, target: '_blank', rel: 'noopener' },
+          h('span', {}, h('span', { class: 'bw-label-full' }, link.label), h('span', { class: 'bw-label-short', 'aria-hidden': 'true' }, shortLabel(link.label))),
+          h('span', { class: 'visually-hidden' }, ' (opens in a new tab)'),
+          ' ↗',
+        ),
       ),
       e.audio ? listenButton(e.audio, 'nes-btn') : null,
       h('p', { class: 'bw-showcase__hint' }, '◀ ▶ browse · ESC back to the boardwalk'),

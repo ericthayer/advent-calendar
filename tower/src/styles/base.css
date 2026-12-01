@@ -416,3 +416,16 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* Color modes (lib/palette.ts): full-page blend layers above everything. Each is
+   its own fixed element so its blend mode reaches the whole page; they are
+   hidden while the page shows its own colors. */
+.palette-veil {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483000;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+}

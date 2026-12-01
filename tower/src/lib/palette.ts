@@ -1,68 +1,68 @@
 /**
- * Color modes, switched from each storey's stairs. One SVG color matrix on
- * the page does the work; this module morphs it between palettes, remembers
- * the visitor's choice, and lends it to BABEL for its brief negative.
+ * Color modes, switched from each storey's stairs. Four blend layers over the
+ * page do the work (see lib/palettes.ts for why layers and not a filter); this
+ * module fades them between palettes, remembers the visitor's choice, and lends
+ * a fifth layer to BABEL for its brief negative.
  */
-import { IDENTITY, PALETTES, duotone, mix, negative, type Matrix } from './palettes';
+import { PALETTES, PLAIN, hex, layers, type Layers } from './palettes';
 import { reducedMotion } from './motion';
 
 const KEY = 'advent-tower:palette';
-const FILTER = 'tw-palette';
-const SVG_NS = 'http://www.w3.org/2000/svg';
+const MODES = ['color-dodge', 'difference', 'multiply', 'screen', 'difference'] as const;
 
 let chosen = 0; // 0 is the page's own colors; N is storey N's palette.
-let shown: Matrix = IDENTITY;
-let matrix: SVGFEColorMatrixElement | null = null;
-let frame = 0;
+let veils: HTMLElement[] = [];
+let settle = 0;
 
-const target = (): Matrix => (chosen ? duotone(PALETTES[chosen - 1]!) : IDENTITY);
+const target = (): Layers => (chosen ? layers(PALETTES[chosen - 1]!) : PLAIN);
 
-function filterElement(): SVGFEColorMatrixElement {
-  if (matrix) return matrix;
-  const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('width', '0');
-  svg.setAttribute('height', '0');
-  svg.style.position = 'absolute';
-  const filter = document.createElementNS(SVG_NS, 'filter');
-  filter.id = FILTER;
-  filter.setAttribute('color-interpolation-filters', 'sRGB');
-  matrix = document.createElementNS(SVG_NS, 'feColorMatrix');
-  matrix.setAttribute('type', 'matrix');
-  filter.append(matrix);
-  svg.append(filter);
-  document.body.append(svg);
-  return matrix;
+/** The layers, made on first use. Each is its own fixed element so it blends with the whole page. */
+function veil(): HTMLElement[] {
+  if (veils.length) return veils;
+  veils = MODES.map((mode) => {
+    const el = document.createElement('div');
+    el.className = 'palette-veil';
+    el.setAttribute('aria-hidden', 'true');
+    el.style.mixBlendMode = mode;
+    document.body.append(el);
+    return el;
+  });
+  return veils;
 }
 
-function paint(m: Matrix): void {
-  shown = m;
-  const atRest = m.every((v, i) => Math.abs(v - IDENTITY[i]!) < 1e-4);
-  // The page's own colors need no filter at all, so it costs nothing until used.
-  if (!atRest) filterElement().setAttribute('values', m.map((v) => v.toFixed(4)).join(' '));
-  document.documentElement.style.filter = atRest ? '' : `url(#${FILTER})`;
+/** Colors for each layer, and whether that adds up to no change at all. */
+function colors(to: Layers, negative: boolean): { fills: string[]; plain: boolean } {
+  const fills = [hex(to.dodge), to.flip ? '#ffffff' : '#000000', hex(to.multiply), hex(to.screen), negative ? '#ffffff' : '#000000'];
+  return { fills, plain: !negative && fills.join() === ['#000000', '#000000', '#ffffff', '#000000', '#000000'].join() };
 }
 
-/** Morphs from what is on screen to `to` over `ms`. Resolves when it lands. */
-export function morph(to: Matrix, ms: number): Promise<void> {
-  cancelAnimationFrame(frame);
-  if (ms <= 0) return Promise.resolve(paint(to));
-  const from = shown;
-  const start = performance.now();
+/** Fades the layers to `to` over `ms`, the BABEL negative on top if asked. Resolves when it lands. */
+export function morph(to: Layers, ms: number, negative = false): Promise<void> {
+  clearTimeout(settle);
+  const { fills, plain } = colors(to, negative);
+  if (plain && !veils.length) return Promise.resolve();
+  const els = veil();
+  els.forEach((el) => {
+    el.style.transition = 'none';
+    el.hidden = false;
+  });
+  void els[0]!.offsetWidth; // Let the layers appear at their current colors before fading.
+  els.forEach((el, i) => {
+    el.style.transition = ms > 0 ? `background-color ${ms}ms ease-in-out` : 'none';
+    el.style.backgroundColor = fills[i]!;
+  });
   return new Promise((resolve) => {
-    const step = (now: number) => {
-      const t = Math.min(1, (now - start) / ms);
-      paint(mix(from, to, t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2));
-      if (t < 1) frame = requestAnimationFrame(step);
-      else resolve();
-    };
-    frame = requestAnimationFrame(step);
+    settle = window.setTimeout(() => {
+      // At the page's own colors the layers come off entirely, so they cost nothing until used.
+      if (plain) els.forEach((el) => (el.hidden = true));
+      resolve();
+    }, ms);
   });
 }
 
 /** BABEL's flip: the current palette's negative, then back to the palette. */
 export async function flipNegative(out: number, hold: number, back: number): Promise<void> {
-  await morph(negative(target()), out);
+  await morph(target(), out, true);
   await new Promise((r) => setTimeout(r, hold));
   await morph(target(), back);
 }
@@ -98,7 +98,7 @@ function label(stairs: HTMLButtonElement): void {
 export function listenForPalettes(root: Element, announce: (message: string) => void): void {
   const buttons = () => [...root.querySelectorAll<HTMLButtonElement>('.storey__stairs')];
   chosen = load();
-  paint(target());
+  void morph(target(), 0);
   buttons().forEach(label);
 
   root.addEventListener('click', (event) => {

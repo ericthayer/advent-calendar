@@ -3,14 +3,25 @@
  *
  * The Tower is drawn in black ink on warm paper, so a mode is a duotone: one
  * color the ink becomes and one the paper becomes, with every gray between
- * them blended in proportion. It is applied as a single SVG color matrix on
- * the page (see lib/palette.ts), which also tints the artwork and photos.
+ * them blended in proportion.
+ *
+ * It is painted with blend layers over the page (see lib/palette.ts), not a
+ * filter. A first version used one SVG color matrix, `filter: url(#…)`, on
+ * the page; iOS Safari applies that to the page background only and leaves the
+ * content, which it paints in separate layers, untouched. Blend modes are
+ * composited by every engine, iOS included. Four full-page layers, in order:
+ *
+ *   color-dodge by D       brightens the page's paper to white (D is its complement)
+ *   difference with white  turns the page to its negative (light-on-dark modes)
+ *   multiply by M          scales each channel down
+ *   screen with S          lifts each channel up
+ *
+ * which is out = S + (1 - S) * M * y, y running from 0 at the ink to 1 at the
+ * paper (or the reverse): an affine map per channel, so ink and paper each land
+ * exactly on their own color.
  */
 
 export type Palette = { name: string; ink: string; paper: string };
-
-/** A 4x5 color matrix, row by row, as feColorMatrix takes it. */
-export type Matrix = readonly number[];
 
 /** Storey N's stairs switch to PALETTES[N - 1]. Storey 1 is the plain negative. */
 export const PALETTES: readonly Palette[] = [
@@ -44,47 +55,55 @@ export const PALETTES: readonly Palette[] = [
 export const PAGE_PAPER = '#dfdfd6';
 export const PAGE_INK = '#000000';
 
-/** Gray weights, applied to the sRGB values the filter sees. */
-const LUMA = [0.2126, 0.7152, 0.0722] as const;
+export type Rgb = readonly [number, number, number];
 
-export const IDENTITY: Matrix = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0];
+/** The blend layers for one mode. `flip` sets the difference layer to white. */
+export type Layers = { dodge: Rgb; flip: boolean; multiply: Rgb; screen: Rgb };
+
+/** Layers that change nothing: the page's own colors. */
+export const PLAIN: Layers = { dodge: [0, 0, 0], flip: false, multiply: [1, 1, 1], screen: [0, 0, 0] };
 
 export function rgb(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
-const luma = (c: readonly number[]): number => LUMA[0] * c[0]! + LUMA[1] * c[1]! + LUMA[2] * c[2]!;
+export const hex = (c: Rgb): string => `#${c.map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('')}`;
 
-/** The matrix that turns the page's ink into `ink` and its paper into `paper`. */
-export function duotone({ ink, paper }: Palette): Matrix {
-  const [dark, light] = [rgb(ink), rgb(paper)];
-  const span = luma(rgb(PAGE_PAPER));
-  const rows: number[] = [];
-  for (let c = 0; c < 3; c++) {
-    const slope = (light[c]! - dark[c]!) / span;
-    rows.push(LUMA[0] * slope, LUMA[1] * slope, LUMA[2] * slope, 0, dark[c]!);
-  }
-  return [...rows, 0, 0, 0, 1, 0];
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const luma = (c: Rgb): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+
+/** The layers that turn the page's ink into `ink` and its paper into `paper`. */
+export function layers({ ink, paper }: Palette): Layers {
+  const [a, b] = [rgb(ink), rgb(paper)];
+  const flip = luma(a) > luma(b);
+  // After the dodge and the flip, y is 0 at one end and 1 at the other, so the
+  // end at 0 takes the screen color and the multiply carries it to the end at 1.
+  const [low, high] = flip ? [b, a] : [a, b];
+  const screen = low.map(clamp);
+  const multiply = screen.map((s, c) => (s >= 1 ? 0 : clamp((high[c]! - s) / (1 - s))));
+  return {
+    dodge: rgb(PAGE_PAPER).map((v) => 1 - v) as unknown as Rgb,
+    flip,
+    multiply: multiply as unknown as Rgb,
+    screen: screen as unknown as Rgb,
+  };
 }
 
-/** The same matrix with its output turned to the negative: the BABEL flip. */
-export function negative(m: Matrix): Matrix {
-  return m.map((v, i) => (i >= 15 ? v : i % 5 === 4 ? 1 - v : -v));
+/** What the layers turn one page color (sRGB, 0 to 1) into, as the blend modes define them. */
+export function shown({ dodge, flip, multiply, screen }: Layers, color: Rgb): Rgb {
+  return [0, 1, 2].map((c) => {
+    const lifted = dodge[c]! >= 1 ? 1 : Math.min(1, color[c]! / (1 - dodge[c]!));
+    const y = flip ? 1 - lifted : lifted;
+    const m = y * multiply[c]!;
+    return m + screen[c]! - m * screen[c]!;
+  }) as unknown as Rgb;
 }
 
-export function mix(a: Matrix, b: Matrix, t: number): Matrix {
-  return a.map((v, i) => v + (b[i]! - v) * t);
-}
-
-/** What `m` does to one sRGB color, clamped the way the filter clamps it. */
-export function apply(m: Matrix, color: readonly number[]): [number, number, number] {
-  const out = [0, 1, 2].map((r) => {
-    const row = m.slice(r * 5, r * 5 + 5);
-    const v = row[0]! * color[0]! + row[1]! * color[1]! + row[2]! * color[2]! + row[4]!;
-    return Math.min(1, Math.max(0, v));
-  });
-  return out as [number, number, number];
+/** The colors a mode really shows for the page's ink and paper. */
+export function landed(palette: Palette): { ink: string; paper: string } {
+  const l = layers(palette);
+  return { ink: hex(shown(l, rgb(PAGE_INK))), paper: hex(shown(l, rgb(PAGE_PAPER))) };
 }
 
 /** WCAG 2 contrast ratio between two sRGB colors. */

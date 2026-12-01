@@ -58,10 +58,10 @@ export class BwIntro extends HTMLElement {
       { class: 'bw-intro__scene', 'aria-hidden': 'true' },
       h('span', { class: 'bw-intro__cloud' }, pixelSvg(CLOUD, { scale: 2.5, palette: PARK_PALETTE })),
       h('span', { class: 'bw-intro__cloud bw-intro__cloud--2' }, pixelSvg(CLOUD, { scale: 2, palette: PARK_PALETTE })),
-      h('span', { class: 'bw-intro__light' }, pixelSvg(LIGHTHOUSE, { scale: 4 })),
+      h('span', { class: 'bw-intro__light' }, pixelSvg(LIGHTHOUSE, { scale: 2, palette: PARK_PALETTE })),
       h('span', { class: 'bw-intro__dipper' }, giantDipper(3).el),
       h('span', { class: 'bw-intro__deck' }),
-      h('span', { class: 'bw-intro__client' }, h('span', { class: 'bw-intro__ask' }, '?'), pixelSvg(CLIENT, { scale: 4 })),
+      h('span', { class: 'bw-intro__client' }, h('span', { class: 'bw-intro__ask' }, '?'), pixelSvg(CLIENT, { scale: 2, palette: PARK_PALETTE })),
       this.#skater,
     );
 

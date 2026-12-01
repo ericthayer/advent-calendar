@@ -6,6 +6,7 @@ import { reducedMotion } from '../lib/motion.js';
 import { pixelSvg } from '../lib/pixel.js';
 import { BOARDWALK_PALETTE } from '../lib/boardwalk-palette.js';
 import { ICONS } from '../lib/booth-art.js';
+import { PARK_PALETTE } from '../lib/park-palette.js';
 import { LOCK, STAR } from '../lib/sprites.js';
 import { daysUntil } from '../lib/time.js';
 
@@ -58,7 +59,7 @@ export class BwBooth extends HTMLElement {
     this.#shutter = h(
       'span',
       { class: 'bw-booth__shutter', 'aria-hidden': 'true' },
-      pixelSvg(LOCK, { scale: 3 }),
+      pixelSvg(LOCK, { scale: 1.5, palette: PARK_PALETTE }),
       h('span', { class: 'bw-booth__shutter-label' }, `DAY ${dd}`),
     );
     this.#prize = h('span', { class: 'bw-booth__prize', 'aria-hidden': 'true' }, pixelSvg(ICONS[e.kind], { scale: 2, palette: BOARDWALK_PALETTE }));
@@ -78,7 +79,7 @@ export class BwBooth extends HTMLElement {
       ),
       h('span', { class: 'bw-booth__window' }, this.#screen, this.#shutter),
       h('span', { class: 'bw-booth__counter', 'aria-hidden': 'true' }),
-      h('span', { class: 'bw-booth__badge', 'aria-hidden': 'true' }, pixelSvg(STAR, { scale: 2 })),
+      h('span', { class: 'bw-booth__badge', 'aria-hidden': 'true' }, pixelSvg(STAR, { scale: 1, palette: PARK_PALETTE })),
       this.#flag,
       this.#bubble,
     );

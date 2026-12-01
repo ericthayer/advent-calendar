@@ -3,7 +3,7 @@ import { h } from './dom.js';
 import { mulberry32 } from './motion.js';
 import { pixelSvg } from './pixel.js';
 import { CLOUD, GLIDER_CHAIR, MOON, PALM, SUN } from './sprites.js';
-import { CAVEMAN_CHAIR, LIGHTHOUSE, SURFER_WAIT } from './sprites-santa-cruz.js';
+import { CAVEMAN_CHAIR, LIGHTHOUSE, SAILBOAT, SURFER_WAIT } from './sprites-santa-cruz.js';
 import { capitola, wharf } from './wharf.js';
 
 export interface Layer {
@@ -42,7 +42,7 @@ export function buildScenery(worldWidth: number, viewport: number): Layer[] {
   sea.el.append(capitola(endX + viewport * 0.04, viewport * 0.36));
   sea.el.append(wharf(endX + viewport * 0.44, viewport * 0.56 + 48));
   for (let x = 640; x < endX + viewport * 0.36; x += 1100 + rand() * 700) {
-    const boat = h('span', { class: 'bw-scenery__boat' });
+    const boat = h('span', { class: 'bw-scenery__boat' }, pixelSvg(SAILBOAT, { scale: 2, palette: PARK_PALETTE }));
     sea.el.append(place(boat, { '--x': `${Math.round(x)}px` }));
   }
   sea.el.append(lighthousePoint(Math.round(viewport * 0.72)));
@@ -65,9 +65,9 @@ function lighthousePoint(x: number): HTMLElement {
     h(
       'span',
       { class: 'bw-scenery__point' },
-      h('span', { class: 'bw-scenery__lighthouse' }, pixelSvg(LIGHTHOUSE, { scale: 3 })),
-      h('span', { class: 'bw-scenery__surfer' }, pixelSvg(SURFER_WAIT, { scale: 2 })),
-      h('span', { class: 'bw-scenery__surfer bw-scenery__surfer--2' }, pixelSvg(SURFER_WAIT, { scale: 2 })),
+      h('span', { class: 'bw-scenery__lighthouse' }, pixelSvg(LIGHTHOUSE, { scale: 1.5, palette: PARK_PALETTE })),
+      h('span', { class: 'bw-scenery__surfer' }, pixelSvg(SURFER_WAIT, { scale: 1, palette: PARK_PALETTE })),
+      h('span', { class: 'bw-scenery__surfer bw-scenery__surfer--2' }, pixelSvg(SURFER_WAIT, { scale: 1, palette: PARK_PALETTE })),
     ),
     { '--x': `${x}px` },
   );

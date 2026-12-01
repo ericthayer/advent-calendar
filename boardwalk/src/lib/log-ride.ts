@@ -1,3 +1,4 @@
+import { paintVisitor } from './park-visitors.js';
 import { PARK_PALETTE } from './park-palette.js';
 import { h } from './dom.js';
 import { grid, profileAt } from './grid.js';
@@ -75,12 +76,8 @@ function station(g: ReturnType<typeof grid>): void {
   QUEUE.forEach((shirt, i) => {
     const x = STAIR_X + 4 + i * 5;
     const hair = i % 3 === 0 ? 'y' : i % 3 === 1 ? 'h' : 'k';
-    g.rect(x, 0, x, 2, 'n');
-    g.rect(x + 2, 0, x + 2, 2, 'n');
-    g.rect(x, 3, x + 2, 6, shirt);
-    g.rect(x, 7, x + 2, 8, 's');
-    g.rect(x, 9, x + 2, 9, hair);
-    if (i % 4 === 1) g.set(x - 1, 6, 's');
+    const pose = i % 4 === 1 ? 'child' : i % 2 === 0 ? 'cap' : 'coat';
+    paintVisitor(g, x, pose, shirt, hair, i % 3 === 0 ? 'x' : 's');
   });
   /* Stanchion posts along the queue */
   for (let i = 0; i <= QUEUE.length; i += 2) g.rect(STAIR_X + 3 + i * 5, 0, STAIR_X + 3 + i * 5, 4, 'y');

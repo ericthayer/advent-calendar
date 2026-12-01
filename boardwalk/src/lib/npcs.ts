@@ -5,6 +5,7 @@ import { reducedMotion } from './motion.js';
 import { pixelSvg } from './pixel.js';
 import { BOARDWALK_PALETTE } from './boardwalk-palette.js';
 import { GULL, GULL_FLY, SEA_LION, SEA_LION_BARK, STROLLER, TRASH } from './obstacle-art.js';
+import { PARK_PALETTE } from './park-palette.js';
 import { WORKER } from './sprites.js';
 
 export type NpcKind = 'trash' | 'gull' | 'worker' | 'stroller' | 'sealion';
@@ -44,8 +45,6 @@ const FILLERS: readonly NpcKind[] = ['trash', 'gull', 'worker', 'stroller'];
 const COUNT = 10;
 const LINES: Readonly<Record<NpcKind, string>> = { trash: 'CLANG!', gull: 'SQUAWK!', worker: 'HEY! WATCH IT!', stroller: 'WHOA!', sealion: 'ARF! ARF!' };
 const HALF: Readonly<Record<NpcKind, number>> = { trash: 18, gull: 16, worker: 28, stroller: 24, sealion: 22 };
-/** The worker uses the original four-pixel grid. The redrawn encounters use two. */
-const SCALE: Readonly<Record<NpcKind, number>> = { trash: 2, gull: 2, worker: 4, stroller: 2, sealion: 2 };
 const SPRITES: Readonly<Record<NpcKind, readonly (readonly string[])[]>> = {
   trash: [TRASH],
   gull: [GULL, GULL_FLY],
@@ -110,8 +109,8 @@ export class Npcs {
 
   #add(kind: NpcKind, slot: number): void {
     const frames = SPRITES[kind].map((grid, i) => pixelSvg(grid, {
-      scale: SCALE[kind],
-      palette: kind === 'worker' ? undefined : BOARDWALK_PALETTE,
+      scale: 2,
+      palette: kind === 'worker' ? PARK_PALETTE : BOARDWALK_PALETTE,
       className: i === 0 ? 'bw-npc__frame' : 'bw-npc__frame is-off',
     }));
     const sprite = h('span', { class: 'bw-npc__sprite' }, ...frames);

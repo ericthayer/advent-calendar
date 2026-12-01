@@ -79,10 +79,8 @@ export function drawWave(g: CanvasRenderingContext2D, scroll: number): void {
     g.fillRect(0, LIP_Y, VIEW_W, VIEW_H - LIP_Y);
     return;
   }
-  // The painted lip rises two pixels above the nominal play boundary.
-  const split = LIP_Y - 3;
   const width = panorama.naturalWidth;
-  for (const [y, height, speed] of [[0, split, 0.09], [split, VIEW_H - split, 0.8]] as const) {
+  for (const [y, height, speed] of [[0, LIP_Y, 0.09], [LIP_Y, VIEW_H - LIP_Y, 0.8]] as const) {
     const offset = Math.floor(scroll * speed) % width;
     g.drawImage(panorama, 0, y, width, height, -offset, y, width, height);
     if (width - offset < VIEW_W) {

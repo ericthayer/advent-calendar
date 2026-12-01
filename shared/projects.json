@@ -165,7 +165,7 @@
       "tagline": "Enterprise UI problems, audited and solved.",
       "summary": "A pattern library of audited enterprise UI problems and their accessible, reusable React solutions, with an audit worksheet.",
       "role": "Design + build",
-      "when": "Fall 2026",
+      "when": "November 2026",
       "tags": [
         "Accessibility",
         "React",
@@ -221,7 +221,7 @@
       },
       "atlas": {
         "kind": "Pattern library",
-        "when": "Fall",
+        "when": "Nov",
         "motif": "blueprint",
         "palette": [
           "#f4f3ef",
@@ -238,7 +238,7 @@
       "tagline": "A spec-driven starter for AI coding agents.",
       "summary": "A Vite and React 19 starter where nine rule files and a spec for every component tell your coding agent how to build, before it writes a line.",
       "role": "Design + build",
-      "when": "Fall 2026",
+      "when": "November 2026",
       "tags": [
         "AI tooling",
         "React 19",
@@ -294,7 +294,7 @@
       },
       "atlas": {
         "kind": "Template",
-        "when": "Fall",
+        "when": "Nov",
         "motif": "bands",
         "palette": [
           "#fbfaf7",
@@ -364,7 +364,7 @@
       "tagline": "A 16-pad sampling groovebox in the browser.",
       "summary": "A 16-pad sampler and sequencer that runs in the browser: load or record samples, chop them and build beats with Web Audio.",
       "role": "Design + build",
-      "when": "Fall 2026",
+      "when": "November 2026",
       "tags": [
         "Web Audio",
         "Music"
@@ -419,7 +419,7 @@
       },
       "atlas": {
         "kind": "Instrument",
-        "when": "Fall",
+        "when": "Nov",
         "motif": "mosaic",
         "palette": [
           "#171717",
@@ -436,7 +436,7 @@
       "tagline": "A publishing app for design case studies.",
       "summary": "DEVSIGNER LOG, a publishing app for case studies with sign-in and roles: publishers create and edit, readers see what is published.",
       "role": "Design + build",
-      "when": "Fall 2026",
+      "when": "November 2026",
       "tags": [
         "Web app",
         "Auth",
@@ -478,7 +478,7 @@
       },
       "atlas": {
         "kind": "Web app",
-        "when": "Fall",
+        "when": "Nov",
         "motif": "layers",
         "palette": [
           "#0c0e0f",
@@ -495,7 +495,7 @@
       "tagline": "A field guide to the View Transitions API.",
       "summary": "VT/LAB, a field guide to the View Transitions API: ten interactive experiments with real browser transitions, accessible patterns and copyable code.",
       "role": "Design + build",
-      "when": "Fall 2026",
+      "when": "November 2026",
       "tags": [
         "View Transitions",
         "Motion",
@@ -551,7 +551,7 @@
       },
       "atlas": {
         "kind": "Playground",
-        "when": "Fall",
+        "when": "Nov",
         "motif": "orbit",
         "palette": [
           "#d9d6cc",
@@ -568,7 +568,7 @@
       "tagline": "A field guide to writing prompts that work.",
       "summary": "A field guide to writing prompts that work: the Persona, Task, Format and Context framework, the three C’s, and copyable precision phrases.",
       "role": "Design + build",
-      "when": "Fall 2026",
+      "when": "November 2026",
       "tags": [
         "AI prompting",
         "Education"
@@ -610,7 +610,7 @@
       },
       "atlas": {
         "kind": "Guide",
-        "when": "Fall",
+        "when": "Nov",
         "motif": "blocks",
         "palette": [
           "#000000",
@@ -627,7 +627,7 @@
       "tagline": "A portfolio redesign over a WebGL ridge field.",
       "summary": "Portfolio redesign v1: a horizontal rail of work over a WebGL mountain ridge field, with one set of color tokens driving both the page and the shader.",
       "role": "Design + build",
-      "when": "Fall 2026",
+      "when": "November 2026",
       "tags": [
         "Portfolio",
         "WebGL",
@@ -679,7 +679,7 @@
       },
       "atlas": {
         "kind": "Portfolio concept",
-        "when": "Fall",
+        "when": "Nov",
         "motif": "gauge",
         "palette": [
           "#f4f4f2",
@@ -696,7 +696,7 @@
       "tagline": "A flight deck for a hot air balloon crew.",
       "summary": "A crew flight deck for a Colorado hot air balloon club: a simulated flight over Chatfield State Park, field weather, the crew roster and a flight log, in three versions.",
       "role": "Design + build",
-      "when": "Fall 2026",
+      "when": "November 2026",
       "tags": [
         "Maps",
         "Data viz",
@@ -755,7 +755,7 @@
       },
       "atlas": {
         "kind": "Flight tracker",
-        "when": "Fall",
+        "when": "Nov",
         "motif": "cells",
         "palette": [
           "#1d1d1c",
@@ -911,7 +911,7 @@
       "tagline": "Two concepts for a natural history museum site.",
       "summary": "An independent redesign study for the Denver Museum of Nature & Science: two interactive concepts, an architectural walk into wonder and a living comic strip of curiosity.",
       "role": "Concept + design",
-      "when": "Fall 2026",
+      "when": "November 2026",
       "tags": [
         "Concept",
         "Museum",
@@ -963,7 +963,7 @@
       },
       "atlas": {
         "kind": "Design study",
-        "when": "Fall",
+        "when": "Nov",
         "motif": "waves",
         "palette": [
           "#06202c",
@@ -1059,7 +1059,7 @@
       "tagline": "One shared design language for a farm credit bank.",
       "summary": "The CoBank design system site, with foundations, components and workflows, plus State of Agrikit, a talk on taking the component library to a delivery platform with an MCP toolkit.",
       "role": "Design systems lead",
-      "when": "Fall 2026",
+      "when": "November 2026",
       "tags": [
         "Design system",
         "MCP",
@@ -1117,7 +1117,7 @@
       },
       "atlas": {
         "kind": "Design system",
-        "when": "Fall",
+        "when": "Nov",
         "motif": "timeline",
         "palette": [
           "#f2f1ec",
@@ -1206,7 +1206,7 @@
       "tagline": "A bento board of ranked top-five lists.",
       "summary": "Top 5 Board: a bento board of ranked top-five lists, built for quick picks and friendly arguments.",
       "role": "Design + build",
-      "when": "Fall 2026",
+      "when": "November 2026",
       "tags": [
         "Web app",
         "Bento grid"
@@ -1257,7 +1257,7 @@
       },
       "atlas": {
         "kind": "Web app",
-        "when": "Fall",
+        "when": "Nov",
         "motif": "nodes",
         "palette": [
           "#1a1033",
@@ -1274,7 +1274,7 @@
       "tagline": "Frontend fluency for product designers.",
       "summary": "A course that teaches product designers the code side of their work: eight modules and 32 short lessons, each idea mapped to something they already do in Figma.",
       "role": "Design + build",
-      "when": "Fall 2026",
+      "when": "November 2026",
       "tags": [
         "Education",
         "Frontend",
@@ -1326,7 +1326,7 @@
       },
       "atlas": {
         "kind": "Course",
-        "when": "Fall",
+        "when": "Nov",
         "motif": "rows",
         "palette": [
           "#f6f5f1",
@@ -1343,7 +1343,7 @@
       "tagline": "A private recovery workspace with agent tools.",
       "summary": "A private workspace for organizing recovery after a disaster: plans you review before they go live, data kept in your browser, and WebMCP tools an agent can use.",
       "role": "Design + build",
-      "when": "Fall 2026",
+      "when": "November 2026",
       "tags": [
         "WebMCP",
         "AI agents",
@@ -1391,7 +1391,7 @@
       },
       "atlas": {
         "kind": "Web app",
-        "when": "Fall",
+        "when": "Nov",
         "motif": "nodes",
         "palette": [
           "#0d1117",

@@ -49,6 +49,8 @@ export class BwBooth extends HTMLElement {
     const dd = pad2(e.day);
     this.dataset.kind = e.kind;
     this.style.setProperty('--booth-accent', e.color);
+    // Calendar-order cells in the venue merchandise strip, 22 art pixels at 2×.
+    this.style.setProperty('--display-x', `${(1 - e.day) * 44}px`);
 
     this.#screen = h(
       'span',
@@ -70,7 +72,6 @@ export class BwBooth extends HTMLElement {
       'button',
       { type: 'button', class: 'bw-booth__hit', 'data-day': e.day },
       this.#prize,
-      h('span', { class: 'bw-booth__roof', 'aria-hidden': 'true' }),
       h(
         'span',
         { class: 'bw-booth__sign' },
@@ -78,7 +79,6 @@ export class BwBooth extends HTMLElement {
         h('span', { class: 'bw-booth__venue' }, e.venue),
       ),
       h('span', { class: 'bw-booth__window' }, this.#screen, this.#shutter),
-      h('span', { class: 'bw-booth__counter', 'aria-hidden': 'true' }),
       h('span', { class: 'bw-booth__badge', 'aria-hidden': 'true' }, pixelSvg(STAR, { scale: 1, palette: PARK_PALETTE })),
       this.#flag,
       this.#bubble,

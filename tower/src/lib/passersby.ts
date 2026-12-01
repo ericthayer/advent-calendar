@@ -124,7 +124,13 @@ export function animatePassersby(tower: HTMLElement): void {
       // Birds and balloons cross left to right, or right to left when marked leftward; balloons from part way across.
       const [start, end] = el.classList.contains('passerby--leftward') ? [to, from] : [from, to];
       const head = Number(el.dataset.head) || 0;
-      gsap.fromTo(el, { x: start + (end - start) * head }, { x: end, duration: seconds * (1 - head), ease: 'none', onComplete: done });
+      // Balloons also climb, barely: a few percent of the screen's height over the whole crossing.
+      const climb = el.classList.contains('passerby--balloon') ? window.innerHeight * 0.06 : 0;
+      gsap.fromTo(
+        el,
+        { x: start + (end - start) * head, y: -climb * head },
+        { x: end, y: -climb, duration: seconds * (1 - head), ease: 'none', onComplete: done },
+      );
     };
     gsap.set(el, { autoAlpha: 0 });
     gsap.timeline({

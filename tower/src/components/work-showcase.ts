@@ -1,4 +1,4 @@
-import { escapeHtml, store } from '../app';
+import { escapeHtml, quizPref, store } from '../app';
 import { config } from '../data/config';
 import { type Work, works } from '../data/works';
 import { now } from '../lib/clock';
@@ -52,6 +52,7 @@ export class WorkShowcase extends HTMLElement {
       if (target.closest('.show__close')) return dismiss();
       const listen = target.closest<HTMLElement>('[data-listen]');
       if (listen) return toggleListen(listen);
+      if (target.closest('[data-quiz-toggle]')) return quizPref.set(!quizPref.on);
       const nav = target.closest<HTMLElement>('.show__nav');
       if (nav) return this.#step(Number(nav.dataset.step));
       const answer = target.closest<HTMLElement>('.slide__answer');
@@ -77,6 +78,9 @@ export class WorkShowcase extends HTMLElement {
     window.addEventListener('resize', () => this.current !== null && this.#position(this.current, false));
 
     store.subscribe(() => this.isOpen && this.#sync());
+    quizPref.subscribe((on) =>
+      this.#track.querySelectorAll('[data-quiz-toggle]').forEach((toggle) => toggle.setAttribute('aria-checked', String(on))),
+    );
   }
 
   get isOpen(): boolean {
@@ -234,9 +238,15 @@ export class WorkShowcase extends HTMLElement {
           answered
             ? `<p class="slide__answered"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>Question answered</p>`
             : `<button type="button" class="button slide__answer quiz-only" data-day="${work.day}">Answer day ${work.day}’s question</button>`
-        }`;
+        }
+        ${quizSwitchHtml(work.day)}`;
     }
   }
+}
+
+/** The same quiz switch as on the tower, so it can be found without leaving the work. */
+function quizSwitchHtml(day: number): string {
+  return `<button type="button" class="switch slide__quiz" role="switch" aria-checked="${quizPref.on}" aria-describedby="slide-${day}-quiz-note" data-quiz-toggle><span class="switch__track" aria-hidden="true"></span>Laws of UX quiz</button><span class="visually-hidden" id="slide-${day}-quiz-note">Off: sealed doors open early without a question.</span>`;
 }
 
 function visitLinkHtml(link: Work['links'][number], index: number): string {

@@ -356,7 +356,7 @@
     grid-template-columns: minmax(0, 1fr) auto auto;
     grid-template-areas:
       'eyebrow bonus   close'
-      'title   title   title'
+      'title   quiz    quiz'
       'tagline tagline tagline'
       'tags    tags    tags'
       'role    role    role';
@@ -398,8 +398,15 @@
   .bw-showcase__long {
     display: none;
   }
-  .bw-showcase__actions > :not(.bw-showcase__close) {
+  .bw-showcase__actions > :not(.bw-showcase__close, .bw-showcase__quiz) {
     grid-area: bonus;
+    min-height: 44px;
+    padding: 0 0.7em;
+    font-size: 0.875rem;
+  }
+  .bw-showcase__quiz {
+    grid-area: quiz;
+    justify-self: end;
     min-height: 44px;
     padding: 0 0.7em;
     font-size: 0.875rem;

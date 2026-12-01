@@ -185,6 +185,30 @@
   stroke-linejoin: round;
 }
 
+/* The tower's quiz switch, drawn light on the dark room. */
+.show .switch {
+  border-color: #8d8d86;
+  background: none;
+  color: var(--paper-lit);
+}
+
+.show .switch__track {
+  border-color: var(--paper-lit);
+  background: var(--paper-lit);
+}
+
+.show .switch__track::after {
+  background: #000;
+}
+
+.show .switch[aria-checked='false'] .switch__track {
+  background: none;
+}
+
+.show .switch[aria-checked='false'] .switch__track::after {
+  background: var(--paper-lit);
+}
+
 .slide__answered {
   display: inline-flex;
   align-items: center;

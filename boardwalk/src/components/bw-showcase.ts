@@ -5,6 +5,7 @@ import { Carousel } from '../lib/carousel.js';
 import { listenButton, stopListening } from '../lib/listen.js';
 import { emit, h, pad2 } from '../lib/dom.js';
 import { reducedMotion, viewTransition } from '../lib/motion.js';
+import { quizSwitch } from '../lib/quiz-switch.js';
 import { store } from '../lib/store.js';
 
 const HERO = 'bw-hero';
@@ -27,6 +28,7 @@ export class BwShowcase extends HTMLElement {
   #returnFocus: HTMLElement | null = null;
   #carousel: Carousel | null = null;
   #tiltAbort: AbortController | null = null;
+  #renderAbort: AbortController | null = null;
   #day = 0;
 
   connectedCallback(): void {
@@ -122,6 +124,8 @@ export class BwShowcase extends HTMLElement {
   #render(e: DayEntry): void {
     this.#carousel?.destroy();
     this.#tiltAbort?.abort();
+    this.#renderAbort?.abort();
+    this.#renderAbort = new AbortController();
     this.#dialog.style.setProperty('--project', e.color);
 
     this.#title = h('h2', { id: 'bw-showcase-title', class: 'bw-showcase__title', tabindex: -1 }, e.title);
@@ -141,6 +145,7 @@ export class BwShowcase extends HTMLElement {
       h(
         'div',
         { class: 'bw-showcase__actions' },
+        quizSwitch('bw-showcase__quiz', this.#renderAbort.signal),
         this.#bonusControl(),
         h(
           'button',

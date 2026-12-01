@@ -223,6 +223,17 @@ dialog::backdrop { background: rgb(14 14 12 / .55); backdrop-filter: blur(6px); 
 .stage { position: relative; height: 100%; display: grid; grid-template-rows: auto 1fr auto; padding-block: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom)); }
 .stage-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-inline: max(16px, 3vw); }
 .stage-top .pill { color: #f3f1ea; border-color: rgb(255 255 255 / .4); }
+/* With the quiz switch beside it, the day pill gives way on narrow phones instead of pushing the close button off screen. */
+.stage { grid-template-columns: minmax(0, 1fr); }
+.stage-top .pill { min-width: 0; overflow: hidden; }
+.stage-top .pill > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.stage-tools { display: flex; align-items: center; gap: 10px; flex: none; }
+/* The quiz switch again, drawn light on the dark viewer. */
+#theater .quiz-toggle { min-height: 44px; background: rgb(255 255 255 / .1); color: #f3f1ea; }
+#theater .quiz-toggle::after { color: rgb(243 241 234 / .7); }
+#theater .quiz-toggle-track { background: #f3f1ea; }
+#theater .quiz-toggle-track::after { background: #050505; }
+#theater .quiz-toggle[aria-checked="false"] .quiz-toggle-track { background: rgb(255 255 255 / .25); }
 .icon-btn { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .1); color: #fff; backdrop-filter: blur(10px);
   transition: background .25s, scale .25s var(--spring); }
 .icon-btn:hover { background: rgb(255 255 255 / .2); }

@@ -278,7 +278,7 @@ dialog::backdrop { background: rgb(14 14 12 / .55); backdrop-filter: blur(6px); 
   .slide .more { grid-column: 2; grid-row: 2; display: inline-flex; align-items: center; min-height: 32px; padding: 0 2px; color: var(--amber); font: inherit; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; background: none; border: 0; cursor: pointer; }
   .slide .more:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
   .slide .side { justify-items: stretch; }
-  .slide .visits { flex-wrap: nowrap; gap: 6px; }
+  .slide .visits { gap: 6px; }
   .slide .visits .btn, .slide .side > .btn { flex: 1 1 0; justify-content: center; gap: 6px; padding: 0 10px; font-size: .85rem; white-space: nowrap; }
   .slide .lbl-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
   .slide .lbl-short { display: inline; }

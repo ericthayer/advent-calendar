@@ -35,6 +35,7 @@ export class ClimbLedger extends HTMLElement {
       else if (action === 'reset') {
         this.#confirming = false;
         store.reset();
+        this.dispatchEvent(new CustomEvent('climb-reset', { bubbles: true }));
         this.#dialog.close();
         return;
       } else return;

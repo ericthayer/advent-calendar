@@ -83,14 +83,56 @@ babel-tower[data-sunlit]:not([data-sunrise]) .summit .cloud {
   }
 }
 
-.sunrise-replay {
+.sunrise-actions {
   position: absolute;
   bottom: calc(var(--sun-foot) + var(--sun-size) + 0.5rem);
   left: 50%;
   z-index: 3;
   translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.sunrise-replay {
   box-shadow: 4px 4px 0 var(--ink);
   white-space: nowrap;
+}
+
+/* Only while the sun is up early. No shadow, so the replay stays the thing to press. */
+.sunrise-reset {
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.sunrise-reset__icon {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: square;
+}
+
+/* Phones: no room for two labels side by side, so the reset keeps its icon and its name for screen readers. */
+@media (max-width: 640px) {
+  .sunrise-actions {
+    gap: 0.5rem;
+  }
+
+  .sunrise-reset {
+    width: 2.75rem;
+    padding: 0;
+  }
+
+  .sunrise-reset__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* --- Rays of colour down the tower --------------------------------------- */
@@ -121,11 +163,12 @@ babel-tower[data-sunlit] .tower-rays {
 }
 
 /* .button sets a display, which would otherwise beat the hidden attribute. */
-.sunrise-replay[hidden] {
+.sunrise-replay[hidden],
+.sunrise-reset[hidden] {
   display: none;
 }
 
-babel-tower[data-sunrise] .sunrise-replay {
+babel-tower[data-sunrise] .sunrise-actions {
   visibility: hidden;
 }
 

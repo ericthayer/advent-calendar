@@ -62,6 +62,13 @@ export function createStore(storage: Storage | undefined = safeLocalStorage()) {
       saved.early.push(day);
       commit();
     },
+    /** Undoes opening one storey early: seals it again and forgets its answer, so its question can be asked again. */
+    reseal(day: number, questionId: string): void {
+      if (!saved.early.includes(day) && !(questionId in saved.answers)) return;
+      saved.early = saved.early.filter((opened) => opened !== day);
+      delete saved.answers[questionId];
+      commit();
+    },
     isOpen(day: number, t: number): boolean {
       return isUnlocked(day, t) || saved.early.includes(day);
     },

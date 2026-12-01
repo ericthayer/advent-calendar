@@ -9,6 +9,7 @@ import './styles/passersby.css';
 
 import { announce, isComplete, quizPref, store } from './app';
 import { config } from './data/config';
+import { workFor } from './data/works';
 import { installArt } from './lib/art';
 import { listenForBabel } from './lib/babel';
 import { listenForPalettes } from './lib/palette';
@@ -105,6 +106,34 @@ tower.addEventListener('sun-reached', () => {
   sunriseDue = true;
   if (!busy) void sunriseIfDue();
 });
+
+function forgetSunrise(): void {
+  try {
+    localStorage.removeItem(SUNRISE_SEEN);
+  } catch {
+    // Nothing was stored, so there is nothing to forget.
+  }
+}
+
+// Skipped ahead to day 24, or here by ?sunrise: put the sun back behind its cloud and reseal day 24,
+// so the reward plays in full when day 24 really comes. Earlier storeys stay as they are.
+tower.addEventListener('sun-reset', () => {
+  sunriseDue = false;
+  forgetSunrise();
+  if (sunriseForced) {
+    const params = new URLSearchParams(location.search);
+    params.delete('sunrise');
+    const search = params.toString();
+    history.replaceState(history.state, '', location.pathname + (search ? `?${search}` : '') + location.hash);
+  }
+  store.reseal(config.days, workFor(config.days).questionId);
+  tower.setSunlit(false);
+  announce(`The sun is back behind the cloud. Day ${config.days} is sealed again.`);
+  tower.doorFor(config.days)?.focus({ preventScroll: true });
+});
+
+// Starting over forgets the sunrise too, so it plays again when day 24 is reached a second time.
+ledger.addEventListener('climb-reset', forgetSunrise);
 
 /** Runs one of the visitor's own steps, holding the sunrise until it is done. */
 async function step(run: () => Promise<void>): Promise<void> {

@@ -4,6 +4,7 @@ import { giantDipper } from '../lib/dipper.js';
 import { h } from '../lib/dom.js';
 import { reducedMotion } from '../lib/motion.js';
 import { pixelSvg } from '../lib/pixel.js';
+import { PARK_PALETTE } from '../lib/park-palette.js';
 import { CLOUD } from '../lib/sprites.js';
 import { SKATE_CYCLE, skaterFrame } from '../lib/skater.js';
 import { CLIENT, LIGHTHOUSE } from '../lib/sprites-santa-cruz.js';
@@ -55,8 +56,8 @@ export class BwIntro extends HTMLElement {
     const scene = h(
       'div',
       { class: 'bw-intro__scene', 'aria-hidden': 'true' },
-      h('span', { class: 'bw-intro__cloud' }, pixelSvg(CLOUD, { scale: 5 })),
-      h('span', { class: 'bw-intro__cloud bw-intro__cloud--2' }, pixelSvg(CLOUD, { scale: 4 })),
+      h('span', { class: 'bw-intro__cloud' }, pixelSvg(CLOUD, { scale: 2.5, palette: PARK_PALETTE })),
+      h('span', { class: 'bw-intro__cloud bw-intro__cloud--2' }, pixelSvg(CLOUD, { scale: 2, palette: PARK_PALETTE })),
       h('span', { class: 'bw-intro__light' }, pixelSvg(LIGHTHOUSE, { scale: 4 })),
       h('span', { class: 'bw-intro__dipper' }, giantDipper(3).el),
       h('span', { class: 'bw-intro__deck' }),

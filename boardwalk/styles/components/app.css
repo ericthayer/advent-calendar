@@ -1,11 +1,11 @@
 bw-app {
   /* Sky phase follows Denver time; set by bw-app[data-sky] */
-  --sky-1: #3cbcfc;
-  --sky-2: #68d0fc;
-  --sky-3: #a4e4fc;
-  --sea-1: #0078f8;
-  --sea-2: #0058f8;
-  --sea-foam: #a4e4fc;
+  --sky-1: #66b8d3;
+  --sky-2: #a0d5d9;
+  --sky-3: #d7e8cc;
+  --sea-1: #65b4bd;
+  --sea-2: #398a9d;
+  --sea-foam: #c7e6d7;
 
   display: grid;
   grid-template-rows: var(--hud-h) minmax(0, 1fr);
@@ -14,20 +14,20 @@ bw-app {
   background: var(--c-black);
 
   &[data-sky='dusk'] {
-    --sky-1: #6844fc;
-    --sky-2: #d870d8;
-    --sky-3: #f8a050;
-    --sea-1: #4428bc;
-    --sea-2: #0000bc;
-    --sea-foam: #f8a8f8;
+    --sky-1: #746b98;
+    --sky-2: #dfa18f;
+    --sky-3: #ffd3a3;
+    --sea-1: #a1829d;
+    --sea-2: #806f90;
+    --sea-foam: #f4cead;
   }
   &[data-sky='night'] {
-    --sky-1: #000018;
-    --sky-2: #000058;
-    --sky-3: #20208c;
-    --sea-1: #0000a0;
-    --sea-2: #000058;
-    --sea-foam: #6888fc;
+    --sky-1: #162339;
+    --sky-2: #253853;
+    --sky-3: #455572;
+    --sea-1: #394f72;
+    --sea-2: #2d4267;
+    --sea-foam: #8492ac;
   }
 }
 

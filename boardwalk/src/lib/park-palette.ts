@@ -1,0 +1,22 @@
+/** Pigments shared by the park vehicles, shoreline and SURF artwork. */
+export const PARK_PALETTE = {
+  k: '#252941',
+  n: '#35445c',
+  g: '#5c7986',
+  l: '#a0bdc0',
+  w: '#fff1ce',
+  y: '#f4bc5e',
+  x: '#bd794d',
+  h: '#764a45',
+  r: '#d65447',
+  c: '#cc594d',
+  p: '#ef9e88',
+  s: '#efb483',
+  o: '#ffe0a8',
+  b: '#3475a5',
+  u: '#76cad4',
+  e: '#247974',
+  f: '#65a786',
+  v: '#77698e',
+  z: '#df8852',
+} as const;

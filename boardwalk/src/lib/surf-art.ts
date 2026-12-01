@@ -1,4 +1,5 @@
-import { PALETTE } from './pixel.js';
+import { PARK_PALETTE } from './park-palette.js';
+import type { Palette } from './pixel.js';
 import { SURFER } from './sprites-santa-cruz.js';
 
 /**
@@ -12,29 +13,32 @@ export const VIEW_H = 136;
 export const LIP_Y = 34;
 export const TROUGH_Y = 112;
 
-const SKY = '#3CBCFC';
-const FOAM = PALETTE.w ?? '#FCFCFC';
-const SPRAY = PALETTE.l ?? '#BCBCBC';
-/** Face colours from the lip down: deep tube, mid face, lit face, flats. */
-const BANDS = ['#0000BC', '#0058F8', '#3CBCFC'] as const;
+const FOAM = '#fff3d5';
+const SPRAY = '#a0d7c9';
+const TUBE = '#205878';
+const SURF_INK: Palette = PARK_PALETTE;
+let panorama: HTMLImageElement | undefined;
 
 export const KELP: readonly string[] = [
-  '..e..e..',
-  '.ef.ef.e',
-  '.efeef.f',
-  'eeffeeff',
-  '.hheehh.',
-  'hh.hh.hh',
+  '..k....k..',
+  '.kfk..kfk.',
+  '..ef..ke..',
+  'keef.kee.k',
+  '.keeffe.ef',
+  '..keffeee.',
+  '...keeeh..',
+  '..khhkhhk.',
 ];
 
 export const STAR: readonly string[] = [
-  '...y...',
-  '...y...',
-  'yyyyyyy',
-  '.yyryy.',
-  '..yyy..',
-  '.yy.yy.',
-  'yy...yy',
+  '....k....',
+  '...kyk...',
+  'kwwyywyyk',
+  '.kyyyyrk.',
+  '..kyyrk..',
+  '..kyyyk..',
+  '.kyk.kyk.',
+  '.kk...kk.',
 ];
 
 export { SURFER };
@@ -50,7 +54,7 @@ export function sprite(grid: readonly string[]): Sprite {
   if (!g) return c;
   grid.forEach((row, y) => {
     [...row].forEach((key, x) => {
-      const fill = PALETTE[key];
+      const fill = SURF_INK[key];
       if (!fill) return;
       g.fillStyle = fill;
       g.fillRect(x, y, 1, 1);
@@ -59,48 +63,31 @@ export function sprite(grid: readonly string[]): Sprite {
   return c;
 }
 
-/** Checkerboard blend between two bands, the classic 8-bit gradient. */
-function dither(g: CanvasRenderingContext2D, y0: number, y1: number, a: string, b: string, shift: number): void {
-  g.fillStyle = a;
-  g.fillRect(0, y0, VIEW_W, y1 - y0);
-  g.fillStyle = b;
-  for (let y = y0; y < y1; y += 1) {
-    for (let x = (y + shift) & 1; x < VIEW_W; x += 2) g.fillRect(x, y, 1, 1);
-  }
-}
-
-/** Sky, a dithered wave face with moving swell lines, and the flats. */
+/**
+ * Two independently scrolling crops of the same seamless 1× illustration.
+ * The coast moves slowly while the swell moves with the rider.
+ */
 export function drawWave(g: CanvasRenderingContext2D, scroll: number): void {
-  g.fillStyle = SKY;
-  g.fillRect(0, 0, VIEW_W, LIP_Y);
-  /* Two chunky clouds drifting slowly */
-  g.fillStyle = FOAM;
-  for (const [cx, cy, w] of [[40, 8, 26], [160, 14, 34]] as const) {
-    const x = ((cx - scroll * 0.08) % (VIEW_W + 40) + VIEW_W + 40) % (VIEW_W + 40) - 40;
-    g.fillRect(x, cy, w, 4);
-    g.fillRect(x + 4, cy - 3, w - 10, 3);
+  if (!panorama) {
+    panorama = new Image();
+    panorama.src = new URL('../../art/surf-break.png', import.meta.url).href;
   }
-  const [deep, mid, lit] = BANDS;
-  g.fillStyle = deep;
-  g.fillRect(0, LIP_Y, VIEW_W, 18);
-  dither(g, LIP_Y + 18, LIP_Y + 24, deep, mid, 0);
-  g.fillStyle = mid;
-  g.fillRect(0, LIP_Y + 24, VIEW_W, 30);
-  dither(g, LIP_Y + 54, LIP_Y + 60, mid, lit, 1);
-  g.fillStyle = lit;
-  g.fillRect(0, LIP_Y + 60, VIEW_W, VIEW_H - LIP_Y - 60);
-  /* Swell lines streaming along the face */
-  g.fillStyle = FOAM;
-  for (let i = 0; i < 18; i += 1) {
-    const y = LIP_Y + 8 + ((i * 37) % (TROUGH_Y - LIP_Y - 4));
-    const len = 4 + (i % 4) * 3;
-    const x = (((i * 53 - scroll * (1 + (y - LIP_Y) / 60)) % VIEW_W) + VIEW_W) % VIEW_W;
-    g.fillRect(x, y, len, 1);
+  if (!panorama.complete || !panorama.naturalWidth) {
+    g.fillStyle = '#f6d6a1';
+    g.fillRect(0, 0, VIEW_W, LIP_Y);
+    g.fillStyle = '#337e93';
+    g.fillRect(0, LIP_Y, VIEW_W, VIEW_H - LIP_Y);
+    return;
   }
-  /* Feathering lip: foam pixels along the crest */
-  for (let x = 0; x < VIEW_W; x += 1) {
-    const h = 1 + ((x * 7 + Math.floor(scroll / 3)) % 5 === 0 ? 1 : 0);
-    g.fillRect(x, LIP_Y - h, 1, h + 1);
+  // The painted lip rises two pixels above the nominal play boundary.
+  const split = LIP_Y - 3;
+  const width = panorama.naturalWidth;
+  for (const [y, height, speed] of [[0, split, 0.09], [split, VIEW_H - split, 0.8]] as const) {
+    const offset = Math.floor(scroll * speed) % width;
+    g.drawImage(panorama, 0, y, width, height, -offset, y, width, height);
+    if (width - offset < VIEW_W) {
+      g.drawImage(panorama, 0, y, width, height, width - offset, y, width, height);
+    }
   }
 }
 
@@ -110,7 +97,7 @@ export function drawFoam(g: CanvasRenderingContext2D, edge: number, tick: number
   for (let i = 0; i < 34; i += 1) {
     const x = edge + i;
     const drop = Math.round((34 - i) ** 2 / 48);
-    g.fillStyle = BANDS[0];
+    g.fillStyle = TUBE;
     g.fillRect(x, LIP_Y, 1, drop + 6);
     g.fillStyle = FOAM;
     g.fillRect(x, LIP_Y - 6 + drop, 1, 4);
@@ -122,6 +109,9 @@ export function drawFoam(g: CanvasRenderingContext2D, edge: number, tick: number
     g.fillStyle = FOAM;
     g.fillRect(0, y, x1, 2);
     g.fillStyle = SPRAY;
+    // A broken shadow along the foam gives the advancing wall a scalloped edge.
+    const hollow = Math.max(0, x1 - 6 - Math.round(3 * Math.sin(y * 0.22 + tick * 0.04)));
+    g.fillRect(hollow, y, Math.min(4, x1), 2);
     for (let k = 0; k < 3; k += 1) {
       const sx = x1 + ((y * 13 + tick * (k + 2)) % 9) - 1;
       g.fillRect(sx, y + (k & 1), 1, 1);

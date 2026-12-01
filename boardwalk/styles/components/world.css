@@ -408,3 +408,17 @@ bw-app[data-sky='night'] {
     display: block;
   }
 }
+
+/* The bay shares the water layer's parallax, behind the wharf and lighthouse. */
+.bw-scenery--sea::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--horizon) - 92px) 0 auto;
+  height: 152px;
+  background: var(--bay-art, url('./art/bay-day.png')) repeat-x left top / 1152px 152px;
+  image-rendering: pixelated;
+}
+
+bw-app[data-sky='dusk'] { --bay-art: url('./art/bay-dusk.png'); }
+bw-app[data-sky='night'] { --bay-art: url('./art/bay-night.png'); }

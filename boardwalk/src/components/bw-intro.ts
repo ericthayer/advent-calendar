@@ -55,7 +55,7 @@ export class BwIntro extends HTMLElement {
       'div',
       { class: 'bw-intro__scene', 'aria-hidden': 'true' },
       h('div', { class: 'bw-intro__panorama' },
-        h('img', { src: './art/intro-panorama.webp', alt: '', width: 896, height: 448, draggable: false }),
+        h('img', { src: './art/intro-panorama.webp', alt: '', width: 1440, height: 480, draggable: false }),
       ),
       h('span', { class: 'bw-intro__deck' }),
       h('span', { class: 'bw-intro__client' }, h('span', { class: 'bw-intro__ask' }, '?'), pixelSvg(CLIENT, { scale: 2, palette: PARK_PALETTE })),

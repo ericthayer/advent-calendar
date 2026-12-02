@@ -120,11 +120,11 @@ bw-hud {
   }
 }
 
-.bw-hud__quiz[aria-checked='false'] {
+.bw-quiz[aria-checked='false'] {
   box-shadow: inset 2px 2px 0 rgb(0 0 0 / 0.35);
 }
 
-.bw-hud__quiz-state {
+.bw-quiz__state {
   display: inline-block;
   min-width: 3ch;
   text-align: start;

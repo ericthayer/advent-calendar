@@ -3,7 +3,7 @@ import { config } from '../config.js';
 import { DAYS } from '../data/days.js';
 import { emit, h, pad2 } from '../lib/dom.js';
 import { reducedMotion } from '../lib/motion.js';
-import { quizPref } from '../lib/quiz-pref.js';
+import { quizSwitch } from '../lib/quiz-switch.js';
 import { store } from '../lib/store.js';
 import { formatCountdown, nextDoor } from '../lib/time.js';
 
@@ -37,21 +37,7 @@ export class BwHud extends HTMLElement {
     this.#install = h('button', { type: 'button', class: 'nes-btn nes-btn--small', hidden: true }, 'Install');
     this.#reward = h('button', { type: 'button', class: 'nes-btn nes-btn--small nes-btn--primary bw-hud__reward', hidden: true }, '★ Claim prize');
     this.#toast = h('p', { class: 'bw-hud__toast nes-box', 'aria-hidden': 'true' });
-    // Quiz switch: the ON/OFF word and the pressed look carry the state, not colour alone.
-    const quizState = h('span', { class: 'bw-hud__quiz-state', 'aria-hidden': 'true' });
-    const quiz = h(
-      'button',
-      { type: 'button', class: 'nes-btn nes-btn--small bw-hud__quiz', role: 'switch', title: 'Off: locked booths open early without a question' },
-      'Quiz ',
-      quizState,
-    );
-    const paintQuiz = (on: boolean): void => {
-      quiz.setAttribute('aria-checked', String(on));
-      quizState.textContent = on ? 'ON' : 'OFF';
-    };
-    paintQuiz(quizPref.on);
-    quiz.addEventListener('click', () => quizPref.set(!quizPref.on));
-    quizPref.subscribe(paintQuiz);
+    const quiz = quizSwitch('bw-hud__quiz');
     this.#live = h('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
 
     this.append(

@@ -243,12 +243,13 @@
 
   // ---------- quiz on/off (per browser). Off: locked doors open early without a question ----------
   let quizOn = B.store.get("quiz", true) !== false;
-  const quizToggle = $("#quiz-toggle");
+  // One switch above the doors, one in the viewer, both showing the same choice.
+  const quizToggles = [$("#quiz-toggle"), $("#theater-quiz")];
   function applyQuiz() {
     document.documentElement.dataset.quiz = quizOn ? "on" : "off";
-    quizToggle.setAttribute("aria-checked", String(quizOn));
+    quizToggles.forEach((t) => t.setAttribute("aria-checked", String(quizOn)));
   }
-  quizToggle.addEventListener("click", () => { quizOn = !quizOn; B.store.set("quiz", quizOn); applyQuiz(); paintDoors(); });
+  quizToggles.forEach((t) => t.addEventListener("click", () => { quizOn = !quizOn; B.store.set("quiz", quizOn); applyQuiz(); paintDoors(); }));
   applyQuiz();
 
   // ---------- trivia dialog (quiz.js) ----------

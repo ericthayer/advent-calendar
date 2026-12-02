@@ -101,12 +101,28 @@ export class BabelTower extends HTMLElement {
     return this.#opening.get(day) ?? Promise.resolve();
   }
 
-  /** Puts the highest open storey in view, or the foot of the tower if none is. */
+  /**
+   * Starts the visit at the foot of the tower, where the title and the
+   * instructions are; the climb goes up from there. Late images and fonts can
+   * grow the page, so it settles at the foot again once everything has loaded,
+   * unless the visitor has already moved.
+   */
   scrollToClimb(): void {
-    const open = [...this.#statuses].filter(([, status]) => status !== 'sealed').map(([day]) => day);
-    const target = open.length ? this.doorFor(Math.max(...open)) : null;
-    if (target) target.scrollIntoView({ block: 'center' });
-    else window.scrollTo(0, document.documentElement.scrollHeight);
+    const foot = () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+    foot();
+    if (document.readyState === 'complete') return;
+    let moved = false;
+    const stop = () => (moved = true);
+    const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+    events.forEach((type) => window.addEventListener(type, stop, { once: true, passive: true }));
+    window.addEventListener(
+      'load',
+      () => {
+        events.forEach((type) => window.removeEventListener(type, stop));
+        if (!moved && !location.hash) foot();
+      },
+      { once: true },
+    );
   }
 
   #schedule(): void {

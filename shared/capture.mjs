@@ -83,13 +83,14 @@ if (changed) {
 
 /**
  * Frame 1 is the top of the live page. The rest are tried in order until there
- * are three that look clearly different:
- *   1. scrolling down a screen at a time
- *   2. the project's other live pieces (extraLinks)
- *   3. the same page in dark mode
- *   4. the site's nav links, then nav buttons and tabs
- *   5. a menu, panel or dialog the page opens
- *   6. any other same-site link
+ * are three that look clearly different, preferring other pages and views over
+ * more of the home page:
+ *   1. the project's other live pieces (extraLinks)
+ *   2. the site's nav links, then nav buttons and tabs
+ *   3. a menu, panel or dialog the page opens
+ *   4. any other same-site link
+ *   5. scrolling down the home page a screen at a time
+ *   6. the home page in dark mode
  */
 async function captureFrames(page, d) {
   const frames = [];
@@ -105,18 +106,6 @@ async function captureFrames(page, d) {
   await open(page, start.href);
   await add('top', (host) => `the ${host} home page`);
 
-  for (let screen = 1; !full() && screen < FRAMES; screen++) {
-    const moved = await page.evaluate((y) => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      if (max < 300 || scrollY >= max) return false;
-      scrollTo(0, Math.min(y, max));
-      return scrollY > 0;
-    }, VIEWPORT.height * screen);
-    if (!moved) break;
-    await page.waitForTimeout(900);
-    await add(`scroll ${screen}`, (host) => `the ${host} home page, scrolled ${screen === 1 ? 'one screen' : `${screen} screens`} down`);
-  }
-
   const visit = async (href, label, what) => {
     try {
       await open(page, href);
@@ -126,12 +115,6 @@ async function captureFrames(page, d) {
   for (const extra of d.extraLinks ?? []) {
     if (full()) break;
     await visit(extra.href, new URL(extra.href).pathname, () => extra.label.replace(/^(visit|see|open) (the )?/i, 'the '));
-  }
-
-  if (!full()) {
-    await page.emulateMedia({ colorScheme: 'dark' });
-    await visit(start.href, 'dark mode', (host) => `the ${host} home page in dark mode`);
-    await page.emulateMedia({ colorScheme: 'light' });
   }
 
   const links = async (selector) => {
@@ -179,6 +162,26 @@ async function captureFrames(page, d) {
       if (full()) break;
       await visit(href, new URL(href).pathname, (host) => `the ${text} page on ${host}`);
     }
+  }
+  // Last resorts, since they repeat the home page: further down it, then dark mode.
+  if (!full()) {
+    await open(page, start.href);
+    for (let screen = 1; !full() && screen < FRAMES; screen++) {
+      const moved = await page.evaluate((y) => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        if (max < 300 || scrollY >= max) return false;
+        scrollTo(0, Math.min(y, max));
+        return scrollY > 0;
+      }, VIEWPORT.height * screen);
+      if (!moved) break;
+      await page.waitForTimeout(900);
+      await add(`scroll ${screen}`, (host) => `the ${host} home page, scrolled ${screen === 1 ? 'one screen' : `${screen} screens`} down`);
+    }
+  }
+  if (!full()) {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await visit(start.href, 'dark mode', (host) => `the ${host} home page in dark mode`);
+    await page.emulateMedia({ colorScheme: 'light' });
   }
   return frames;
 }

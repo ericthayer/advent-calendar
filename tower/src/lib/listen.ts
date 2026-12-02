@@ -12,9 +12,12 @@ if (player) {
 const PLAY = '<path d="M7 4.5v11l9-5.5z"/>';
 const PAUSE = '<path d="M7 4.5v11M13 4.5v11"/>';
 
-/** A Listen toggle for `src`. `className` carries the app's own button look. */
-export function listenHtml(src: string, className: string, escape: (value: string) => string): string {
-  return `<button type="button" class="${className}" data-listen="${escape(src)}" aria-pressed="false">Listen to summary<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">${PLAY}</svg></button>`;
+/**
+ * A Listen toggle for `src`. `className` carries the app's own button look;
+ * `label` (trusted HTML) replaces the words, for example with a short and a long form.
+ */
+export function listenHtml(src: string, className: string, escape: (value: string) => string, label = 'Listen to summary'): string {
+  return `<button type="button" class="${className}" data-listen="${escape(src)}" aria-pressed="false">${label}<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">${PLAY}</svg></button>`;
 }
 
 /** Plays or pauses the summary behind a Listen button. */

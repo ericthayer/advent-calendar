@@ -156,7 +156,13 @@
   <div class="stage">
     <div class="stage-top">
       <span class="pill" id="theater-pill"><span class="dot" style="background:var(--amber)"></span><span aria-live="polite"></span></span>
-      <button class="icon-btn" type="button" id="theater-close" aria-label="Close viewer"><svg width="20" height="20"><use href="#i-close"/></svg></button>
+      <div class="stage-tools">
+        <button class="quiz-toggle" type="button" role="switch" id="theater-quiz" aria-checked="true" aria-label="Laws of UX quiz" aria-describedby="theater-quiz-note">
+          <span class="quiz-toggle-track" aria-hidden="true"></span><span aria-hidden="true">Quiz</span>
+        </button>
+        <p class="sr-only" id="theater-quiz-note">When the quiz is off, locked doors open early without a question.</p>
+        <button class="icon-btn" type="button" id="theater-close" aria-label="Close viewer"><svg width="20" height="20"><use href="#i-close"/></svg></button>
+      </div>
     </div>
     <div class="viewport" id="viewport">
       <div class="track" id="track"></div>

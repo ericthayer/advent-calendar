@@ -1,4 +1,4 @@
-import { escapeHtml, store } from '../app';
+import { escapeHtml, quizPref, store } from '../app';
 import { config } from '../data/config';
 import { type Work, works } from '../data/works';
 import { now } from '../lib/clock';
@@ -52,6 +52,7 @@ export class WorkShowcase extends HTMLElement {
       if (target.closest('.show__close')) return dismiss();
       const listen = target.closest<HTMLElement>('[data-listen]');
       if (listen) return toggleListen(listen);
+      if (target.closest('[data-quiz-toggle]')) return quizPref.set(!quizPref.on);
       const nav = target.closest<HTMLElement>('.show__nav');
       if (nav) return this.#step(Number(nav.dataset.step));
       const answer = target.closest<HTMLElement>('.slide__answer');
@@ -77,6 +78,9 @@ export class WorkShowcase extends HTMLElement {
     window.addEventListener('resize', () => this.current !== null && this.#position(this.current, false));
 
     store.subscribe(() => this.isOpen && this.#sync());
+    quizPref.subscribe((on) =>
+      this.#track.querySelectorAll('[data-quiz-toggle]').forEach((toggle) => toggle.setAttribute('aria-checked', String(on))),
+    );
   }
 
   get isOpen(): boolean {
@@ -227,20 +231,46 @@ export class WorkShowcase extends HTMLElement {
     for (const slide of this.#track.querySelectorAll<HTMLElement>('.slide')) {
       const work = works[Number(slide.dataset.day) - 1]!;
       const answered = store.answerFor(work.questionId) !== undefined;
+      // Two rows: where to go (links, listen), then the quiz (answer, switch).
       slide.querySelector('.slide__actions')!.innerHTML = `
-        ${work.links.map(visitLinkHtml).join('')}
-        ${work.audio ? listenHtml(work.audio, 'button slide__visit', escapeHtml) : ''}
-        ${
-          answered
-            ? `<p class="slide__answered"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>Question answered</p>`
-            : `<button type="button" class="button slide__answer quiz-only" data-day="${work.day}">Answer day ${work.day}’s question</button>`
-        }`;
+        <div class="slide__links">
+          ${work.links.map(visitLinkHtml).join('')}
+          ${work.audio ? listenHtml(work.audio, 'button slide__visit', escapeHtml, labelHtml('Listen to summary', 'Listen')) : ''}
+        </div>
+        <div class="slide__quiz-row">
+          ${
+            answered
+              ? `<p class="slide__answered"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>${labelHtml('Question answered', 'Answered')}</p>`
+              : `<button type="button" class="button slide__answer quiz-only" data-day="${work.day}">${labelHtml(`Answer day ${work.day}’s question`, 'Answer')}</button>`
+          }
+          ${quizSwitchHtml(work.day)}
+        </div>`;
     }
   }
 }
 
+/** The same quiz switch as on the tower, so it can be found without leaving the work. */
+function quizSwitchHtml(day: number): string {
+  return `<button type="button" class="switch slide__quiz" role="switch" aria-checked="${quizPref.on}" aria-describedby="slide-${day}-quiz-note" data-quiz-toggle><span class="switch__track" aria-hidden="true"></span>${labelHtml('Laws of UX quiz', 'Quiz')}</button><span class="visually-hidden" id="slide-${day}-quiz-note">Off: sealed doors open early without a question.</span>`;
+}
+
+/**
+ * Words that shrink with the room: the long form is the accessible name and shows
+ * when the actions have space; narrow actions show the short form (showcase.css).
+ */
+function labelHtml(full: string, short: string): string {
+  return `<span class="lbl-full">${escapeHtml(full)}</span><span class="lbl-short" aria-hidden="true">${escapeHtml(short)}</span>`;
+}
+
+/** One-word link labels for narrow actions ("Visit Univia" → "Visit"). */
+function shortLinkLabel(text: string): string {
+  if (/^visit\b/i.test(text)) return 'Visit';
+  if (/github/i.test(text)) return 'GitHub';
+  return text;
+}
+
 function visitLinkHtml(link: Work['links'][number], index: number): string {
-  return `<a class="button${index === 0 ? ' button--primary' : ''} slide__visit" href="${escapeHtml(link.href)}" target="_blank" rel="noopener">${escapeHtml(link.text)}<span class="visually-hidden"> (opens in a new tab)</span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></a>`;
+  return `<a class="button${index === 0 ? ' button--primary' : ''} slide__visit" href="${escapeHtml(link.href)}" target="_blank" rel="noopener">${labelHtml(link.text, shortLinkLabel(link.text))}<span class="visually-hidden"> (opens in a new tab)</span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></a>`;
 }
 
 function slideHtml(work: Work): string {

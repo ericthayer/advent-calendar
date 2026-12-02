@@ -74,6 +74,11 @@
   background: #1c1c1a;
 }
 
+/* A dragged picture would lift off instead of swiping to the next day. */
+.slide__hero img {
+  -webkit-user-drag: none;
+}
+
 .slide__hero > * {
   display: block;
   width: 100%;
@@ -144,11 +149,59 @@
 }
 
 .slide__actions {
+  container: actions / inline-size;
+  justify-self: stretch;
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.slide__links,
+.slide__quiz-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
-  margin-top: 0.4rem;
+}
+
+.lbl-short {
+  display: none;
+}
+
+/* Narrow actions: one row of short links, one row for the quiz. The long
+   words stay in the accessible name. */
+@container actions (max-width: 36rem) {
+  .lbl-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .lbl-short {
+    display: inline;
+  }
+
+  .slide__links,
+  .slide__quiz-row {
+    flex-wrap: nowrap;
+  }
+
+  .slide__links > * {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0.6rem;
+  }
+
+  .slide__answer {
+    flex: 1 1 auto;
+  }
+
+  .slide__quiz {
+    flex: none;
+  }
 }
 
 .show .button {
@@ -171,6 +224,7 @@
 }
 
 .slide__visit svg {
+  flex: none;
   width: 1em;
   height: 1em;
   fill: none;
@@ -178,6 +232,30 @@
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* The tower's quiz switch, drawn light on the dark room. */
+.show .switch {
+  border-color: #8d8d86;
+  background: none;
+  color: var(--paper-lit);
+}
+
+.show .switch__track {
+  border-color: var(--paper-lit);
+  background: var(--paper-lit);
+}
+
+.show .switch__track::after {
+  background: #000;
+}
+
+.show .switch[aria-checked='false'] .switch__track {
+  background: none;
+}
+
+.show .switch[aria-checked='false'] .switch__track::after {
+  background: var(--paper-lit);
 }
 
 .slide__answered {
@@ -263,10 +341,20 @@
     padding-top: max(1rem, env(safe-area-inset-top));
   }
 
+  /* The track scrolls sideways only and each slide scrolls down on its own.
+     A track that scrolled both ways let iOS Safari pan it freely in any
+     direction instead of snapping from day to day. */
   .slide {
     align-content: start;
-    max-height: none;
+    grid-auto-rows: max-content;
+    max-height: 100%;
     overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+  }
+
+  .slide::-webkit-scrollbar {
+    display: none;
   }
 
   .slide__info {
@@ -274,10 +362,6 @@
     margin: 0;
     padding: 1rem 0.25rem;
     background: none;
-  }
-
-  .show__track {
-    overflow-y: auto;
   }
 }
 

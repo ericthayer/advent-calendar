@@ -116,6 +116,42 @@
   display: inline;
 }
 
+.bw-showcase__short {
+  display: none;
+}
+
+/* The quiz switch is a setting, not an action: flat dark plate with a lit
+   ON/OFF lamp, so it reads apart from the raised white NES buttons beside it. */
+.bw-showcase__quiz {
+  color: var(--c-white);
+  background: var(--c-black);
+  border: 2px solid var(--c-silver);
+  box-shadow: none;
+
+  &:hover {
+    border-color: var(--c-white);
+    box-shadow: none;
+  }
+  &:active {
+    box-shadow: none;
+  }
+  .bw-quiz__state {
+    min-width: 4ch;
+    padding: 0.2em 0.35em;
+    text-align: center;
+    color: var(--c-black);
+    background: var(--c-yellow);
+  }
+  &[aria-checked='false'] {
+    color: var(--c-silver);
+    box-shadow: none;
+  }
+  &[aria-checked='false'] .bw-quiz__state {
+    color: var(--c-white);
+    background: var(--c-gray);
+  }
+}
+
 .bw-showcase__answered {
   align-self: center;
   padding: 0.5rem;
@@ -355,8 +391,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
     grid-template-areas:
-      'eyebrow bonus   close'
-      'title   title   title'
+      'eyebrow eyebrow close'
+      'title   quiz    bonus'
       'tagline tagline tagline'
       'tags    tags    tags'
       'role    role    role';
@@ -392,14 +428,34 @@
   }
   .bw-showcase__close {
     grid-area: close;
+    justify-self: end;
     padding: 0;
   }
   .bw-showcase__close-label,
   .bw-showcase__long {
     display: none;
   }
-  .bw-showcase__actions > :not(.bw-showcase__close) {
+  /* On phones the bonus button says what it does ("Bonus"), so it no longer
+     reads like a counter. Once answered it becomes plain yellow status text. */
+  .bw-showcase__short {
+    display: inline;
+  }
+  .bw-showcase__bonus .bw-showcase__count {
+    display: none;
+  }
+  .bw-showcase__answered {
+    display: inline-flex;
+    align-items: center;
+  }
+  .bw-showcase__actions > :not(.bw-showcase__close, .bw-showcase__quiz) {
     grid-area: bonus;
+    min-height: 44px;
+    padding: 0 0.7em;
+    font-size: 0.875rem;
+  }
+  .bw-showcase__quiz {
+    grid-area: quiz;
+    justify-self: end;
     min-height: 44px;
     padding: 0 0.7em;
     font-size: 0.875rem;
@@ -447,7 +503,7 @@
     aspect-ratio: 4 / 3;
   }
   .bw-slide__img {
-    object-position: center top;
+    object-position: left top;
   }
   .bw-slide__count {
     top: 0.5rem;

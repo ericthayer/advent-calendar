@@ -55,20 +55,20 @@
       "media": {
         "hero": {
           "src": "shots/day-01.webp",
-          "alt": "Univia: the univia.help home page"
+          "alt": "Univia: the audit performance dashboard"
         },
         "gallery": [
           {
             "src": "shots/day-01.webp",
-            "alt": "Univia: the univia.help home page"
+            "alt": "Univia: the audit performance dashboard"
           },
           {
             "src": "shots/day-01-2.webp",
-            "alt": "Univia: the Run accessibility audit view on univia.help"
+            "alt": "Univia: the Analyze Demand Letters upload page"
           },
           {
             "src": "shots/day-01-3.webp",
-            "alt": "Univia: the Analyze demand letters view on univia.help"
+            "alt": "Univia: Lighthouse accessibility audit results for a site"
           }
         ]
       },

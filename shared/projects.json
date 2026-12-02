@@ -1619,20 +1619,20 @@
       "media": {
         "hero": {
           "src": "shots/day-23.webp",
-          "alt": "Frame Keeper: the frame-keeper.netlify.app home page"
+          "alt": "Frame Keeper: the Lanes view with the Start button"
         },
         "gallery": [
           {
             "src": "shots/day-23.webp",
-            "alt": "Frame Keeper: the frame-keeper.netlify.app home page"
+            "alt": "Frame Keeper: the Lanes view with the Start button"
           },
           {
             "src": "shots/day-23-2.webp",
-            "alt": "Frame Keeper: the Leaders view on frame-keeper.netlify.app"
+            "alt": "Frame Keeper: the leaderboard with pin count, wins and averages"
           },
           {
             "src": "shots/day-23-3.webp",
-            "alt": "Frame Keeper: scoring a game on the pin pad"
+            "alt": "Frame Keeper: a STRIKE! card over the scoreboard and pin pad"
           }
         ]
       },

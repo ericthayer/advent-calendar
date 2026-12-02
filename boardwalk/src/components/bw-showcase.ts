@@ -115,7 +115,8 @@ export class BwShowcase extends HTMLElement {
           },
           '★ ',
           h('span', { class: 'bw-showcase__long' }, 'Bonus question · '),
-          count,
+          h('span', { class: 'bw-showcase__short', 'aria-hidden': 'true' }, 'Bonus'),
+          h('span', { class: 'bw-showcase__count' }, count),
         );
     this.#bonus = el;
     return el;

@@ -92,8 +92,8 @@ export function createCertificatePanel(options: CertificatePanelOptions): HTMLEl
     'p',
     'cert__note',
     mail
-      ? `Download the image, then email it to ${CERTIFICATE.ownerFirst}. The ID is your proof. ${CERTIFICATE.terms}`
-      : `Download the image and send it to ${CERTIFICATE.owner}. The ID is your proof. ${CERTIFICATE.terms}`,
+      ? `Download the image, then email it to ${CERTIFICATE.ownerFirst}. The ID is your proof. ${CERTIFICATE.policy}`
+      : `Download the image and send it to ${CERTIFICATE.owner}. The ID is your proof. ${CERTIFICATE.policy}`,
   );
 
   root.append(figure, idLine, actions, note, status);

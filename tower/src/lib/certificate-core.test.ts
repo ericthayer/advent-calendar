@@ -37,8 +37,16 @@ describe('quiz certificate', () => {
 
   it('writes the email only when an address is set', () => {
     const href = emailHref(sample);
-    if (CERTIFICATE.email) expect(href).toContain(encodeURIComponent(sample.id));
+    if (CERTIFICATE.email) {
+      expect(href).toContain(encodeURIComponent(sample.id));
+      expect(href).toContain(encodeURIComponent(sample.site));
+    }
     else expect(href).toBeNull();
+  });
+
+  it('spells out the one-per-person policy', () => {
+    expect(CERTIFICATE.terms).toContain('per person');
+    expect(CERTIFICATE.policy).toContain('per email address');
   });
 
   it('previews with ?certificate', () => {

@@ -17,7 +17,10 @@ export const CERTIFICATE = {
   questions: 24,
   /** Last day a certificate is honored, in the calendar's own time zone. */
   honorThrough: '2026-12-31',
-  terms: 'One redemption per certificate ID, honored December 1–31, 2026.',
+  /** Printed on the certificate image and in its text. */
+  terms: 'One free year per person, honored December 1–31, 2026.',
+  /** Shown on the claim step. Each calendar is its own site, so one person can earn three IDs. */
+  policy: "One free year per person and per email address. Extra certificates, from any calendar, don't add more. Honored December 1–31, 2026.",
   storageKey: 'advent-2026:certificate',
   /** The ID shown in ?certificate previews. Never honored. */
   previewId: '00000000-0000-4000-8000-000000000000',
@@ -116,7 +119,8 @@ export function certificateText(data: CertificateData): string {
 /** mailto: link to Eric, or null while no address is configured. */
 export function emailHref(data: CertificateData): string | null {
   if (!CERTIFICATE.email) return null;
-  const subject = `Advent 2026 certificate ${data.id}`;
+  // Site and full ID in the subject, so claims are easy to search and duplicates stand out in the inbox.
+  const subject = `Advent 2026 certificate · ${data.site} · ${data.id}`;
   const body = `Hi ${CERTIFICATE.ownerFirst},\n\nI finished the quiz on ${data.site} (${data.siteUrl}).\n\n${certificateText(data)}\n\n(The certificate image is attached.)\n`;
   return `mailto:${CERTIFICATE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

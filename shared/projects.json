@@ -467,8 +467,22 @@
       "media": {
         "hero": {
           "src": "shots/day-07.webp",
-          "alt": "DevLog: the sign-in page on thayer-devlog.netlify.app"
-        }
+          "alt": "DevLog: the case study timeline with tag filters"
+        },
+        "gallery": [
+          {
+            "src": "shots/day-07.webp",
+            "alt": "DevLog: the case study timeline with tag filters"
+          },
+          {
+            "src": "shots/day-07-2.webp",
+            "alt": "DevLog: a case study page for the CoBank Design System homepage"
+          },
+          {
+            "src": "shots/day-07-3.webp",
+            "alt": "DevLog: a case study's write-up beside its evidence screenshots"
+          }
+        ]
       },
       "accent": "#6844FC",
       "glyph": "DL",

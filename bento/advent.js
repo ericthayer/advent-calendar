@@ -467,6 +467,13 @@
   // ---------- midnight: open the new door ----------
   let unlockedCount = Array.from({ length: C.days }, (_, i) => i + 1).filter(isUnlocked).length;
   function latestUnlocked() { for (let d = C.days; d >= 1; d--) if (isUnlocked(d)) return d; return 0; }
+  // Days before today are already open, as in Tower and Boardwalk; only today's door waits to swing open.
+  function openPastDays() {
+    const today = latestUnlocked();
+    let added = false;
+    for (let d = 1; d < today; d++) if (!opened.has(d)) { opened.add(d); added = true; }
+    if (added) save();
+  }
   async function autoOpen(d, message) {
     if (!d || opened.has(d) || th.open || qd.open) return;
     doorEl(d).scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" });
@@ -478,11 +485,12 @@
   function tick() {
     paintClock(); paintDial();
     const n = Array.from({ length: C.days }, (_, i) => i + 1).filter(isUnlocked).length;
-    if (n !== unlockedCount) { unlockedCount = n; paintDoors(); autoOpen(latestUnlocked(), `It's midnight. ${longDay(latestUnlocked())} is open.`); }
+    if (n !== unlockedCount) { unlockedCount = n; openPastDays(); paintDoors(); autoOpen(latestUnlocked(), `It's midnight. ${longDay(latestUnlocked())} is open.`); }
     else $$(".door.is-locked", wall).forEach((el) => paintDoor(+el.dataset.day));
   }
 
   // ---------- boot ----------
+  openPastDays();
   paintClock(); paintDial(); paintDoors(); paintProgress();
   eggs.init({
     store: B.store,

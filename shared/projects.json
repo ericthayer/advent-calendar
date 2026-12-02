@@ -55,20 +55,20 @@
       "media": {
         "hero": {
           "src": "shots/day-01.webp",
-          "alt": "Univia: the univia.help home page"
+          "alt": "Univia: the audit performance dashboard"
         },
         "gallery": [
           {
             "src": "shots/day-01.webp",
-            "alt": "Univia: the univia.help home page"
+            "alt": "Univia: the audit performance dashboard"
           },
           {
             "src": "shots/day-01-2.webp",
-            "alt": "Univia: the Run accessibility audit view on univia.help"
+            "alt": "Univia: the Analyze Demand Letters upload page"
           },
           {
             "src": "shots/day-01-3.webp",
-            "alt": "Univia: the Analyze demand letters view on univia.help"
+            "alt": "Univia: Lighthouse accessibility audit results for a site"
           }
         ]
       },
@@ -196,20 +196,20 @@
       "media": {
         "hero": {
           "src": "shots/day-03.webp",
-          "alt": "Solving UX: the solving-ux.netlify.app home page"
+          "alt": "Solving UX: the pattern library home page with categories and pattern cards"
         },
         "gallery": [
           {
             "src": "shots/day-03.webp",
-            "alt": "Solving UX: the solving-ux.netlify.app home page"
+            "alt": "Solving UX: the pattern library home page with categories and pattern cards"
           },
           {
             "src": "shots/day-03-2.webp",
-            "alt": "Solving UX: the Pagination, load more and infinite scroll page on solving-ux.netlify.app"
+            "alt": "Solving UX: the Audit worksheet for logging findings by severity"
           },
           {
             "src": "shots/day-03-3.webp",
-            "alt": "Solving UX: the Command palette pattern"
+            "alt": "Solving UX: the annotated code walkthrough for the approval workflow pattern"
           }
         ]
       },
@@ -467,8 +467,22 @@
       "media": {
         "hero": {
           "src": "shots/day-07.webp",
-          "alt": "DevLog: the sign-in page on thayer-devlog.netlify.app"
-        }
+          "alt": "DevLog: the case study timeline with tag filters"
+        },
+        "gallery": [
+          {
+            "src": "shots/day-07.webp",
+            "alt": "DevLog: the case study timeline with tag filters"
+          },
+          {
+            "src": "shots/day-07-2.webp",
+            "alt": "DevLog: a case study page for the CoBank Design System homepage"
+          },
+          {
+            "src": "shots/day-07-3.webp",
+            "alt": "DevLog: a case study's write-up beside its evidence screenshots"
+          }
+        ]
       },
       "accent": "#6844FC",
       "glyph": "DL",
@@ -535,11 +549,11 @@
           },
           {
             "src": "shots/day-08-2.webp",
-            "alt": "Motion UI: the Grid ↔ list experiment in the playground"
+            "alt": "Motion UI: the Mechanics section, one update in three moments"
           },
           {
             "src": "shots/day-08-3.webp",
-            "alt": "Motion UI: the Gallery swap experiment in the playground"
+            "alt": "Motion UI: the Workbench with the Gallery swap experiment and its code"
           }
         ]
       },
@@ -1115,11 +1129,11 @@
           },
           {
             "src": "shots/day-16-2.webp",
-            "alt": "CoBank Design System: the State of Agrikit"
+            "alt": "CoBank Design System: the Agrikit toolkit card and the “Real people. Shared purpose.” section"
           },
           {
             "src": "shots/day-16-3.webp",
-            "alt": "CoBank Design System: the Foundations page on cobank.design"
+            "alt": "CoBank Design System: the “Great work. Shared direction.” section with Design, Develop and Content tabs"
           }
         ]
       },
@@ -1187,11 +1201,11 @@
           },
           {
             "src": "shots/day-17-2.webp",
-            "alt": "Design Timeline: the Experience page on work.ethayer.design"
+            "alt": "Design Timeline: project cards for Agentic Engineering Loop, Spec & Drift Detection and Brand & UI Systems with their impact stats"
           },
           {
             "src": "shots/day-17-3.webp",
-            "alt": "Design Timeline: the Résumé page on work.ethayer.design"
+            "alt": "Design Timeline: the CoBank A11y Standards project dialog with role, metrics and case study"
           }
         ]
       },
@@ -1462,11 +1476,11 @@
           },
           {
             "src": "shots/day-21-2.webp",
-            "alt": "Integrity Infrastructure: the Services page on integrity-infrastructure.netlify.app"
+            "alt": "Integrity Infrastructure: the Where we work footprint map with offices in Oregon and Colorado"
           },
           {
             "src": "shots/day-21-3.webp",
-            "alt": "Integrity Infrastructure: the About page on integrity-infrastructure.netlify.app"
+            "alt": "Integrity Infrastructure: the Where we build scope timeline from long-haul backbone to the home"
           }
         ]
       },
@@ -1605,20 +1619,20 @@
       "media": {
         "hero": {
           "src": "shots/day-23.webp",
-          "alt": "Frame Keeper: the frame-keeper.netlify.app home page"
+          "alt": "Frame Keeper: the Lanes view with the Start button"
         },
         "gallery": [
           {
             "src": "shots/day-23.webp",
-            "alt": "Frame Keeper: the frame-keeper.netlify.app home page"
+            "alt": "Frame Keeper: the Lanes view with the Start button"
           },
           {
             "src": "shots/day-23-2.webp",
-            "alt": "Frame Keeper: the Leaders view on frame-keeper.netlify.app"
+            "alt": "Frame Keeper: the leaderboard with pin count, wins and averages"
           },
           {
             "src": "shots/day-23-3.webp",
-            "alt": "Frame Keeper: scoring a game on the pin pad"
+            "alt": "Frame Keeper: a STRIKE! card over the scoreboard and pin pad"
           }
         ]
       },
@@ -1687,7 +1701,7 @@
           },
           {
             "src": "shots/day-24-3.webp",
-            "alt": "ethayer.design: the portfolio of delivered work"
+            "alt": "ethayer.design: the Curiteva project open in a lightbox over the portfolio"
           }
         ]
       },

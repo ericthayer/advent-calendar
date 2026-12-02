@@ -454,7 +454,7 @@
     aspect-ratio: 4 / 3;
   }
   .bw-slide__img {
-    object-position: center top;
+    object-position: left top;
   }
   .bw-slide__count {
     top: 0.5rem;

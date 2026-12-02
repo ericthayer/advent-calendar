@@ -275,7 +275,7 @@ dialog::backdrop { background: rgb(14 14 12 / .55); backdrop-filter: blur(6px); 
 @container slide (max-width: 560px) {
   .slide { gap: 14px; }
   .slide .frame { flex: 0 6 auto; aspect-ratio: 4 / 3; min-height: min(30dvh, 56cqi); max-height: 46dvh; }
-  .slide .frame img { object-position: center top; }
+  .slide .frame img { object-position: left top; }
   .slide .copy { flex: 0 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; }
   /* Title row carries the More toggle; only this block scrolls, so links and quiz stay in view. */
   .slide .copy > :first-child { min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: end; }

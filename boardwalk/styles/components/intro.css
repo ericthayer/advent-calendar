@@ -53,7 +53,7 @@
 
   & img {
     width: 100%;
-    height: min(100%, 50vw);
+    height: min(100%, calc(100vw / 3));
     min-height: 0;
     object-fit: cover;
     object-position: center 45%;

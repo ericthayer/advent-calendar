@@ -196,20 +196,20 @@
       "media": {
         "hero": {
           "src": "shots/day-03.webp",
-          "alt": "Solving UX: the solving-ux.netlify.app home page"
+          "alt": "Solving UX: the pattern library home page with categories and pattern cards"
         },
         "gallery": [
           {
             "src": "shots/day-03.webp",
-            "alt": "Solving UX: the solving-ux.netlify.app home page"
+            "alt": "Solving UX: the pattern library home page with categories and pattern cards"
           },
           {
             "src": "shots/day-03-2.webp",
-            "alt": "Solving UX: the Pagination, load more and infinite scroll page on solving-ux.netlify.app"
+            "alt": "Solving UX: the Audit worksheet for logging findings by severity"
           },
           {
             "src": "shots/day-03-3.webp",
-            "alt": "Solving UX: the Command palette pattern"
+            "alt": "Solving UX: the annotated code walkthrough for the approval workflow pattern"
           }
         ]
       },

@@ -8,9 +8,7 @@ export const config = {
   author: 'Eric Thayer',
   prizeName: 'a free year of Univia',
   prizeUrl: 'https://univia.help',
-  /**
-   * Where prize claims are emailed. Leave empty to send people to prizeUrl
-   * instead.
-   */
-  claimEmail: '',
+  /** Printed on the quiz certificate. The address it goes to lives in shared/certificate/core.ts. */
+  siteName: 'The Tower',
+  siteUrl: 'https://advent-design.netlify.app',
 } as const;

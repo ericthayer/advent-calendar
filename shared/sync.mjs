@@ -7,12 +7,15 @@
 //   node ../shared/sync.mjs projects.generated.global.js      classic script: window.SHARED_PROJECTS
 //   ... --shots=public/shots                                   also copy shared/shots/ (from capture.mjs) there
 //   ... --audio=public/audio                                   also copy shared/audio/ (recorded summaries) there
+//   ... --certificate=src/lib/certificate                      also copy shared/certificate/ (quiz certificate) there:
+//                                                              .ts as-is for a .ts target, type-stripped .js otherwise
 //
 // An audio summary needs no JSON edit: drop shared/audio/day-07.mp3 (or .m4a, .ogg, .webm)
 // and day 7 gets a Listen button. Setting `audio.src` in projects.json by hand also works.
 //
 // .ts targets are typed with the interfaces below, so a bad field fails the app's type check.
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,6 +23,7 @@ const target = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
 const flag = (name) => process.argv.slice(2).find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
 const shotsTo = flag('shots');
 const audioTo = flag('audio');
+const certificateTo = flag('certificate');
 if (!target) {
   console.error('usage: node shared/sync.mjs <output.ts|output.js|output.global.js>');
   process.exit(1);
@@ -128,4 +132,20 @@ for (const [folder, to] of [['shots', shotsTo], ['audio', audioTo]]) {
     cpSync(from, dest, { recursive: true, filter: (file) => !file.endsWith('README.md') });
     console.log(`copied shared/${folder} → ${to}`);
   }
+}
+
+// The quiz certificate is code, not data: one source in shared/certificate/, copied per app.
+if (certificateTo) {
+  const from = resolve(dirname(source), 'certificate');
+  const dest = resolve(process.cwd(), certificateTo);
+  const asTs = target.endsWith('.ts');
+  rmSync(dest, { recursive: true, force: true });
+  mkdirSync(dest, { recursive: true });
+  const note = '// GENERATED from shared/certificate/ by shared/sync.mjs. Edit that folder, not this one.\n';
+  for (const file of readdirSync(from).filter((name) => name.endsWith('.ts'))) {
+    const code = readFileSync(join(from, file), 'utf8');
+    const out = asTs ? code : stripTypeScriptTypes(code);
+    writeFileSync(join(dest, asTs ? file : file.replace(/\.ts$/, '.js')), note + out);
+  }
+  console.log(`copied shared/certificate → ${certificateTo}${asTs ? '' : ' (types stripped)'}`);
 }

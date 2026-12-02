@@ -5,7 +5,7 @@
   "description": "Making Advent 2026: the Atlas bento advent calendar.",
   "type": "module",
   "scripts": {
-    "sync": "node ../shared/sync.mjs projects.generated.global.js --shots=shots --audio=audio",
+    "sync": "node ../shared/sync.mjs projects.generated.global.js --shots=shots --audio=audio --certificate=certificate",
     "build": "node scripts/build.mjs",
     "dev": "npm run sync && python3 -m http.server 5185 --bind 127.0.0.1"
   }

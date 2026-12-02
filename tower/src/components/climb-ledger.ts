@@ -2,6 +2,7 @@ import { isComplete, store } from '../app';
 import { config } from '../data/config';
 import { questions } from '../data/trivia';
 import { nextUnlock, now } from '../lib/clock';
+import { mountCertificate } from '../lib/certificate-mount';
 
 function countdown(ms: number): string {
   const minutes = Math.max(1, Math.round(ms / 60_000));
@@ -18,6 +19,8 @@ function countdown(ms: number): string {
 export class ClimbLedger extends HTMLElement {
   #dialog!: HTMLDialogElement;
   #confirming = false;
+  /** ?certificate previews the finished state with a sample certificate. */
+  #preview = new URLSearchParams(location.search).has('certificate');
 
   connectedCallback(): void {
     this.innerHTML = `
@@ -35,6 +38,7 @@ export class ClimbLedger extends HTMLElement {
       else if (action === 'reset') {
         this.#confirming = false;
         store.reset();
+        this.dispatchEvent(new CustomEvent('climb-reset', { bubbles: true }));
         this.#dialog.close();
         return;
       } else return;
@@ -45,6 +49,7 @@ export class ClimbLedger extends HTMLElement {
 
     store.subscribe(() => this.#render());
     this.#render();
+    if (this.#preview) requestAnimationFrame(() => this.open());
   }
 
   open(): void {
@@ -56,7 +61,8 @@ export class ClimbLedger extends HTMLElement {
     const answers = store.answers();
     const answered = store.answeredCount();
     const right = questions.filter((question) => answers[question.id] === question.correct).length;
-    const complete = isComplete();
+    const sample = this.#preview && !isComplete();
+    const complete = isComplete() || sample;
 
     const toggle = this.querySelector<HTMLElement>('.ledger__toggle')!;
     toggle.innerHTML = `<span class="ledger__count">${answered}</span> of ${config.days} answered`;
@@ -74,17 +80,12 @@ export class ClimbLedger extends HTMLElement {
     const next = nextUnlock(now());
     const nextLine = next ? `Day ${next.day} opens by itself in ${countdown(next.at - now())}.` : 'Every door is open.';
 
-    const claimHref = config.claimEmail
-      ? `mailto:${config.claimEmail}?subject=${encodeURIComponent('I climbed the tower')}&body=${encodeURIComponent(
-          `I answered all ${config.days} questions on the advent tower (${right} right). Please send me ${config.prizeName}.`,
-        )}`
-      : config.prizeUrl;
-
     const prize = complete
       ? `<div class="ledger__prize" data-earned>
           <h3>You reached the top</h3>
-          <p>All ${config.days} questions answered, ${right} of them right. You’ve earned ${config.prizeName}.</p>
-          <a class="button button--primary" href="${claimHref}" ${config.claimEmail ? '' : 'target="_blank" rel="noopener"'}>Claim ${config.prizeName}</a>
+          <p>All ${config.days} questions answered, ${sample ? 21 : right} of them right. You’ve earned ${config.prizeName}.
+          Here is your certificate of completion.</p>
+          <div class="ledger__cert"></div>
         </div>`
       : `<div class="ledger__prize">
           <h3>The prize at the top</h3>
@@ -110,6 +111,9 @@ export class ClimbLedger extends HTMLElement {
       ${prize}
       <div class="ledger__reset">${reset}</div>
       <p class="ledger__fine">Your progress is kept in this browser only. Nothing is sent anywhere.</p>`;
+
+    const slot = this.#dialog.querySelector<HTMLElement>('.ledger__cert');
+    if (slot) mountCertificate(slot, { correct: sample ? 21 : right, preview: sample });
   }
 }
 

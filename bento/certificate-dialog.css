@@ -1,0 +1,18 @@
+/* Atlas certificate dialog: reuses the quiz card, adds the .cert panel. */
+#certificate { max-width: min(680px, calc(100vw - 32px)); }
+.cert-card { max-height: calc(100dvh - 32px); overflow: auto; container-type: inline-size; }
+.cert { display: grid; gap: 12px; }
+.cert__figure { margin: 0; aspect-ratio: 8 / 5; border-radius: calc(var(--r-card) * .6); overflow: hidden; background: var(--card); }
+.cert__image { display: block; width: 100%; height: auto; }
+.cert__id { display: grid; gap: 4px; }
+.cert__id-label { font-family: var(--mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.cert__id-value { font-family: var(--mono); font-size: .9rem; overflow-wrap: anywhere; user-select: all; }
+.cert__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cert__actions .btn { cursor: pointer; }
+.cert__actions .btn:disabled { opacity: .5; cursor: progress; }
+.cert__actions .btn-line { background: var(--card); border-color: transparent; }
+.cert__actions .btn-ink { background: var(--ink); color: #fff; }
+.cert__actions .btn-ink:hover { background: #2a2925; }
+.cert__note, .cert__status { font-size: .85rem; color: var(--ink-2); }
+.cert__status:empty { display: none; }
+@container (max-width: 380px) { .cert__actions .btn { flex: 1 1 100%; justify-content: center; } }

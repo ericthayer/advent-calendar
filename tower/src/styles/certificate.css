@@ -1,0 +1,78 @@
+/* --- Quiz certificate (panel built by lib/certificate/panel.ts) ------------ */
+
+.ledger__cert {
+  justify-self: stretch;
+  container-type: inline-size;
+}
+
+.cert {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cert__figure {
+  margin: 0;
+  border: var(--line);
+  background: var(--paper-lit);
+  box-shadow: 4px 4px 0 var(--ink);
+  aspect-ratio: 8 / 5;
+}
+
+.cert__figure[aria-busy] {
+  background: var(--art-hatch-dense, var(--paper));
+}
+
+.cert__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cert__id {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.cert__id-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cert__id-value {
+  font: 500 0.95rem/1.3 ui-monospace, 'SF Mono', Menlo, monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.cert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cert__actions .button--primary {
+  background: var(--ink);
+  color: var(--paper-lit);
+}
+
+.cert__actions .button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.cert__note,
+.cert__status {
+  font-size: 0.9rem;
+}
+
+.cert__status:empty {
+  display: none;
+}
+
+@container (max-width: 22rem) {
+  .cert__actions .button {
+    flex: 1 1 100%;
+  }
+}

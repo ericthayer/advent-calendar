@@ -5,3 +5,4 @@ dist
 src/data/projects.generated.*
 public/shots/
 public/audio/
+src/lib/certificate/

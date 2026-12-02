@@ -1,7 +1,9 @@
 .bw-reward {
-  width: min(560px, calc(100vw - 32px));
-  padding: clamp(1.5rem, 4vw, 2.25rem);
-  overflow: visible;
+  width: min(600px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  overflow: auto;
+  container-type: inline-size;
   text-align: center;
 
   & p {
@@ -55,4 +57,71 @@
   width: 8px;
   height: 8px;
   background: var(--c);
+}
+
+/* --- Quiz certificate (panel built by lib/certificate/panel.ts) ------------ */
+
+.bw-reward .cert {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  text-align: start;
+}
+
+.bw-reward .cert__figure {
+  margin: 0;
+  aspect-ratio: 8 / 5;
+  background: var(--c-white);
+  box-shadow: var(--shadow-step);
+}
+
+.bw-reward .cert__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.bw-reward .cert__id {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.bw-reward .cert__id-label {
+  font: 400 0.625rem/1.5 var(--font-display);
+  color: var(--c-yellow);
+}
+
+.bw-reward .cert__id-value {
+  font: 700 1rem/1.3 var(--font-ui);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.bw-reward .cert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bw-reward .cert__actions .nes-btn:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.bw-reward .cert__note,
+.bw-reward .cert__status {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.bw-reward .cert__status:empty {
+  display: none;
+}
+
+@container (max-width: 24rem) {
+  .bw-reward .cert__actions .nes-btn {
+    flex: 1 1 100%;
+  }
 }

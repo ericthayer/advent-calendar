@@ -53,6 +53,8 @@ export class WorkShowcase extends HTMLElement {
       const listen = target.closest<HTMLElement>('[data-listen]');
       if (listen) return toggleListen(listen);
       if (target.closest('[data-quiz-toggle]')) return quizPref.set(!quizPref.on);
+      const more = target.closest<HTMLButtonElement>('.slide__more');
+      if (more) return toggleMore(more);
       const nav = target.closest<HTMLElement>('.show__nav');
       if (nav) return this.#step(Number(nav.dataset.step));
       const answer = target.closest<HTMLElement>('.slide__answer');
@@ -75,7 +77,12 @@ export class WorkShowcase extends HTMLElement {
       cancelAnimationFrame(this.#frame);
       this.#frame = requestAnimationFrame(() => this.#trackCurrent());
     });
-    window.addEventListener('resize', () => this.current !== null && this.#position(this.current, false));
+    window.addEventListener('resize', () => {
+      if (this.current === null) return;
+      this.#position(this.current, false);
+      this.#measure();
+    });
+    void document.fonts?.ready.then(() => this.isOpen && this.#measure());
 
     store.subscribe(() => this.isOpen && this.#sync());
     quizPref.subscribe((on) =>
@@ -98,6 +105,7 @@ export class WorkShowcase extends HTMLElement {
         this.#dialog.showModal();
         this.#position(day, false);
         this.#setCurrent(day);
+        this.#measure();
         // Start reading at the title, not at the first button.
         this.#slide(day)?.querySelector<HTMLElement>('.slide__title')?.focus({ preventScroll: true });
       },
@@ -155,9 +163,24 @@ export class WorkShowcase extends HTMLElement {
       added = true;
     }
     this.#renderActions();
+    if (added) this.#measure();
     if (added && this.current !== null) {
       this.#position(this.current, false);
       this.#setCurrent(this.current);
+    }
+  }
+
+  /**
+   * Offers Read more where it would show something: a description cut at two
+   * lines, or tags (hidden until opened). Only short screens draw the button.
+   */
+  #measure(): void {
+    for (const slide of this.#track.querySelectorAll<HTMLElement>('.slide')) {
+      if (slide.hasAttribute('data-expanded')) continue;
+      const text = slide.querySelector<HTMLElement>('.slide__text')!;
+      const cut = text.scrollHeight - text.clientHeight > 1;
+      const tags = slide.querySelector('.slide__tags li') !== null;
+      slide.toggleAttribute('data-more', cut || tags);
     }
   }
 
@@ -249,6 +272,15 @@ export class WorkShowcase extends HTMLElement {
   }
 }
 
+/** Opens or closes the rest of a description (and its tags) on short screens. */
+function toggleMore(button: HTMLButtonElement): void {
+  const slide = button.closest<HTMLElement>('.slide')!;
+  const open = !slide.hasAttribute('data-expanded');
+  slide.toggleAttribute('data-expanded', open);
+  button.setAttribute('aria-expanded', String(open));
+  button.textContent = open ? 'Show less' : 'Read more';
+}
+
 /** The same quiz switch as on the tower, so it can be found without leaving the work. */
 function quizSwitchHtml(day: number): string {
   return `<button type="button" class="switch slide__quiz" role="switch" aria-checked="${quizPref.on}" aria-describedby="slide-${day}-quiz-note" data-quiz-toggle><span class="switch__track" aria-hidden="true"></span>${labelHtml('Laws of UX quiz', 'Quiz')}</button><span class="visually-hidden" id="slide-${day}-quiz-note">Off: sealed doors open early without a question.</span>`;
@@ -279,8 +311,9 @@ function slideHtml(work: Work): string {
       <div class="slide__info">
         <p class="slide__meta"><span class="slide__day">${work.day}</span> ${escapeHtml(work.role)}, ${escapeHtml(work.date)}</p>
         <h2 class="slide__title" id="slide-${work.day}-title" tabindex="-1">${escapeHtml(work.title)}</h2>
-        <p class="slide__text">${escapeHtml(work.description)}</p>
-        <ul class="slide__tags" aria-label="Tags">${work.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join('')}</ul>
+        <p class="slide__text" id="slide-${work.day}-text">${escapeHtml(work.description)}</p>
+        <button type="button" class="slide__more" aria-expanded="false" aria-controls="slide-${work.day}-text slide-${work.day}-tags">Read more</button>
+        <ul class="slide__tags" id="slide-${work.day}-tags" aria-label="Tags">${work.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join('')}</ul>
         <div class="slide__actions"></div>
       </div>
       <!-- After the words in the DOM so Tab reaches the title and actions first; the grid still draws the picture underneath. -->

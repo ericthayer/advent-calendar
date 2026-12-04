@@ -9,7 +9,7 @@
     "build": "node scripts/build.mjs",
     "serve": "npx -y serve dist -l 4173",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.sw.json --noEmit",
-    "icons": "python3 scripts/icons.py"
+    "icons": "npm run build && python3 scripts/icons.py"
   },
   "devDependencies": {
     "pngjs": "^7.0.0",

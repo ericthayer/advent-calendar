@@ -1,57 +1,52 @@
-"""Render PWA icons + favicon from the skater sprite (mirrors lib/sprites.ts)."""
+"""Render Boardwalk icons from the current game's skater atlas."""
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-OUT = Path(__file__).resolve().parent.parent / "public" / "icons"
-OUT.mkdir(parents=True, exist_ok=True)
-
-PAL = {
-    "k": "#000000", "w": "#FCFCFC", "s": "#F8B888", "h": "#503000", "c": "#F83800",
-    "b": "#0058F8", "n": "#0000BC", "o": "#FCFCFC", "d": "#AC7C00", "g": "#7C7C7C",
-}
-SPRITE = [
-    "......kkkkkk....", ".....kccccccck..", ".....kcccccccckk", ".....khhsssskkk.",
-    ".....khsskssk...", ".....kssssssk...", "......ksssssk...", ".......kkskk....",
-    ".....kkbbbbkk...", "....kbbbwwbbbk..", "...ksbbbwwbbbsk.", "...ks.kbbbbk.sk.",
-    "...kk.kbbbbk.kk.", "......kkkkkk....", "......knnnnk....", ".....knnkknnk...",
-    ".....knk..knk...", "....knk....knk..", "...kook....kook.", "..kddddddddddddk",
-    "...kgk......kgk.", "................",
-]
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "public" / "icons"
+ATLAS = Image.open(ROOT / "dist" / "art" / "skater.png").convert("RGBA")
+SKATER = ATLAS.crop((0, 0, 32, 44))
+SKATER = SKATER.crop(SKATER.getbbox())
+SKY = "#565480"
 
 
-def scene(size: int, safe: float) -> Image.Image:
-    img = Image.new("RGB", (size, size), "#3CBCFC")
-    d = ImageDraw.Draw(img)
-    d.rectangle([0, int(size * 0.30), size, int(size * 0.42)], fill="#68D0FC")
-    d.rectangle([0, int(size * 0.42), size, size], fill="#A4E4FC")
-    deck = int(size * 0.78)
-    d.rectangle([0, deck, size, size], fill="#AC7C00")
-    d.rectangle([0, deck, size, deck + max(2, size // 64)], fill="#F8D878")
-    px = int(size * safe / 22)
-    w, h = 16 * px, 22 * px
-    ox, oy = (size - w) // 2, deck - h + px * 2
-    for y, row in enumerate(SPRITE):
-        for x, ch in enumerate(row):
-            if ch in PAL:
-                d.rectangle([ox + x * px, oy + y * px, ox + (x + 1) * px - 1, oy + (y + 1) * px - 1], fill=PAL[ch])
-    return img
+def scene(size: int, sprite_fraction: float) -> Image.Image:
+    image = Image.new("RGB", (size, size), SKY)
+    draw = ImageDraw.Draw(image)
+    for start, color in [
+        (0.31, "#a47ba4"), (0.46, "#f3ad93"), (0.56, "#4288a1"),
+        (0.67, "#245675"), (0.78, "#ffc65c"), (0.80, "#a6654d"),
+        (0.91, "#815044"),
+    ]:
+        draw.rectangle((0, round(size * start), size, size), fill=color)
+    scale = max(1, round(size * sprite_fraction / SKATER.height))
+    rider = SKATER.resize((SKATER.width * scale, SKATER.height * scale), Image.Resampling.NEAREST)
+    image.paste(rider, ((size - rider.width) // 2, round(size * 0.51 - rider.height / 2)), rider)
+    return image
 
 
-scene(192, 0.78).save(OUT / "icon-192.png")
-scene(512, 0.78).save(OUT / "icon-512.png")
-scene(512, 0.56).save(OUT / "icon-maskable-512.png")
-scene(180, 0.74).save(OUT / "apple-touch-icon.png")
+for filename, size, fraction in [
+    ("icon-192.png", 192, 0.72),
+    ("icon-512.png", 512, 0.72),
+    ("icon-maskable-512.png", 512, 0.55),
+    ("apple-touch-icon.png", 180, 0.68),
+]:
+    scene(size, fraction).save(OUT / filename, optimize=True)
 
-# Favicon: head + cap only, as crisp SVG rects
-head = SPRITE[:8]
+# Focus the browser tab on the cap and face at 16 pixels.
+head = ATLAS.crop((10, 1, 29, 17))
+head.thumbnail((15, 14), Image.Resampling.NEAREST)
+left = (16 - head.width) // 2
+top = (16 - head.height) // 2
 rects = []
-for y, row in enumerate(head):
-    for x, ch in enumerate(row):
-        if ch in PAL:
-            rects.append(f'<rect x="{x}" y="{y + 4}" width="1" height="1" fill="{PAL[ch]}"/>')
+for y in range(head.height):
+    for x in range(head.width):
+        red, green, blue, alpha = head.getpixel((x, y))
+        if alpha:
+            color = f"#{red:02x}{green:02x}{blue:02x}"
+            rects.append(f'<rect x="{x + left}" y="{y + top}" width="1" height="1" fill="{color}"/>')
 svg = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 0 16 16" shape-rendering="crispEdges">'
-    '<rect x="2" width="16" height="16" fill="#3CBCFC"/>' + "".join(rects) + "</svg>"
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">'
+    f'<rect width="16" height="16" rx="2" fill="{SKY}"/>' + "".join(rects) + "</svg>\n"
 )
 (OUT / "favicon.svg").write_text(svg)
-print("icons written to", OUT)

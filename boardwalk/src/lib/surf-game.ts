@@ -64,7 +64,7 @@ export class SurfGame {
     this.#art = { surfer: sprite(SURFER), kelp: sprite(KELP), star: sprite(STAR) };
     this.el = h(
       'dialog',
-      { class: 'bw-surf nes-box', 'aria-labelledby': 'bw-surf-title' },
+      { class: 'bw-surf', 'aria-labelledby': 'bw-surf-title' },
       h('header', { class: 'bw-surf__hud' }, h('h2', { id: 'bw-surf-title', class: 'bw-surf__title' }, 'SURF’S UP!'), h('span', {}, 'Score ', this.#score), h('span', {}, 'Time ', this.#time)),
       h('div', { class: 'bw-surf__stage' }, this.#canvas, this.#banner),
       h('p', { class: 'bw-surf__help' }, '▲▼ carve · ◀▶ trim · drag on touch. High on the face is faster. Stay ahead of the whitewater, grab sea stars, dodge kelp.'),

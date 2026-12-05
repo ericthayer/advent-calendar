@@ -338,7 +338,26 @@
           "body": "Color comes from tokens only."
         }
       ],
-      "media": null,
+      "media": {
+        "hero": {
+          "src": "shots/day-05.webp",
+          "alt": "Rundown Studio: a project row open on its next step, open decisions, blocker and what’s decided"
+        },
+        "gallery": [
+          {
+            "src": "shots/day-05.webp",
+            "alt": "Rundown Studio: a project row open on its next step, open decisions, blocker and what’s decided"
+          },
+          {
+            "src": "shots/day-05-2.webp",
+            "alt": "Rundown Studio: the Decisions view, listing every open decision across projects, oldest first"
+          },
+          {
+            "src": "shots/day-05-3.webp",
+            "alt": "Rundown Studio: Ask Rundown answering “What should I do first this week?” from the board"
+          }
+        ]
+      },
       "accent": "#F878F8",
       "glyph": "RS",
       "boardwalk": {

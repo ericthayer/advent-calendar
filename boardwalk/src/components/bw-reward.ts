@@ -6,6 +6,7 @@ import { store } from '../lib/store.js';
 import { certificatePreviewRequested, issueCertificate, previewRecord, type CertificateData } from '../lib/certificate/core.js';
 import { createCertificatePanel } from '../lib/certificate/panel.js';
 import type { CertificateTheme } from '../lib/certificate/render.js';
+import { sfx } from '../lib/sound/sfx.js';
 
 const CONFETTI = ['#F83800', '#F8B800', '#00A800', '#0058F8', '#F878F8', '#FCFCFC'];
 
@@ -57,6 +58,7 @@ export class BwReward extends HTMLElement {
       h('div', { class: 'bw-reward__actions' }, h('button', { type: 'button', class: 'nes-btn', onclick: () => this.#dialog.close() }, 'Keep skating')),
     );
     this.#dialog.showModal();
+    sfx('fanfare');
     heading.focus();
     if (!sample) store.setRewardShown();
     if (!reducedMotion()) this.#burst(confetti);

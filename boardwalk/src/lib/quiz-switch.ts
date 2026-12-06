@@ -1,5 +1,6 @@
 import { h } from './dom.js';
 import { quizPref } from './quiz-pref.js';
+import { sfx } from './sound/sfx.js';
 
 /**
  * The Laws of UX quiz switch. The HUD and the showcase each place one; both
@@ -16,7 +17,10 @@ export function quizSwitch(className = '', signal?: AbortSignal): HTMLButtonElem
       class: `nes-btn nes-btn--small bw-quiz ${className}`.trim(),
       role: 'switch',
       title: 'Off: locked booths open early without a question',
-      onclick: () => quizPref.set(!quizPref.on),
+      onclick: () => {
+        quizPref.set(!quizPref.on);
+        sfx('toggle');
+      },
     },
     'Quiz ',
     state,

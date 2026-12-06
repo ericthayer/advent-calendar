@@ -1,5 +1,6 @@
 import { h } from './dom.js';
 import { drawFoam, drawWave, KELP, LIP_Y, sprite, STAR, SURFER, TROUGH_Y, VIEW_H, VIEW_W, type Sprite } from './surf-art.js';
+import { sfx } from './sound/sfx.js';
 
 /**
  * SURF easter egg: a 20 second surfing round in a modal dialog. Ride the
@@ -106,6 +107,7 @@ export class SurfGame {
     this.#banner.textContent = 'READY?';
     this.#status.textContent = '';
     this.#again.hidden = true;
+    sfx('start');
     this.#canvas.focus?.();
     this.#last = performance.now();
     this.#raf = requestAnimationFrame((t) => this.#frame(t));
@@ -173,6 +175,7 @@ export class SurfGame {
       t.x -= speed * dt;
       if (t.hit || Math.abs(t.x - this.#px - 6) > 8 || Math.abs(t.y - this.#py + 4) > 7) continue;
       t.hit = true;
+      sfx(t.kind);
       if (t.kind === 'star') this.#points += 50;
       else {
         this.#px -= 18;
@@ -191,6 +194,7 @@ export class SurfGame {
 
   #end(score: number, title: string): void {
     this.#phase = 'done';
+    sfx(title === 'WIPEOUT!' ? 'wipeout' : 'fanfare');
     const best = readBest();
     if (score > best) saveBest(score);
     this.#banner.textContent = title;

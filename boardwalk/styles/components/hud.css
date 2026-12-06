@@ -133,3 +133,55 @@ bw-hud {
 :root[data-quiz='off'] .quiz-only {
   display: none !important;
 }
+
+/* Sound switch: words on wide headers, a pixel speaker on narrow ones. */
+.bw-sound__icon {
+  display: none;
+  width: 18px;
+  height: 15px;
+}
+
+.bw-sound[aria-checked='true'] .bw-sound__mute,
+.bw-sound[aria-checked='false'] .bw-sound__waves {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .bw-sound {
+    padding-inline: 0.6em;
+  }
+  .bw-sound__icon {
+    display: block;
+  }
+  .bw-sound__label {
+    display: none;
+  }
+}
+
+/* Phones under 420px have no header room: the switch moves to the controls bar. */
+.bw-controls__sound {
+  display: none;
+}
+
+@media (max-width: 419px) {
+  .bw-hud__sound {
+    display: none;
+  }
+  .bw-controls__sound {
+    display: inline-flex;
+    margin-inline-start: auto;
+  }
+  .bw-controls__sound + .nes-btn {
+    margin-inline-start: -0.5rem;
+  }
+}
+
+/* The smallest phones: a touch less hint text so it still fits beside the switch. */
+@media (max-width: 359px) {
+  .bw-controls:has(.bw-controls__sound) {
+    gap: 0.5rem;
+  }
+  .bw-controls:has(.bw-controls__sound) .bw-controls__hint {
+    font-size: 0.75rem;
+  }
+}

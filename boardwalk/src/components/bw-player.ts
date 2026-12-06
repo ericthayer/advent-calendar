@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { h } from '../lib/dom.js';
 import { reducedMotion } from '../lib/motion.js';
 import { SKATE_CYCLE, skaterFrame } from '../lib/skater.js';
+import { sfx } from '../lib/sound/sfx.js';
 
 const STRIDE_MS = 150;
 /** Max gap between taps that still counts toward the same trick. */
@@ -96,6 +97,7 @@ export class BwPlayer extends HTMLElement {
   /** Clipped an obstacle: wobble, recover. Harmless, never blocks navigation. */
   bonk(): Promise<void> {
     if (this.#busy) return this.#busy;
+    sfx('bonk');
     this.#say('Bonk!');
     if (reducedMotion()) return Promise.resolve();
     const body = this.#body;
@@ -124,6 +126,8 @@ export class BwPlayer extends HTMLElement {
   /** Plays a trick; resolves on landing. Ignored while another trick is airborne. */
   trick(name: Trick, announce = true): Promise<void> {
     if (this.#busy) return this.#busy;
+    // Unannounced ollies are auto-hops and arrival hops: a lighter sound.
+    sfx(announce ? name : 'hop');
     if (announce) this.#say(TRICK_NAMES[name]);
     if (reducedMotion()) return Promise.resolve();
 

@@ -13,6 +13,7 @@ import './bw-booth.js';
 import './bw-player.js';
 import type { BwBooth } from './bw-booth.js';
 import type { BwPlayer } from './bw-player.js';
+import { sfx } from '../lib/sound/sfx.js';
 
 interface Metrics {
   deck: number;
@@ -242,6 +243,7 @@ export class BwWorld extends HTMLElement {
     if (this.#near) this.#booths.get(this.#near)?.removeAttribute('near');
     if (near) this.#booths.get(near)?.setAttribute('near', '');
     this.#near = near;
+    if (near) sfx('tick');
     this.#santaCruz.atEnd(near === config.days);
     /* Made it to the client: celebrate with a 360 */
     if (near === config.days && this.#lastMove > 0) window.setTimeout(() => this.#celebrate(), 250);

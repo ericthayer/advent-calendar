@@ -257,6 +257,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 0;
 }
 
 .bw-slide__glyph {
@@ -476,8 +477,8 @@
 }
 
 /* --- Narrow: the screenshot gets the room ---------------------------
-   The stage is a size container so the slide can fit its height. On phones the slide is 4:3 and
-   pinned to the top of the shot, the slide caption keeps only its heading, carousel arrows move
+   The stage is a size container so the slide can fit its height. On phones the slide keeps the
+   shot's 16:9 above the caption bar, the slide caption keeps only its heading, carousel arrows move
    beside the markers so they stop covering the art, tags and role step aside, and the links
    collapse to one row of short labels (the full label stays the accessible name). */
 .bw-showcase {
@@ -495,26 +496,36 @@
   .bw-showcase__role {
     display: none;
   }
+  /* The shots are 16:9, so the picture keeps 16:9 above the caption bar instead of being
+     cropped into a 4:3 frame. Card height = 16:9 picture + caption bar + 8px of border. */
   .bw-carousel__track {
-    --slide-w: min(84vw, (100cqh - 92px) * 4 / 3);
+    --cap-h: 2.5rem;
+    --slide-w: min(84vw, (100cqh - 92px - var(--cap-h) - 8px) * 16 / 9 + 8px);
     padding-block: 12px;
   }
   .bw-slide {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: auto;
+    height: calc((var(--slide-w) - 8px) * 9 / 16 + var(--cap-h) + 8px);
   }
   .bw-slide__img {
-    object-position: left top;
+    height: calc(100% - var(--cap-h));
   }
   .bw-slide__count {
     top: 0.5rem;
     right: 0.5rem;
   }
   .bw-slide__copy {
-    padding: 0.6rem 0.75rem;
+    display: flex;
+    align-items: center;
+    height: var(--cap-h);
+    padding: 0 0.75rem;
   }
   .bw-slide__heading {
     margin: 0;
+    overflow: hidden;
     font-size: 0.6875rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
   .bw-slide__body {
     position: absolute;

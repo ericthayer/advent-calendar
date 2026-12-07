@@ -1,4 +1,5 @@
 import { CUES, type Cue, type Note } from './cues.js';
+import { routeAsMedia } from './mediaRoute.js';
 import { soundPref } from './pref.js';
 
 /**
@@ -6,13 +7,17 @@ import { soundPref } from './pref.js';
  * any interaction; it does nothing while sound is off, the tab is hidden, or
  * the browser hasn't let audio start yet. iOS and Chrome only start audio
  * inside a tap or key press, so the first gesture after sound is on unlocks it.
- * The phone's silent switch still silences it, which is what visitors expect.
+ *
+ * iOS files Web Audio as "ambient" sound, which the silent switch mutes, and
+ * most phones live on silent. Sound here is something the visitor switched on
+ * on purpose, so while it is on the page asks to be media playback instead,
+ * like a video would (see mediaRoute.ts).
  */
 const VOLUME = 0.16;
 /** Same cue again within this many ms is dropped, so fast taps don't pile up. */
 const REPEAT_MS = 45;
 /** A cue that waited longer than this for audio to unlock is dropped. */
-const STALE_MS = 250;
+const STALE_MS = 800;
 
 let ctx: AudioContext | null = null;
 let out: GainNode | null = null;
@@ -33,6 +38,7 @@ function context(): AudioContext | null {
 /** Starts (or resumes) audio. Only works inside a user gesture. */
 function unlock(): void {
   if (!soundPref.on) return;
+  routeAsMedia(true);
   const c = context();
   if (!c || c.state === 'running') return;
   void c.resume().catch(() => undefined);
@@ -47,6 +53,7 @@ for (const type of ['pointerdown', 'keydown', 'touchend'] as const) {
   addEventListener(type, unlock, { capture: true, passive: true });
 }
 soundPref.subscribe((on) => {
+  routeAsMedia(on);
   if (!ctx) return;
   void (on ? ctx.resume() : ctx.suspend()).catch(() => undefined);
 });

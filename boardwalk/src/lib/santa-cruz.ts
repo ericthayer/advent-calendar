@@ -14,6 +14,7 @@ import { skyBadge, type SkyBadge } from './sky-badge.js';
 import { CLIENT, SURFER_STAND } from './sprites-santa-cruz.js';
 import { SurfGame } from './surf-game.js';
 import { bigWave } from './wave.js';
+import { sfx } from './sound/sfx.js';
 
 const SHOUT_MS = 1800;
 /** The coaster runs a quiet lap on its own this often. */
@@ -109,6 +110,8 @@ export class SantaCruz {
   }
 
   play(id: EggId): void {
+    const cue = ({ caveman: 'ooga', dipper: 'coaster', sky: 'chime', surf: null } as const)[id];
+    if (cue) sfx(cue);
     if (id === 'caveman') this.#shout();
     else if (id === 'dipper') void this.dipper.ride();
     else if (id === 'sky') this.sky.toggle();

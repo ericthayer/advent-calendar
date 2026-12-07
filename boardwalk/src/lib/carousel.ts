@@ -1,5 +1,6 @@
 import { h } from './dom.js';
 import { reducedMotion } from './motion.js';
+import { sfx } from './sound/sfx.js';
 
 export type ActiveHandler = (index: number, slide: HTMLElement) => void;
 
@@ -39,14 +40,14 @@ export class Carousel {
     const nav = pick('.bw-carousel__markers');
     this.#markers = this.#slides.map((slide, i) => {
       const btn = h('button', { type: 'button', class: 'bw-carousel__marker', 'aria-label': slide.dataset.markerName ?? `Go to slide ${i + 1}` });
-      btn.addEventListener('click', () => this.go(i), { signal: this.#abort.signal });
+      btn.addEventListener('click', () => this.#nav(i), { signal: this.#abort.signal });
       return btn;
     });
     nav.replaceChildren(...this.#markers);
 
     const { signal } = this.#abort;
-    this.#prev.addEventListener('click', () => this.go(this.#base() - 1), { signal });
-    this.#next.addEventListener('click', () => this.go(this.#base() + 1), { signal });
+    this.#prev.addEventListener('click', () => this.#nav(this.#base() - 1), { signal });
+    this.#next.addEventListener('click', () => this.#nav(this.#base() + 1), { signal });
     this.#track.addEventListener('scroll', () => this.#onScroll(), { passive: true, signal });
     if ('onscrollend' in window) {
       this.#track.addEventListener('scrollend', () => this.#settle(), { signal });
@@ -68,6 +69,12 @@ export class Carousel {
     const left = slide.offsetLeft + slide.offsetWidth / 2 - this.#track.clientWidth / 2;
     this.#track.scrollTo({ left, behavior: reducedMotion() ? 'auto' : 'smooth' });
     if (reducedMotion() || Math.abs(this.#track.scrollLeft - left) < 2) this.#settle();
+  }
+
+  /** A slide change the visitor asked for: tick, then go. */
+  #nav(index: number): void {
+    sfx('slide');
+    this.go(index);
   }
 
   destroy(): void {

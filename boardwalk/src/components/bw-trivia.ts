@@ -6,6 +6,7 @@ import { emit, h, pad2 } from '../lib/dom.js';
 import { mulberry32, reducedMotion } from '../lib/motion.js';
 import { store } from '../lib/store.js';
 import { daysUntil } from '../lib/time.js';
+import { sfx } from '../lib/sound/sfx.js';
 
 export type TriviaMode = 'gate' | 'bonus';
 export interface TriviaOutcome {
@@ -47,6 +48,7 @@ export class BwTrivia extends HTMLElement {
     if (store.isAnswered(day)) this.#renderResult(q, mode);
     else this.#renderQuestion(q, mode);
     this.#dialog.showModal();
+    sfx('prompt');
     return new Promise((resolve) => {
       this.#resolve = resolve;
     });
@@ -87,6 +89,7 @@ export class BwTrivia extends HTMLElement {
       if (picked === null) return;
       const choice = Number(picked);
       const correct = choice === q.answer;
+      sfx(correct ? 'correct' : 'nice-try');
       emit<AnswerDetail>(this, 'bw:answer', { day: q.day, choice, correct });
       this.#outcome.answered = true;
       this.#renderResult(q, mode);

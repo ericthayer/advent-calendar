@@ -9,6 +9,7 @@ import { ICONS } from '../lib/booth-art.js';
 import { PARK_PALETTE } from '../lib/park-palette.js';
 import { LOCK, STAR } from '../lib/sprites.js';
 import { daysUntil } from '../lib/time.js';
+import { sfx } from '../lib/sound/sfx.js';
 
 export interface BoothState {
   open: boolean;
@@ -116,6 +117,7 @@ export class BwBooth extends HTMLElement {
       gsap.set(this.#shutter, { yPercent: state.open ? -100 : 0 });
       return Promise.resolve();
     }
+    sfx('door');
     return new Promise((resolve) => {
       gsap
         .timeline({ onComplete: resolve })

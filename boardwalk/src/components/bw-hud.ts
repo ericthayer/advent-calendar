@@ -6,6 +6,7 @@ import { reducedMotion } from '../lib/motion.js';
 import { quizSwitch } from '../lib/quiz-switch.js';
 import { store } from '../lib/store.js';
 import { formatCountdown, nextDoor } from '../lib/time.js';
+import { soundSwitch } from '../lib/sound/switch.js';
 
 interface InstallPromptEvent extends Event {
   prompt(): Promise<void>;
@@ -38,6 +39,7 @@ export class BwHud extends HTMLElement {
     this.#reward = h('button', { type: 'button', class: 'nes-btn nes-btn--small nes-btn--primary bw-hud__reward', hidden: true }, '★ Claim prize');
     this.#toast = h('p', { class: 'bw-hud__toast nes-box', 'aria-hidden': 'true' });
     const quiz = quizSwitch('bw-hud__quiz');
+    const sound = soundSwitch('bw-hud__sound');
     this.#live = h('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
 
     this.append(
@@ -52,7 +54,7 @@ export class BwHud extends HTMLElement {
           h('div', {}, h('dt', {}, '★ Trivia'), this.#stars, this.#meter),
           h('div', {}, this.#countLabel, h('dd', {}, this.#count)),
         ),
-        h('div', { class: 'bw-hud__actions' }, quiz, this.#install, this.#reward),
+        h('div', { class: 'bw-hud__actions' }, sound, quiz, this.#install, this.#reward),
       ),
       this.#toast,
       this.#live,

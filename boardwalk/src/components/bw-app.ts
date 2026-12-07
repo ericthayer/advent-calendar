@@ -16,6 +16,8 @@ import type { BwReward } from './bw-reward.js';
 import type { BwShowcase } from './bw-showcase.js';
 import type { BwTrivia } from './bw-trivia.js';
 import type { BwWorld } from './bw-world.js';
+import { sfx } from '../lib/sound/sfx.js';
+import { soundSwitch } from '../lib/sound/switch.js';
 
 const HOUR_MS = 3_600_000;
 
@@ -49,6 +51,8 @@ export class BwApp extends HTMLElement {
         h('span', { class: 'bw-controls__coarse' }, 'Swipe to skate · '),
         'tap the skater 1×, 2×, 3× for tricks',
       ),
+      // Narrow phones have no header room, so their Sound switch sits here.
+      soundSwitch('bw-controls__sound'),
       h('button', { type: 'button', class: 'nes-btn', 'aria-label': 'Skate to next booth', onclick: () => this.#world.step(1) }, '▶'),
     );
     const main = h(
@@ -71,7 +75,10 @@ export class BwApp extends HTMLElement {
     this.addEventListener('bw:reward', () => this.#reward.open());
     this.addEventListener('bw:egg', (e) => {
       const egg = EGGS.find((x) => x.id === e.detail.id);
-      if (egg && store.findEgg(egg.id)) this.#hud.toast(`Easter egg ${store.eggCount}/${EGGS.length}: ${egg.found}`);
+      if (!egg || !store.findEgg(egg.id)) return;
+      // First find: a reward jingle after the egg's own sound.
+      sfx('egg', 0.6);
+      this.#hud.toast(`Easter egg ${store.eggCount}/${EGGS.length}: ${egg.found}`);
     });
     const applyQuiz = (on: boolean): void => void (document.documentElement.dataset.quiz = on ? 'on' : 'off');
     applyQuiz(quizPref.on);

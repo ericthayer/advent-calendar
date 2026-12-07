@@ -6,6 +6,7 @@ import { pixelSvg } from '../lib/pixel.js';
 import { PARK_PALETTE } from '../lib/park-palette.js';
 import { SKATE_CYCLE, skaterFrame } from '../lib/skater.js';
 import { CLIENT } from '../lib/sprites-santa-cruz.js';
+import { sfx } from '../lib/sound/sfx.js';
 
 const SEEN_KEY = 'bw26:intro';
 const TYPE_MS = 22;
@@ -153,6 +154,7 @@ export class BwIntro extends HTMLElement {
     if (this.#leaving) return;
     this.#leaving = true;
     this.#timeline?.kill();
+    if (go) sfx('start');
     if (go && !reducedMotion()) {
       this.#typed.textContent = STORY.join('\n');
       await gsap

@@ -7,6 +7,7 @@ import { emit, h, pad2 } from '../lib/dom.js';
 import { reducedMotion, viewTransition } from '../lib/motion.js';
 import { quizSwitch } from '../lib/quiz-switch.js';
 import { store } from '../lib/store.js';
+import { sfx } from '../lib/sound/sfx.js';
 
 const HERO = 'bw-hero';
 
@@ -56,6 +57,7 @@ export class BwShowcase extends HTMLElement {
     if (!stage) return;
 
     source.style.viewTransitionName = HERO;
+    sfx('open');
     await viewTransition(() => {
       source.style.viewTransitionName = '';
       stage.style.viewTransitionName = HERO;
@@ -81,6 +83,7 @@ export class BwShowcase extends HTMLElement {
   async close(): Promise<void> {
     stopListening();
     if (!this.#dialog.open) return;
+    sfx('close');
     const stage = this.#stage;
     const source = this.#source;
     if (stage) stage.style.viewTransitionName = HERO;

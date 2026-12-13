@@ -1606,21 +1606,14 @@
       "slug": "frame-keeper",
       "title": "Frame Keeper",
       "tagline": "Scorekeeping for league night.",
-      "summary": "A scorekeeping app for league night: live lanes, photo scanning, typed score entry, and results sent through each phone’s own mail app.",
+      "summary": "A scorekeeping app for league night: live lanes, photo scanning, typed score entry, and results sent through each phone’s own mail app. The exhibit shows a fictional game.",
       "role": "Design + build",
       "when": "October 2026",
       "tags": [
         "Mobile web",
         "Netlify"
       ],
-      "link": {
-        "href": "https://frame-keeper.netlify.app/",
-        "label": "Visit frame-keeper.netlify.app"
-      },
-      "repo": {
-        "href": "https://github.com/ericthayer/frame-keeper",
-        "label": "Source on GitHub"
-      },
+      "link": null,
       "story": [
         {
           "heading": "The lanes",
@@ -1647,11 +1640,11 @@
           },
           {
             "src": "shots/day-23-2.webp",
-            "alt": "Frame Keeper: the leaderboard with pin count, wins and averages"
+            "alt": "Frame Keeper: pin-entry keypad and scorecard for fictional bowlers"
           },
           {
             "src": "shots/day-23-3.webp",
-            "alt": "Frame Keeper: a STRIKE! card over the scoreboard and pin pad"
+            "alt": "Frame Keeper: a vintage matchbook-style STRIKE! card over a fictional game"
           }
         ]
       },

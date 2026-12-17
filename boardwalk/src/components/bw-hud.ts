@@ -7,13 +7,14 @@ import { quizSwitch } from '../lib/quiz-switch.js';
 import { store } from '../lib/store.js';
 import { formatCountdown, nextDoor } from '../lib/time.js';
 import { soundSwitch } from '../lib/sound/switch.js';
+import { creditsButton } from '../lib/credits.js';
 
 interface InstallPromptEvent extends Event {
   prompt(): Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
-/** NES-style status bar: progress, next-door countdown, install, prize. */
+/** NES-style status bar: progress, next-door countdown, credits, install, prize. */
 export class BwHud extends HTMLElement {
   #open!: HTMLElement;
   #stars!: HTMLElement;
@@ -40,6 +41,7 @@ export class BwHud extends HTMLElement {
     this.#toast = h('p', { class: 'bw-hud__toast nes-box', 'aria-hidden': 'true' });
     const quiz = quizSwitch('bw-hud__quiz');
     const sound = soundSwitch('bw-hud__sound');
+    const credits = creditsButton('bw-hud__credits');
     this.#live = h('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
 
     this.append(
@@ -54,7 +56,7 @@ export class BwHud extends HTMLElement {
           h('div', {}, h('dt', {}, '★ Trivia'), this.#stars, this.#meter),
           h('div', {}, this.#countLabel, h('dd', {}, this.#count)),
         ),
-        h('div', { class: 'bw-hud__actions' }, sound, quiz, this.#install, this.#reward),
+        h('div', { class: 'bw-hud__actions' }, sound, quiz, credits, this.#install, this.#reward),
       ),
       this.#toast,
       this.#live,

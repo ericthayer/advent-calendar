@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="atlas.css">
 <link rel="stylesheet" href="advent.css">
 <link rel="stylesheet" href="eggs.css">
+<link rel="stylesheet" href="credits.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -27,7 +28,10 @@
 <div class="wrap">
   <header class="top">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span> <span data-owner></span></a>
-    <span class="pill" id="clock-pill"><span class="dot live"></span><span id="now-label"></span></span>
+    <div class="top-tools">
+      <span class="pill" id="clock-pill"><span class="dot live"></span><span id="now-label"></span></span>
+      <button class="credits-open" type="button" data-credits-open>Credits</button>
+    </div>
   </header>
 
   <main>
@@ -122,7 +126,7 @@
   </main>
 
   <footer class="foot">
-    <span>Design and development by <span data-owner></span>. Trivia from <a href="https://lawsofux.com/" target="_blank" rel="noopener">Laws of UX</a> by Jon Yablonski.</span>
+    <span>Design and development by <span data-owner></span>. Trivia from <a href="https://lawsofux.com/" target="_blank" rel="noopener">Laws of UX</a> by Jon Yablonski. <button class="foot-link" type="button" data-credits-open>Credits and contact</button></span>
     <span id="tz-note">Times shown in MST (UTC−7).</span>
   </footer>
 </div>
@@ -184,5 +188,8 @@
 <script src="birthday.js"></script>
 <script src="eggs.js"></script>
 <script src="advent.js"></script>
+<!-- Credits, tech stack and contact (shared/credits/, copied to ./credits/ by sync) -->
+<credits-dialog button-class="btn btn-ghost" primary-class="btn-amber" close-class="quiz-icon" close-icon="#i-close"></credits-dialog>
+<script type="module" src="credits-mount.js"></script>
 </body>
 </html>

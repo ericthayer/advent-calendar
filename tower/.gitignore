@@ -6,3 +6,4 @@ src/data/projects.generated.*
 public/shots/
 public/audio/
 src/lib/certificate/
+src/lib/credits/

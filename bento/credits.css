@@ -1,0 +1,67 @@
+/* Atlas credits dialog (markup from credits/element.js). Same stone card as the quiz,
+   a dark reward-style block for contact. Full screen on phones, a centered panel above. */
+.credits-open { min-height: 36px; padding: 0 14px; border: 1px solid rgb(255 255 255 / .45); border-radius: 999px; color: var(--page-ink);
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background .25s, scale .25s var(--spring); }
+.credits-open:hover, .credits-open[data-credits-active] { background: rgb(255 255 255 / .12); }
+.credits-open:active { scale: .96; }
+.top-tools { display: flex; align-items: center; gap: 8px; }
+.foot-link { padding: 0; color: var(--page-ink); font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+
+:root:has(.credits[open]) { overflow: hidden; }
+dialog.credits { max-width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: hidden; border-radius: var(--r-card); }
+.credits__card { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); background: var(--card-hi); border-radius: var(--r-card); box-shadow: 0 40px 80px -30px rgb(0 0 0 / .5); }
+.credits__head { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: clamp(18px, 2vw, 28px) clamp(18px, 2vw, 28px) 12px; border-bottom: 1px solid var(--line); }
+.credits__eyebrow { font-family: var(--mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.credits__title { font-size: var(--step-3); font-weight: 300; letter-spacing: -.04em; line-height: 1; }
+.credits__close { width: 44px; height: 44px; }
+.credits__close-icon { width: 16px; height: 16px; }
+.credits__scroll { overflow: auto; overscroll-behavior: contain; padding: 16px clamp(18px, 2vw, 28px) clamp(18px, 2vw, 28px); display: grid; gap: 20px; container-type: inline-size; }
+.credits__lede { font-size: var(--step-1); line-height: 1.35; letter-spacing: -.01em; max-width: 46ch; }
+
+.credits__contact { display: grid; gap: 10px; justify-items: start; padding: clamp(18px, 2.4vw, 28px); border-radius: calc(var(--r-card) * .7); background: var(--dark); color: #f3f1ea; }
+.credits__contact-title { font-size: var(--step-2); font-weight: 300; letter-spacing: -.03em; line-height: 1.1; }
+.credits__contact-body { color: rgb(243 241 234 / .8); max-width: 52ch; }
+.credits__contact .btn { min-height: 44px; }
+.credits__cta { margin-top: 4px; }
+.credits__contact-links { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.credits__contact .btn-ghost { color: #f3f1ea; }
+.credits__contact .credits__link-detail { display: none; }
+.credits__cta .credits__link-detail { display: inline; font-family: var(--mono); font-size: .72rem; opacity: .7; }
+
+.credits__sections { display: grid; gap: 20px 28px; }
+@container (min-width: 560px) { .credits__sections { grid-template-columns: 1fr 1fr; } .credits__section--more { grid-column: 1 / -1; } }
+.credits__section { display: grid; gap: 10px; align-content: start; }
+.credits__heading { font-family: var(--mono); font-size: .72rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.credits__pairs { display: grid; gap: 8px; }
+.credits__term { font-size: var(--step--1); color: var(--ink-2); }
+.credits__detail { margin: 0; }
+.credits__inline, .credits__links a { color: inherit; }
+.credits__inline { text-decoration: underline; text-underline-offset: .2em; }
+.credits__notes { display: grid; gap: 8px; padding: 0; list-style: none; }
+.credits__note { position: relative; padding-inline-start: 18px; }
+.credits__note::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+.credits__code { white-space: nowrap; font-family: var(--mono); font-size: .82em; padding: 1px 6px; border-radius: 6px; background: var(--card); }
+.credits__links { display: grid; gap: 8px; padding: 0; list-style: none; }
+@container (min-width: 560px) { .credits__links { grid-template-columns: repeat(3, 1fr); } }
+.credits__link { display: grid; gap: 2px; min-height: 44px; padding: 12px 14px; border-radius: 18px; background: var(--card); text-decoration: none; transition: background .25s; }
+@media (hover: hover) { .credits__link:hover { background: var(--line); } }
+.credits__link-label { font-weight: 500; }
+.credits__link .credits__link-detail { font-size: var(--step--1); color: var(--ink-2); }
+.credits__footer { font-size: var(--step--1); color: var(--ink-2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.credits[open] { animation: credits-in .35s var(--spring, ease-out); }
+  @keyframes credits-in { from { opacity: 0; translate: 0 16px; scale: .98; } }
+}
+
+/* Phones: the whole screen. */
+@media (max-width: 640px) {
+  dialog.credits { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
+  .credits__card { height: 100%; max-height: none; border-radius: 0; box-shadow: none; }
+  .credits__head { padding-top: max(18px, env(safe-area-inset-top)); }
+  .credits__scroll { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  .credits__contact .btn { flex: 1 1 auto; justify-content: center; }
+  .credits__contact-links { width: 100%; }
+  .credits__contact-links li { flex: 1 1 0; display: flex; }
+  .credits__cta { width: 100%; justify-content: center; }
+}

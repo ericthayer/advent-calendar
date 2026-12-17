@@ -1,0 +1,331 @@
+/* Credits dialog (markup from lib/credits/element.ts), dressed as an NES text box:
+   Press Start signage in yellow with the red drop, system type for reading.
+   Full screen on phones, a centered box above. */
+
+.bw-credits__icon {
+  display: none;
+  width: 15px;
+  height: 15px;
+}
+
+/* The header only has room for the word from 960px. Below that, the button sits
+   in the controls bar (as Sound does under 420px), shown as a pixel "i" under 760px. */
+.bw-controls__credits {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .bw-hud__credits {
+    display: none;
+  }
+  .bw-controls__credits {
+    display: inline-flex;
+    margin-inline-start: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .bw-credits {
+    padding-inline: 0.6em;
+  }
+  .bw-credits__icon {
+    display: block;
+  }
+  .bw-credits__label {
+    display: none;
+  }
+}
+
+@media (max-width: 419px) {
+  .bw-controls__credits {
+    margin-inline-start: 0;
+  }
+  .bw-controls__sound + .bw-controls__credits {
+    margin-inline-start: -0.5rem;
+  }
+  /* The tricks tip is in the Credits tips, so the bar keeps only how to skate. */
+  .bw-controls__tricks {
+    display: none;
+  }
+}
+
+:root:has(.credits[open]) {
+  overflow: hidden;
+}
+
+.credits.nes-box {
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: hidden;
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[open] {
+      animation: bw-pop 0.3s steps(5);
+    }
+  }
+}
+
+.credits__card {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 40px);
+}
+
+.credits__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.75rem) clamp(1rem, 3vw, 1.75rem) 1rem;
+  border-bottom: 4px solid var(--c-white);
+}
+
+.credits__titles {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.credits__eyebrow {
+  margin: 0;
+  font: 400 0.625rem/1.5 var(--font-display);
+  color: var(--c-silver);
+}
+
+.credits__title {
+  margin: 0;
+  font: 400 clamp(1.25rem, 4vw, 1.75rem) / 1.2 var(--font-display);
+  color: var(--c-yellow);
+  text-shadow: 3px 3px 0 var(--c-red);
+}
+
+.credits__scroll {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.25rem clamp(1rem, 3vw, 1.75rem) clamp(1rem, 3vw, 1.75rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  container-type: inline-size;
+  font-family: var(--font-body);
+  line-height: 1.55;
+
+  & p,
+  & ul,
+  & dl {
+    margin: 0;
+  }
+}
+
+.credits__lede {
+  max-width: 52ch;
+  font-size: 1.1rem;
+}
+
+.credits__contact {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--c-navy);
+  border: 4px solid var(--c-white);
+  box-shadow: var(--shadow-step);
+}
+
+.credits__contact-title {
+  margin: 0;
+  font: 400 clamp(0.875rem, 2.6vw, 1.125rem) / 1.4 var(--font-display);
+  color: var(--c-yellow);
+  text-shadow: 2px 2px 0 var(--c-black);
+}
+
+.credits__contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.credits__contact-link .credits__link-detail {
+  display: none;
+}
+
+.credits__cta .credits__link-detail {
+  text-transform: none;
+  font-weight: 400;
+}
+
+.credits__sections {
+  display: grid;
+  gap: 1.5rem 2rem;
+}
+
+@container (min-width: 560px) {
+  .credits__sections {
+    grid-template-columns: 1fr 1fr;
+  }
+  .credits__section--more {
+    grid-column: 1 / -1;
+  }
+}
+
+.credits__section {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.credits__heading {
+  margin: 0;
+  padding-bottom: 0.6rem;
+  border-bottom: 4px dotted var(--c-gray);
+  font: 400 0.75rem/1.4 var(--font-display);
+  color: var(--c-yellow);
+}
+
+.credits__pairs {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.credits__term {
+  font: 700 0.875rem/1.3 var(--font-ui);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-silver);
+}
+
+.credits__detail {
+  margin: 0;
+}
+
+.credits__inline,
+.credits__link {
+  color: var(--c-white);
+}
+
+.credits__inline {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--c-gold);
+  }
+}
+
+.credits__notes {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.credits__note {
+  position: relative;
+  padding-inline-start: 1.25rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--c-yellow);
+  }
+}
+
+.credits__code {
+  white-space: nowrap;
+  padding: 0.05em 0.35em;
+  border: 2px solid var(--c-gray);
+  font: 700 0.9em/1.3 var(--font-ui);
+}
+
+.credits__links {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+@container (min-width: 560px) {
+  .credits__links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.credits__link {
+  display: grid;
+  gap: 0.25rem;
+  height: 100%;
+  min-height: 44px;
+  padding: 0.75rem 0.9rem;
+  border: 4px solid var(--c-white);
+  text-decoration: none;
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--c-white);
+      color: var(--c-black);
+    }
+    &:hover .credits__link-detail {
+      color: var(--c-black);
+    }
+  }
+}
+
+.credits__link .credits__link-label {
+  font: 700 1rem/1.2 var(--font-ui);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.credits__link .credits__link-detail {
+  font-size: 0.875rem;
+  color: var(--c-silver);
+}
+
+.credits__footer {
+  font-size: 0.875rem;
+  color: var(--c-silver);
+}
+
+/* Phones: the whole screen, like the showcase. */
+@media (max-width: 640px) {
+  .credits.nes-box {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .credits__card {
+    height: 100%;
+    max-height: none;
+  }
+  .credits__head {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+  .credits__scroll {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+  .credits__cta,
+  .credits__contact-links {
+    width: 100%;
+  }
+  .credits__contact-links {
+    flex-wrap: nowrap;
+  }
+  .credits__contact-links li {
+    flex: 1 1 0;
+    display: flex;
+    min-width: 0;
+  }
+  .credits__contact-links .nes-btn {
+    flex: 1;
+    padding-inline: 0.4em;
+  }
+}

@@ -26,6 +26,7 @@ import { type TriviaGate } from './components/trivia-gate';
 import './components/trivia-gate';
 import { type WorkShowcase } from './components/work-showcase';
 import './components/work-showcase';
+import { mountCredits } from './lib/credits-mount';
 
 const tower = document.querySelector<BabelTower>('babel-tower')!;
 const gate = document.querySelector<TriviaGate>('trivia-gate')!;
@@ -40,6 +41,8 @@ listenForBabel(document.querySelector('main')!, document.querySelector('.plate__
 listenForPalettes(tower, announce);
 
 // --- Quiz on/off -----------------------------------------------------------
+
+mountCredits();
 
 const quizToggle = document.querySelector<HTMLButtonElement>('#quiz-toggle')!;
 function applyQuiz(on: boolean): void {

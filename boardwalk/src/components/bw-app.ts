@@ -18,6 +18,7 @@ import type { BwTrivia } from './bw-trivia.js';
 import type { BwWorld } from './bw-world.js';
 import { sfx } from '../lib/sound/sfx.js';
 import { soundSwitch } from '../lib/sound/switch.js';
+import { creditsButton, creditsDialog } from '../lib/credits.js';
 
 const HOUR_MS = 3_600_000;
 
@@ -47,12 +48,14 @@ export class BwApp extends HTMLElement {
       h(
         'p',
         { class: 'bw-controls__hint' },
-        h('span', { class: 'bw-controls__fine' }, h('kbd', {}, '◀'), ' ', h('kbd', {}, '▶'), ' skate · ', h('kbd', {}, '▲'), ' jump · ', h('kbd', {}, 'Enter'), ' open booth · '),
-        h('span', { class: 'bw-controls__coarse' }, 'Swipe to skate · '),
-        'tap the skater 1×, 2×, 3× for tricks',
+        h('span', { class: 'bw-controls__fine' }, h('kbd', {}, '◀'), ' ', h('kbd', {}, '▶'), ' skate · ', h('kbd', {}, '▲'), ' jump · ', h('kbd', {}, 'Enter'), ' open booth'),
+        h('span', { class: 'bw-controls__coarse' }, 'Swipe to skate'),
+        // Under 420px this clause gives its room to Sound and Credits; the tip is in Credits.
+        h('span', { class: 'bw-controls__tricks' }, ' · tap the skater 1×, 2×, 3× for tricks'),
       ),
-      // Narrow phones have no header room, so their Sound switch sits here.
+      // Narrow phones have no header room, so their Sound switch and Credits button sit here.
       soundSwitch('bw-controls__sound'),
+      creditsButton('bw-controls__credits'),
       h('button', { type: 'button', class: 'nes-btn', 'aria-label': 'Skate to next booth', onclick: () => this.#world.step(1) }, '▶'),
     );
     const main = h(
@@ -62,7 +65,7 @@ export class BwApp extends HTMLElement {
       this.#world,
       controls,
     );
-    this.replaceChildren(this.#hud, main, this.#trivia, this.#showcase, this.#reward);
+    this.replaceChildren(this.#hud, main, this.#trivia, this.#showcase, this.#reward, creditsDialog());
     const intro = BwIntro.shouldShow() ? document.createElement('bw-intro') : null;
     if (intro) this.append(intro);
 

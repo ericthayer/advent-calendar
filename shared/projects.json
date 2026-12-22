@@ -1670,14 +1670,14 @@
       "day": 24,
       "slug": "ethayer-design",
       "title": "ethayer.design",
-      "tagline": "What’s next: my own site, rebuilt.",
-      "summary": "What’s next: my own site, rebuilt with Eleventy, vanilla web components and GSAP, plus a chat agent that only answers questions about my work.",
+      "tagline": "My own site, rebuilt and live.",
+      "summary": "My own site, rebuilt with Hugo and vanilla JavaScript. WebMCP tools let AI agents look up my experience, projects and case studies.",
       "role": "Design + build",
-      "when": "Coming 2027",
+      "when": "December 2026",
       "tags": [
-        "Eleventy",
-        "GSAP",
-        "Coming 2027"
+        "Hugo",
+        "Web Components",
+        "WebMCP"
       ],
       "link": {
         "href": "https://ethayer.design/",
@@ -1685,16 +1685,16 @@
       },
       "story": [
         {
-          "heading": "Next ride",
-          "body": "My own site, rebuilt with Eleventy, vanilla web components and GSAP."
+          "heading": "The rebuild",
+          "body": "My own site, rebuilt with Hugo and vanilla JavaScript."
         },
         {
           "heading": "The operator",
-          "body": "Plus a chat agent that only answers questions about my work."
+          "body": "WebMCP tools let AI agents search my projects and read the case studies."
         },
         {
           "heading": "See you in ’27",
-          "body": "Coming in 2027. Until then, answer every Laws of UX question to win a year of Univia."
+          "body": "That’s all 24 days. Answer every Laws of UX question to win a year of Univia."
         }
       ],
       "media": {
@@ -1709,11 +1709,11 @@
           },
           {
             "src": "shots/day-24-2.webp",
-            "alt": "ethayer.design: the Hire Me page on ethayer.design"
+            "alt": "ethayer.design: the Work page, with case studies under Recent, Product and Showcase tabs"
           },
           {
             "src": "shots/day-24-3.webp",
-            "alt": "ethayer.design: the Curiteva project open in a lightbox over the portfolio"
+            "alt": "ethayer.design: the Advent 2026 case study, showing the Boardwalk and Tower calendars"
           }
         ]
       },
@@ -1726,7 +1726,7 @@
       },
       "atlas": {
         "kind": "Personal site",
-        "when": "Next",
+        "when": "Dec",
         "motif": "orbit",
         "palette": [
           "#0b0b0a",

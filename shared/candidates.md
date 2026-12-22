@@ -40,7 +40,7 @@ Every project any of the calendars has listed, and where it ended up. Rebuilt on
 | 21 | Token Map | Exploration | Oct | | |
 | 22 | AgentUp | Prototype | Oct | | |
 | 23 | semantic-release skill | Claude skill | Oct | | |
-| 24 | ethayer.design | Personal site | Next | | |
+| 24 | ethayer.design | Personal site | Dec | | |
 
 ## First Boardwalk draft: what happened to each booth
 

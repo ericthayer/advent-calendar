@@ -64,9 +64,10 @@
   color: #dcdcec;
 }
 
+/* Never narrower than the longest word of the title: the actions wrap first. */
 .bw-showcase__meta {
   flex: 1;
-  min-width: 0;
+  min-width: min-content;
 }
 
 /* Single row that scrolls sideways instead of wrapping */
@@ -78,6 +79,7 @@
   padding: 4px 2px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  contain: inline-size; /* the row scrolls, so it must not widen the header */
   scrollbar-width: none;
   list-style: none;
 
@@ -106,7 +108,6 @@
 
 .bw-showcase__actions {
   display: flex;
-  flex-shrink: 0;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.5rem;
@@ -383,53 +384,63 @@
 
 /* --- Responsive ----------------------------------------------------- */
 @media (max-width: 720px) {
-  /* Compact header: eyebrow + close share a row, role + bonus share a row.
-     Body text stays 16px; only spacing and chrome shrink. */
+  /* Compact header: eyebrow + close share a row, title + quiz + bonus share a row.
+     A title whose longest word does not fit beside the buttons keeps its row, and
+     the buttons wrap under it. Body text stays 16px; only spacing and chrome shrink. */
   .bw-showcase {
     padding-top: 0.75rem;
   }
   .bw-showcase__head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-areas:
-      'eyebrow eyebrow close'
-      'title   quiz    bonus'
-      'tagline tagline tagline'
-      'tags    tags    tags'
-      'role    role    role';
+    --close: 44px;
+
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.35rem 0.75rem;
+    padding-bottom: 0.7rem;
   }
-  .bw-showcase__meta,
-  .bw-showcase__actions {
+  .bw-showcase__meta {
     display: contents;
   }
   .bw-showcase__eyebrow {
-    grid-area: eyebrow;
+    display: flex;
+    align-items: center;
+    flex: 0 0 100%;
+    min-height: var(--close);
+    padding-right: calc(var(--close) + 0.75rem);
     margin: 0;
   }
   .bw-showcase__title {
-    grid-area: title;
+    flex: 1 0 auto;
+    width: min-content;
     font-size: 1.5rem;
   }
+  .bw-showcase__actions {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+  }
+  .bw-showcase__tagline,
+  .bw-showcase__tags,
+  .bw-showcase__role {
+    flex: 0 0 100%;
+    order: 1;
+  }
   .bw-showcase__tagline {
-    grid-area: tagline;
     margin: 0;
     font-size: 1rem;
     line-height: 1.4;
   }
   .bw-showcase__tags {
-    grid-area: tags;
     margin: 0.15rem 0 0;
   }
   .bw-showcase__role {
-    grid-area: role;
     margin: 0;
     font-size: 0.875rem;
   }
   .bw-showcase__close {
-    grid-area: close;
-    justify-self: end;
+    position: absolute;
+    top: 0;
+    right: var(--gutter);
     padding: 0;
   }
   .bw-showcase__close-label,
@@ -449,14 +460,11 @@
     align-items: center;
   }
   .bw-showcase__actions > :not(.bw-showcase__close, .bw-showcase__quiz) {
-    grid-area: bonus;
     min-height: 44px;
     padding: 0 0.7em;
     font-size: 0.875rem;
   }
   .bw-showcase__quiz {
-    grid-area: quiz;
-    justify-self: end;
     min-height: 44px;
     padding: 0 0.7em;
     font-size: 0.875rem;

@@ -17,6 +17,9 @@
 
 .show[open] {
   display: grid;
+  /* The column never grows past the screen: a bar wider than a phone used to
+     stretch the track with it and push every slide off center. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
 }
 
@@ -362,6 +365,27 @@
     margin: 0;
     padding: 1rem 0.25rem;
     background: none;
+  }
+}
+
+/* The full close label needs about 420px of bar. Below that it reads Back; the
+   long words stay in the accessible name. */
+@media (max-width: 424px) {
+  .show__bar {
+    gap: 0.4rem;
+  }
+
+  .show__close .lbl-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .show__close .lbl-short {
+    display: inline;
   }
 }
 

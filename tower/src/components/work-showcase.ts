@@ -34,7 +34,7 @@ export class WorkShowcase extends HTMLElement {
           <button type="button" class="show__nav" data-step="1" aria-label="Next day">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
           </button>
-          <button type="button" class="show__close">Back to the tower</button>
+          <button type="button" class="show__close">${labelHtml('Back to the tower', 'Back')}</button>
         </div>
       </dialog>`;
     this.#dialog = this.querySelector('dialog')!;

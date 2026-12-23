@@ -17,6 +17,7 @@
 
   &[open] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* never wider than the screen */
     grid-template-rows: auto minmax(0, 1fr) auto;
     gap: clamp(0.5rem, 2vh, 1.5rem);
   }
@@ -64,9 +65,10 @@
   color: #dcdcec;
 }
 
+/* Never narrower than the longest word of the title: the actions wrap first. */
 .bw-showcase__meta {
   flex: 1;
-  min-width: 0;
+  min-width: min-content;
 }
 
 /* Single row that scrolls sideways instead of wrapping */
@@ -78,6 +80,7 @@
   padding: 4px 2px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  contain: inline-size; /* the row scrolls, so it must not widen the header */
   scrollbar-width: none;
   list-style: none;
 
@@ -106,7 +109,6 @@
 
 .bw-showcase__actions {
   display: flex;
-  flex-shrink: 0;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.5rem;
@@ -383,53 +385,47 @@
 
 /* --- Responsive ----------------------------------------------------- */
 @media (max-width: 720px) {
-  /* Compact header: eyebrow + close share a row, role + bonus share a row.
-     Body text stays 16px; only spacing and chrome shrink. */
+  /* Compact header: quiz, bonus and close share the top row, then the words get the
+     full width, so no title is ever squeezed by a button. Body text stays 16px; only
+     spacing and chrome shrink. */
   .bw-showcase {
     padding-top: 0.75rem;
   }
   .bw-showcase__head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-areas:
-      'eyebrow eyebrow close'
-      'title   quiz    bonus'
-      'tagline tagline tagline'
-      'tags    tags    tags'
-      'role    role    role';
-    align-items: center;
-    gap: 0.35rem 0.75rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
   }
-  .bw-showcase__meta,
-  .bw-showcase__actions {
-    display: contents;
+  .bw-showcase__meta {
+    display: grid;
+    gap: 0.5rem;
   }
   .bw-showcase__eyebrow {
-    grid-area: eyebrow;
     margin: 0;
   }
   .bw-showcase__title {
-    grid-area: title;
     font-size: 1.5rem;
   }
+  .bw-showcase__actions {
+    order: -1;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.75rem;
+  }
   .bw-showcase__tagline {
-    grid-area: tagline;
     margin: 0;
     font-size: 1rem;
     line-height: 1.4;
   }
   .bw-showcase__tags {
-    grid-area: tags;
     margin: 0.15rem 0 0;
   }
   .bw-showcase__role {
-    grid-area: role;
     margin: 0;
     font-size: 0.875rem;
   }
   .bw-showcase__close {
-    grid-area: close;
-    justify-self: end;
+    margin-left: auto;
     padding: 0;
   }
   .bw-showcase__close-label,
@@ -449,14 +445,11 @@
     align-items: center;
   }
   .bw-showcase__actions > :not(.bw-showcase__close, .bw-showcase__quiz) {
-    grid-area: bonus;
     min-height: 44px;
     padding: 0 0.7em;
     font-size: 0.875rem;
   }
   .bw-showcase__quiz {
-    grid-area: quiz;
-    justify-self: end;
     min-height: 44px;
     padding: 0 0.7em;
     font-size: 0.875rem;

@@ -108,6 +108,7 @@ export class BwHud extends HTMLElement {
 
   #tick(): void {
     const next = nextDoor();
+    this.toggleAttribute('data-all-open', !next);
     if (!next) {
       this.#countLabel.textContent = 'All open';
       this.#count.textContent = 'Happy holidays';

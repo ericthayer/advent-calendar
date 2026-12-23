@@ -541,7 +541,6 @@
   justify-items: center;
   gap: 6px;
   translate: -50% 0;
-  rotate: -8deg;
   font: 400 28px/1 var(--font-display);
   white-space: nowrap;
   color: var(--c-red);

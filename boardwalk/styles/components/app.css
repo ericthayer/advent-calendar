@@ -52,6 +52,7 @@ bw-app {
   font-size: 0.875rem;
   color: var(--c-silver);
   text-align: center;
+  white-space: nowrap;
 }
 
 .bw-controls__coarse {
@@ -64,5 +65,19 @@ bw-app {
   }
   .bw-controls__coarse {
     display: inline;
+  }
+}
+
+/* The hint stays on one line: it drops the tricks tip (also in Credits) when that
+   no longer fits, then hides. Touch wording is shorter, so it holds on longer. */
+@media (max-width: 879px) and (pointer: fine), (max-width: 599px) {
+  .bw-controls__tricks {
+    display: none;
+  }
+}
+
+@media (max-width: 539px) and (pointer: fine), (max-width: 379px) {
+  .bw-controls__hint {
+    display: none;
   }
 }

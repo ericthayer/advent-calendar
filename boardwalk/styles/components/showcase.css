@@ -17,6 +17,7 @@
 
   &[open] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* never wider than the screen */
     grid-template-rows: auto minmax(0, 1fr) auto;
     gap: clamp(0.5rem, 2vh, 1.5rem);
   }
@@ -384,46 +385,32 @@
 
 /* --- Responsive ----------------------------------------------------- */
 @media (max-width: 720px) {
-  /* Compact header: eyebrow + close share a row, title + quiz + bonus share a row.
-     A title whose longest word does not fit beside the buttons keeps its row, and
-     the buttons wrap under it. Body text stays 16px; only spacing and chrome shrink. */
+  /* Compact header: quiz, bonus and close share the top row, then the words get the
+     full width, so no title is ever squeezed by a button. Body text stays 16px; only
+     spacing and chrome shrink. */
   .bw-showcase {
     padding-top: 0.75rem;
   }
   .bw-showcase__head {
-    --close: 44px;
-
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem 0.75rem;
-    padding-bottom: 0.7rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
   }
   .bw-showcase__meta {
-    display: contents;
+    display: grid;
+    gap: 0.5rem;
   }
   .bw-showcase__eyebrow {
-    display: flex;
-    align-items: center;
-    flex: 0 0 100%;
-    min-height: var(--close);
-    padding-right: calc(var(--close) + 0.75rem);
     margin: 0;
   }
   .bw-showcase__title {
-    flex: 1 0 auto;
-    width: min-content;
     font-size: 1.5rem;
   }
   .bw-showcase__actions {
-    flex: none;
+    order: -1;
     flex-wrap: nowrap;
+    justify-content: flex-start;
     gap: 0.75rem;
-  }
-  .bw-showcase__tagline,
-  .bw-showcase__tags,
-  .bw-showcase__role {
-    flex: 0 0 100%;
-    order: 1;
   }
   .bw-showcase__tagline {
     margin: 0;
@@ -438,9 +425,7 @@
     font-size: 0.875rem;
   }
   .bw-showcase__close {
-    position: absolute;
-    top: 0;
-    right: var(--gutter);
+    margin-left: auto;
     padding: 0;
   }
   .bw-showcase__close-label,

@@ -14,6 +14,7 @@ const HERO = 'bw-hero';
 /** One-word label for narrow showcases ("Visit univia.help" → "Visit"). */
 function shortLabel(label: string): string {
   if (/^visit\b/i.test(label)) return 'Visit';
+  if (/^open\b/i.test(label)) return 'Open';
   if (/github/i.test(label)) return 'GitHub';
   return label;
 }

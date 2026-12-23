@@ -234,12 +234,9 @@ bw-hud {
   }
 }
 
-/* The smallest phones: a touch less hint text so it still fits beside the switch. */
+/* The smallest phones: tighter gaps so every button fits. */
 @media (max-width: 359px) {
   .bw-controls:has(.bw-controls__sound) {
     gap: 0.5rem;
-  }
-  .bw-controls:has(.bw-controls__sound) .bw-controls__hint {
-    font-size: 0.75rem;
   }
 }

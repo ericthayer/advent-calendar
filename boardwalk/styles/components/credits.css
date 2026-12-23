@@ -43,10 +43,6 @@
   .bw-controls__sound + .bw-controls__credits {
     margin-inline-start: -0.5rem;
   }
-  /* The tricks tip is in the Credits tips, so the bar keeps only how to skate. */
-  .bw-controls__tricks {
-    display: none;
-  }
 }
 
 :root:has(.credits[open]) {
